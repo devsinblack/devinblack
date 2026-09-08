@@ -37,7 +37,32 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;box-shadow:0
 .mega-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);padding:28px 32px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;z-index:200;}
 .mega-menu::before{content:'';position:absolute;top:-12px;left:0;right:0;height:12px;}
 .nav-links>li:hover>.mega-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.mega-menu--solutions{width:680px;}.mega-menu--formations{width:480px;}
+.nav-links>li:hover>.mega-menu--formations{transform:translateX(0) translateY(0);}
+.mega-menu--solutions{width:680px;}.mega-menu--formations{width:820px;left:0;transform:translateX(0) translateY(8px);}
+.mega-form-layout{display:grid;grid-template-columns:1fr 1fr 1fr 190px;gap:8px 24px;}
+.mega-cat-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:50px;font-size:11px;font-weight:700;margin-bottom:14px;}
+.mega-cat-pill.blue{background:#edf2fb;color:#1d4ed8;}
+.mega-cat-pill.orange{background:#fdf1e8;color:#c2540a;}
+.mega-cat-pill.green{background:#eaf5ef;color:#2b5540;}
+.mega-cat-pill.purple{background:#f0edf7;color:#7c3aed;}
+.mega-cat-pill.teal{background:#e8f4f4;color:#0f766e;}
+.mega-cat-pill.pink{background:#fceef2;color:#be185d;}
+.mega-form-row2-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9ca3af;margin:14px 0 12px;}
+.mega-form-layout-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;}
+.mega-form-col{display:flex;flex-direction:column;}
+.mega-form-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;transition:background .15s;color:inherit;}
+.mega-form-item:hover{background:#f5f7f6;}
+.mega-form-item-name{font-size:13.5px;font-weight:600;color:#1a1a2e;}
+.mega-form-item-meta{font-size:10.5px;color:#9ca3af;font-weight:700;white-space:nowrap;}
+.mega-form-item-right{display:flex;align-items:center;gap:8px;}
+.level-bars{width:14px;height:14px;flex-shrink:0;}
+.mega-form-item.soon{opacity:.5;cursor:not-allowed;}
+.mega-form-item.soon:hover{background:transparent;}
+.mega-promo-box{background:#eaf5ef;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;}
+.mega-promo-box h4{font-size:13.5px;font-weight:700;color:#1a1a2e;margin:0;line-height:1.3;}
+.mega-promo-box p{font-size:11.5px;color:#5a6461;line-height:1.5;margin:0;}
+.mega-promo-btn{align-self:flex-start;background:#fff;border:1px solid #cfded6;color:#2b5540;font-size:11.5px;font-weight:700;padding:7px 14px;border-radius:8px;margin-top:4px;transition:border-color .2s;}
+.mega-promo-btn:hover{border-color:#2b5540;}
 .mega-grid{display:grid;gap:4px;}.mega-grid--2col{grid-template-columns:1fr 1fr;}.mega-grid--1col{grid-template-columns:1fr;}
 .mega-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;transition:background .18s;cursor:pointer;}
 .mega-item:hover{background:#f5f7f6;}
@@ -125,6 +150,8 @@ footer{background:#0f1117;color:#8888a0;padding:60px 0 30px;}
   .mega-menu{position:static!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;box-shadow:none!important;padding:8px 0 8px 12px!important;width:100%!important;display:none;}
   .nav-links>li:hover>.mega-menu{display:block;}
   .mega-grid--2col{grid-template-columns:1fr;}
+  .mega-form-layout{grid-template-columns:1fr;}
+  .mega-form-layout-row2{grid-template-columns:1fr;}
   .mega-item{padding:10px 12px;}
   .mega-item-icon{width:36px;height:36px;font-size:1rem;}
   .nav-inner .btn-nav{display:none;}
@@ -155,28 +182,60 @@ footer{background:#0f1117;color:#8888a0;padding:60px 0 30px;}
         <div class="mega-menu mega-menu--solutions">
           <div class="mega-grid mega-grid--2col">
             <a href="recherche-leads.html" class="mega-item"><div class="mega-item-icon green">&#128640;</div><div class="mega-item-text"><div class="mega-item-title">Besoin de nouvelles leads <span class="mega-tag">Populaire</span></div><div class="mega-item-desc">Faites grandir votre entreprise et soyez dans la boîte mail de vos prospects.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon purple">&#128202;</div><div class="mega-item-text"><div class="mega-item-title">Comprendre mes données</div><div class="mega-item-desc">Prenez des décisions basées sur vos données.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon blue">&#9889;</div><div class="mega-item-text"><div class="mega-item-title">Traiter mes leads efficacement</div><div class="mega-item-desc">Meilleure gestion et suivi automatisé.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon teal">&#128269;</div><div class="mega-item-text"><div class="mega-item-title">Besoin d'un audit Global</div><div class="mega-item-desc">Vision claire des actions à mener.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#129302;</div><div class="mega-item-text"><div class="mega-item-title">Gagner du temps sur mes process</div><div class="mega-item-desc">Éliminez la double saisie et les tâches redondantes.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon pink">&#127919;</div><div class="mega-item-text"><div class="mega-item-title">Pages de ventes</div><div class="mega-item-desc">Présence personnalisée pour convertir.</div></div></a>
+            <a href="use-cases.html" class="mega-item"><div class="mega-item-icon purple">&#128202;</div><div class="mega-item-text"><div class="mega-item-title">Comprendre mes données</div><div class="mega-item-desc">Prenez des décisions basées sur vos données.</div></div></a>
+            <a href="recherche-leads.html" class="mega-item"><div class="mega-item-icon blue">&#9889;</div><div class="mega-item-text"><div class="mega-item-title">Traiter mes leads efficacement</div><div class="mega-item-desc">Meilleure gestion et suivi automatisé.</div></div></a>
+            <a href="rdv.html" class="mega-item"><div class="mega-item-icon teal">&#128269;</div><div class="mega-item-text"><div class="mega-item-title">Besoin d'un audit Global</div><div class="mega-item-desc">Vision claire des actions à mener.</div></div></a>
+            <a href="use-cases.html" class="mega-item"><div class="mega-item-icon orange">&#129302;</div><div class="mega-item-text"><div class="mega-item-title">Gagner du temps sur mes process</div><div class="mega-item-desc">Éliminez la double saisie et les tâches redondantes.</div></div></a>
+            <a href="index.html#services" class="mega-item"><div class="mega-item-icon pink">&#127919;</div><div class="mega-item-text"><div class="mega-item-title">Pages de ventes</div><div class="mega-item-desc">Présence personnalisée pour convertir.</div></div></a>
           </div>
         </div>
       </li>
       <li>
         <a href="#">Formations <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
         <div class="mega-menu mega-menu--formations">
-          <div class="mega-grid mega-grid--1col">
-            <a href="formation-ga4.html" class="mega-item"><div class="mega-item-icon blue">&#128200;</div><div class="mega-item-text"><div class="mega-item-title">Google Analytics 4</div><div class="mega-item-desc">Maîtrisez GA4 de A à Z.</div></div></a>
-            <a href="formation-activecampaign.html" class="mega-item"><div class="mega-item-icon orange">&#128236;</div><div class="mega-item-text"><div class="mega-item-title">ActiveCampaign</div><div class="mega-item-desc">Automatisez votre marketing et CRM.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon green">&#128279;</div><div class="mega-item-text"><div class="mega-item-title">HubSpot CRM</div><div class="mega-item-desc">Pipeline commercial et automation.</div></div></a>
+                              <div class="mega-form-layout">
+            <div class="mega-form-col">
+              <span class="mega-cat-pill blue">Analytics &amp; Data</span>
+              <a href="formation-ga4.html" class="mega-form-item"><span class="mega-form-item-name">Google Analytics 4</span><span class="mega-form-item-meta">21h</span></a>
+            </div>
+            <div class="mega-form-col">
+              <span class="mega-cat-pill orange">CRM &amp; Automatisation</span>
+              <a href="formation-activecampaign.html" class="mega-form-item"><span class="mega-form-item-name">ActiveCampaign</span><span class="mega-form-item-meta">21h</span></a>
+            </div>
+            <div class="mega-form-col">
+              <span class="mega-cat-pill green">HubSpot</span>
+              <a href="rdv.html" class="mega-form-item"><span class="mega-form-item-name">Essentials</span><span class="mega-form-item-right"><span class="mega-form-item-meta">20h</span><svg class="level-bars" viewBox="0 0 14 14"><rect x="0" y="8" width="3" height="6" rx="1" fill="#2b5540"/><rect x="5" y="5" width="3" height="9" rx="1" fill="#d8ded9"/><rect x="10" y="2" width="3" height="12" rx="1" fill="#d8ded9"/></svg></span></a>
+              <a href="rdv.html" class="mega-form-item"><span class="mega-form-item-name">Fullstack</span><span class="mega-form-item-right"><span class="mega-form-item-meta">45h</span><svg class="level-bars" viewBox="0 0 14 14"><rect x="0" y="8" width="3" height="6" rx="1" fill="#2b5540"/><rect x="5" y="5" width="3" height="9" rx="1" fill="#2b5540"/><rect x="10" y="2" width="3" height="12" rx="1" fill="#d8ded9"/></svg></span></a>
+              <a href="rdv.html" class="mega-form-item"><span class="mega-form-item-name">Expert</span><span class="mega-form-item-right"><span class="mega-form-item-meta">90h</span><svg class="level-bars" viewBox="0 0 14 14"><rect x="0" y="8" width="3" height="6" rx="1" fill="#2b5540"/><rect x="5" y="5" width="3" height="9" rx="1" fill="#2b5540"/><rect x="10" y="2" width="3" height="12" rx="1" fill="#2b5540"/></svg></span></a>
+            </div>
+            <div class="mega-promo-box">
+              <h4>Besoin sur mesure ?</h4>
+              <p>Vous ne trouvez pas la formation qu'il vous faut ? Construisons ensemble votre programme.</p>
+              <a href="rdv.html" class="mega-promo-btn">Prendre RDV</a>
+            </div>
           </div>
           <div class="mega-divider"></div>
-          <div class="mega-footer"><span>&#127891;</span> Formations certifiées <strong style="color:#1a1a2e;margin-left:4px;">QUALIOPI</strong></div>
+          <div class="mega-form-row2-label">Formations HubSpot par pôle</div>
+          <div class="mega-form-layout-row2">
+            <div class="mega-form-col">
+              <span class="mega-cat-pill purple">HubSpot Sales</span>
+              <a href="rdv.html" class="mega-form-item"><span class="mega-form-item-name">Pipeline &amp; CRM ventes</span><span class="mega-form-item-meta">14h</span></a>
+            </div>
+            <div class="mega-form-col">
+              <span class="mega-cat-pill teal">HubSpot Service</span>
+              <a href="rdv.html" class="mega-form-item"><span class="mega-form-item-name">Support &amp; tickets clients</span><span class="mega-form-item-meta">14h</span></a>
+            </div>
+            <div class="mega-form-col">
+              <span class="mega-cat-pill pink">HubSpot Marketing Automation</span>
+              <a href="rdv.html" class="mega-form-item"><span class="mega-form-item-name">Emails, workflows &amp; scoring</span><span class="mega-form-item-meta">14h</span></a>
+            </div>
+          </div>
+          <div class="mega-divider"></div>
+          <div class="mega-footer"><span>&#127891;</span> Toutes mes formations sont certifiées <strong style="color:#1a1a2e;margin-left:4px;">QUALIOPI</strong></div>
         </div>
       </li>
       <li><a href="use-cases.html" class="active">Use Case</a></li>
-      <li><a href="#">Qui suis-je ?</a></li>
+      <li><a href="rdv.html">Qui suis-je ?</a></li>
     </ul>
     <div><a href="rdv.html" class="btn-nav">Prendre Rendez-vous</a></div>
     <label class="nav-burger" for="nav-toggle"><span></span><span></span><span></span></label>
