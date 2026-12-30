@@ -1,427 +1,1223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Devinblack – Votre Croissance B2B Automatisée</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devinblack | Votre croissance B2B, structurée et automatisée</title>
+<meta name="description" content="Devinblack, Sophiane Ammour : consultant GTM, RevOps et Sales Ops pour entreprises B2B. Stratégie, leads, campagnes, CRM, automatisation (Make, n8n, Zapier, IA) et formations certifiées Qualiopi (HubSpot, GA4, ActiveCampaign).">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#fff;color:#1a1a2e;line-height:1.6;overflow-x:hidden;}
-img{max-width:100%;height:auto;display:block;}
-a{text-decoration:none;color:inherit;}
-ul{list-style:none;}
+/* =========================================================
+   PALETTE & TOKENS : changez --accent pour changer la couleur
+   ========================================================= */
+:root{
+  --accent:#B8492A;        /* terracotta : contraste 5,4:1 sur le fond */
+  --accent-ink:#9C3A1F;
+  --accent-soft:#F3E3DA;
+  --accent-line:#E7C3B3;
+  --bg:#F7F3EC;            /* crème */
+  --surface:#FFFDF9;
+  --ink:#1F1E1C;           /* anthracite */
+  --ink-2:#57534C;
+  --ink-3:#B3ADA2;         /* décoratif uniquement */
+  --line:#E6DFD3;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* échelle typographique : étiquettes, mini-écrans, interface, lecture, introductions, petits titres */
+  --t-xs:.8125rem; --t-sm:.875rem; --t-ui:1rem; --t-md:1.0625rem; --t-lg:clamp(1.125rem,1.7vw,1.25rem); --t-xl:1.5rem;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --gutter:16px; --rail:44px; --node:32px; --maxw:1200px; --radius:22px;
+  --shadow:0 1px 2px rgba(31,30,28,.04), 0 14px 34px -14px rgba(31,30,28,.14);
+  --shadow-lg:0 2px 4px rgba(31,30,28,.05), 0 26px 50px -18px rgba(31,30,28,.2);
+}
+@media (min-width:768px){ :root{ --gutter:32px; --rail:96px; --node:44px; } }
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,0.04);padding:0 24px;}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo svg{display:block;}
-.nav-links{display:flex;gap:6px;align-items:center;}
-.nav-links>li{position:relative;}
-.nav-links>li>a{color:#1a1a2e;font-size:15px;font-weight:500;padding:9px 20px;display:inline-flex;align-items:center;gap:7px;border-radius:10px;transition:all .2s;}
-.nav-links>li>a:hover{background:#f5f5f5;}
-.nav-links>li>a.bordered{border:1.5px solid #d8d8d8;}
-.nav-links>li>a.bordered:hover{border-color:#bbb;}
-.chevron{width:10px;height:6px;stroke:#1a1a2e;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
-.nav-links>li:hover .chevron{transform:rotate(180deg);}
-.btn-nav{display:inline-flex;align-items:center;background:#2b5540;color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:all .25s;white-space:nowrap;}
-.btn-nav:hover{background:#1e3d2e;transform:translateY(-1px);box-shadow:0 4px 16px rgba(43,85,64,.3);}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (min-width:768px){ body{font-size:18px} }
+svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
 
-/* MEGA MENU */
-.mega-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);padding:28px 32px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;z-index:200;}
-.mega-menu::before{content:'';position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-links>li:hover>.mega-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.mega-menu--solutions{width:680px;}
-.mega-menu--formations{width:480px;}
-.mega-grid{display:grid;gap:4px;}
-.mega-grid--2col{grid-template-columns:1fr 1fr;}
-.mega-grid--1col{grid-template-columns:1fr;}
-.mega-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;transition:background .18s;cursor:pointer;}
-.mega-item:hover{background:#f5f7f6;}
-.mega-item-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;}
-.mega-item-icon.green{background:#eaf5ef;}.mega-item-icon.purple{background:#f0edf7;}.mega-item-icon.blue{background:#edf2fb;}.mega-item-icon.orange{background:#fdf1e8;}.mega-item-icon.teal{background:#e8f4f4;}.mega-item-icon.pink{background:#fceef2;}
-.mega-item-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:3px;display:flex;align-items:center;gap:8px;}
-.mega-item-desc{font-size:12.5px;color:#6b7280;line-height:1.5;}
-.mega-tag{display:inline-block;background:#2b5540;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;}
-.mega-divider{height:1px;background:#eee;margin:12px 0;}
-.mega-footer{display:flex;align-items:center;gap:8px;padding:12px 16px 0;font-size:12.5px;color:#6b7280;}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0;font-optical-sizing:auto}
+@media (max-width:767px){ h1,h2,h3{font-weight:460} }
+h1{font-size:clamp(2.5rem,7vw,5.4rem)}
+h2{font-size:clamp(2rem,4.4vw,3.3rem)}
+h3{font-size:var(--t-xl);letter-spacing:-.01em}
+.hl{font-style:italic;color:var(--accent)}
+.kicker{font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin:0 0 18px}
+@media (max-width:480px){ .kicker{letter-spacing:.07em} }
+.kicker b{color:var(--accent);font-weight:600}
+.lede{font-size:var(--t-lg);color:var(--ink-2);max-width:34em;margin:20px 0 0}
+.points{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:16px}
+.points li{display:grid;grid-template-columns:24px 1fr;align-items:start}
+.points li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:.55em}
+.points strong{font-weight:600}
 
-/* LAYOUT */
-.container{max-width:1200px;margin:0 auto;padding:0 32px;}
-section{padding:100px 0;}
+/* ---------- Header ---------- */
+.site-header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(247,243,236,.84);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.site-header.scrolled{border-color:var(--line)}
+.bar{position:relative;max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);height:64px;display:flex;align-items:center;gap:16px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--serif);font-size:var(--t-lg)}
+.brand-role{font-size:var(--t-xs);color:var(--ink-2);letter-spacing:.04em}
+.where{margin-left:auto;display:none;align-items:center;gap:10px;font-size:var(--t-sm);color:var(--ink-2)}
+.where .num{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:600}
+@media (min-width:900px){ .where{display:flex} }
+.header-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+@media (min-width:900px){ .header-actions{margin-left:28px} }
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+.progress span{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+.menu-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:500 var(--t-sm)/1 var(--sans);color:var(--ink);cursor:pointer}
+.menu-btn:hover{border-color:var(--ink)}
+.menu-btn i{display:grid;gap:3px}
+.menu-btn i::before,.menu-btn i::after{content:"";width:14px;height:1.5px;background:currentColor;display:block}
+.menu{position:absolute;top:60px;right:var(--gutter);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:var(--shadow-lg);min-width:250px;display:none}
+.menu.open{display:block}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu a{display:flex;gap:12px;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:var(--t-ui)}
+.menu a:hover{background:var(--bg)}
+.menu a .n{color:var(--accent);font-variant-numeric:tabular-nums;width:22px;font-weight:600;font-size:var(--t-sm);padding-top:2px}
+.menu a[aria-current="step"]{background:var(--accent-soft)}
+.nav-uc{display:none;font-size:var(--t-ui);font-weight:500;text-decoration:none;padding:8px 12px;border-radius:999px}
+.nav-uc:hover{color:var(--accent-ink)}
+@media (min-width:960px){ .nav-uc{display:inline-block;white-space:nowrap} }
+.btn.hide-sm{display:none}
+@media (min-width:600px){ .btn.hide-sm{display:inline-flex} }
+.brand{white-space:nowrap}
+.menu-btn{white-space:nowrap}
 
-/* HERO */
-#hero{padding-top:140px;padding-bottom:80px;background:#fff;}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-.hero-title{font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:24px;color:#1a1a2e;}
-.hero-desc{font-size:1rem;color:#6b7280;line-height:1.7;margin-bottom:32px;max-width:500px;}
-.hero-form{display:flex;gap:0;max-width:460px;}
-.hero-form input{flex:1;padding:14px 20px;border:1.5px solid #d8d8d8;border-radius:12px 0 0 12px;font-size:14px;outline:none;font-family:inherit;background:#fff;}
-.hero-form input:focus{border-color:#2b5540;}
-.hero-form button{padding:14px 24px;background:#2b5540;color:#fff;border:none;border-radius:0 12px 12px 0;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:background .2s;}
-.hero-form button:hover{background:#1e3d2e;}
-.hero-visual{display:flex;justify-content:center;align-items:center;}
-.dashboard-card{background:#1a1a2e;border-radius:20px;padding:32px;width:100%;max-width:380px;color:#fff;position:relative;overflow:hidden;}
-.dashboard-card::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(43,85,64,.4),transparent);border-radius:50%;}
-.dash-label{font-size:.75rem;color:#8888a0;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
-.dash-number{font-size:3rem;font-weight:800;letter-spacing:-.04em;line-height:1;}
-.dash-sub{display:flex;align-items:center;gap:8px;margin-top:8px;}
-.dash-badge{background:rgba(50,200,120,.15);color:#32c878;font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:50px;}
-.dash-text{font-size:.85rem;color:#8888a0;}
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font:600 var(--t-ui)/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .45s var(--ease)}
+.btn-primary{background:var(--ink);color:var(--bg)}
+.btn-primary:hover{background:var(--accent)}
+.btn-ghost{border-color:var(--line);background:rgba(255,253,249,.6);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:10px 16px;font-size:var(--t-ui)}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr{transform:translateX(3px)}
 
-/* LOGOS */
-#logos{padding:40px 0;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;}
-.logos-row{display:flex;align-items:center;justify-content:center;gap:48px;opacity:.4;}
-.logo-placeholder{width:100px;height:32px;background:#d0d0d0;border-radius:6px;}
+/* ---------- Dot navigation (progression) ---------- */
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:none}
+@media (min-width:1340px){ .dots{display:block} }
+.dots ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:var(--t-xs);color:var(--ink-2);padding:2px 0}
+.dots .l{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s var(--ease);background:var(--bg);padding:2px 6px;border-radius:6px}
+.dots a:hover .l,.dots a:focus-visible .l{opacity:1;transform:none}
+.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink-3);transition:all .35s var(--ease)}
+.dots a.done i{background:var(--ink-3)}
+.dots a[aria-current="step"] i{background:var(--accent);border-color:var(--accent);transform:scale(1.45)}
 
-/* SERVICES */
-#services{background:#fff;}
-.services-top{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-bottom:60px;}
-.services-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;}
-.services-title span{color:#2b5540;}
-.services-desc{font-size:1rem;color:#6b7280;line-height:1.7;}
-.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.service-card{background:#f8f9fa;border:1px solid #eee;border-radius:16px;padding:28px;transition:all .3s;}
-.service-card:hover{border-color:#2b5540;transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);}
-.service-card-icon{width:48px;height:48px;background:#eaf5ef;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px;}
-.service-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:#1a1a2e;}
-.service-card p{font-size:.88rem;color:#6b7280;line-height:1.6;}
+/* ---------- Story + fil rouge ---------- */
+.story{position:relative}
+.thread{position:absolute;top:0;left:0;pointer-events:none;z-index:0;overflow:visible}
+.thread-track{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+.thread-draw{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
+.thread-tip{fill:var(--accent);transition:opacity .3s}
+.thread-halo{fill:var(--accent);opacity:.16}
+.story > section{position:relative;z-index:1}
 
-/* OFFRES */
-.offre-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:80px 0;}
-.offre-row.reverse{direction:rtl;}
-.offre-row.reverse>*{direction:ltr;}
-.offre-img{border-radius:20px;overflow:hidden;aspect-ratio:4/3;}
-.offre-img img{width:100%;height:100%;object-fit:cover;}
-.offre-content h2{font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:16px;}
-.offre-content p{font-size:.95rem;color:#6b7280;line-height:1.7;margin-bottom:20px;}
-.offre-link{color:#2b5540;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:6px;transition:gap .2s;}
-.offre-link:hover{gap:10px;}
-.check-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
-.check-list li{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#1a1a2e;}
-.check-list li::before{content:'';width:20px;height:20px;background:#2b5540;border-radius:50%;flex-shrink:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");background-size:12px;background-repeat:no-repeat;background-position:center;}
-.process-label{font-size:.82rem;font-weight:600;color:#2b5540;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;}
+/* ---------- Reveal ---------- */
+.js [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.js [data-reveal].is-in{opacity:1;transform:none}
 
-/* TESTIMONIALS */
-#testimonials{background:#f8f9fa;padding:100px 0;}
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-.testi-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:28px;transition:all .3s;}
-.testi-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);}
-.stars{color:#f0b429;font-size:.9rem;margin-bottom:14px;letter-spacing:2px;}
-.testi-text{font-size:.9rem;color:#555;line-height:1.7;margin-bottom:20px;font-style:italic;}
-.testi-author{display:flex;align-items:center;gap:12px;}
-.author-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;}
-.author-avatar img{width:100%;height:100%;object-fit:cover;}
-.author-name{font-size:.9rem;font-weight:600;color:#1a1a2e;}
-.author-role{font-size:.78rem;color:#6b7280;}
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:128px var(--gutter) 110px;overflow:hidden}
+.hero > *{position:relative;z-index:1}
+.hero h1{max-width:11.5em}
+.hero .lede{margin-inline:auto}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.chain{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 4px;margin:44px 0 0;padding:0;list-style:none;font-size:var(--t-sm);color:var(--ink-2);max-width:56em}
+.chain li{display:flex;align-items:center;gap:4px}
+.chain li:not(:last-child)::after{content:"→";color:var(--ink-3);margin-left:2px}
+.chain a{text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,249,.7);transition:border-color .3s,color .3s}
+.chain a:hover{border-color:var(--accent);color:var(--accent-ink)}
+.hero-start{margin-top:64px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:var(--t-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.start-node{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft);animation:pulse 2.6s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 6px var(--accent-soft)}50%{box-shadow:0 0 0 12px rgba(243,227,218,.4)}}
+.shape{position:absolute;z-index:0 !important;pointer-events:none}
+.shape-a{width:min(46vw,520px);left:-12vw;top:10vh}
+.shape-b{width:min(30vw,340px);right:-6vw;top:18vh}
+.shape-c{width:120px;right:14vw;bottom:14vh}
+@media (max-width:767px){ .shape-b,.shape-c{display:none} .shape-a{width:80vw;left:-40vw;top:6vh} }
 
-/* CTA */
-#cta-banner{background:#1a2e22;padding:60px 0;position:relative;overflow:hidden;}
-#cta-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#2b5540,#1a2e22);}
-.cta-inner{position:relative;z-index:1;text-align:center;color:#fff;}
-.cta-inner h2{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:700;margin-bottom:12px;}
-.cta-inner p{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;}
-.cta-form{display:flex;gap:0;max-width:500px;margin:0 auto;}
-.cta-form input{flex:1;padding:14px 20px;border:none;border-radius:12px 0 0 12px;font-size:14px;font-family:inherit;outline:none;}
-.cta-form button{padding:14px 24px;background:#f0b429;color:#1a1a2e;border:none;border-radius:0 12px 12px 0;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .2s;}
-.cta-form button:hover{background:#ffd166;}
+/* ---------- Steps ---------- */
+.step{padding:clamp(88px,13vh,150px) 0;scroll-margin-top:64px}
+.step-grid{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}
+.node{width:var(--node);height:var(--node);border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--line);font:600 var(--t-xs)/1 var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums;transition:background .5s,color .5s,border-color .5s,box-shadow .5s;margin-top:-6px}
+.node.reached{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 6px var(--accent-soft)}
+.step-body{display:grid;gap:44px}
+@media (min-width:960px){ .step-body{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:72px;align-items:start} .viz-col{margin-top:8px} }
+@media (max-width:959px){ .viz-col{margin-left:calc(-1 * var(--rail))} }
+/* Relais d'automatisation entre les sections */
+.relay-rail,.relay-text{margin-top:64px}
+.relay{position:relative;width:calc(var(--node) - 6px);height:calc(var(--node) - 6px);margin:-2px 0 0 3px;border-radius:10px;display:grid;place-items:center;background:var(--bg);border:1.5px dashed var(--ink-3);color:var(--ink-2);transition:background .5s,border-color .5s,color .5s,box-shadow .5s,border-style 0s .2s}
+.relay svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.relay::after{content:"✓";position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 9px/16px var(--sans);text-align:center;transform:scale(0);transition:transform .4s var(--ease) .25s}
+.relay.reached{background:var(--accent);border:1.5px solid var(--accent);color:#fff;box-shadow:0 0 0 5px var(--accent-soft)}
+.relay.reached::after{transform:scale(1)}
+.relay-rule{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:var(--t-ui);line-height:1.35}
+.relay-tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+@media (max-width:767px){ .relay-tag{margin-right:45%} }
+.relay-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.relay-when{font-weight:600}
+.relay-arrow{color:var(--accent)}
+.relay-then{color:var(--ink-2)}
+.relay-text .next{margin-top:14px}
+.auto-note{margin:28px 0 0;padding:14px 16px;border-left:2px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;font-size:var(--t-ui);color:var(--ink-2)}
+.auto-note b{font-style:normal;font-family:var(--sans);font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);display:block;margin-bottom:4px}
+.thread-flow{fill:none;stroke:var(--accent-ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:0 46;opacity:0;transition:opacity .8s}
+.story.auto .thread-flow{opacity:.9;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-46}}
+@media (prefers-reduced-motion: reduce){ .story.auto .thread-flow{opacity:0} }
 
-/* FOOTER */
-footer{background:#0f1117;color:#8888a0;padding:60px 0 30px;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
-.footer-brand p{font-size:.82rem;line-height:1.7;margin-top:14px;}
-.footer-col h4{color:#fff;font-size:.85rem;font-weight:600;margin-bottom:16px;}
-.footer-col ul{display:flex;flex-direction:column;gap:9px;}
-.footer-col ul a{color:#8888a0;font-size:.82rem;transition:color .2s;}
-.footer-col ul a:hover{color:#2b5540;}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.footer-bottom p{font-size:.78rem;color:#555568;}
-.footer-legal{display:flex;gap:20px;}
-.footer-legal a{color:#555568;font-size:.78rem;transition:color .2s;}
-.footer-legal a:hover{color:#8888a0;}
+.next{margin:64px 0 0;display:block;font-family:var(--serif);font-style:italic;font-size:var(--t-lg);color:var(--ink-2)}
+.lead-t,.lead-s,.stage-t,.stage-s,.brick-t,.brick-s{display:block}
+.next a{text-decoration:none;border-bottom:1px solid var(--accent-line)}
+.next a:hover{color:var(--accent-ink)}
 
-.section-title{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:center;margin-bottom:16px;}
+/* ---------- Visual cards ---------- */
+.viz{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,3vw,32px);box-shadow:var(--shadow);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+@media (hover:hover){ .viz:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)} }
+.viz-cap{display:flex;justify-content:space-between;gap:12px;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:600;margin-bottom:20px}
+.viz-cap span:last-child{white-space:nowrap}
+.swap{display:inline-grid;text-align:right}
+.swap > span{grid-area:1/1;transition:opacity .6s}
+.swap .b{opacity:0}
+.done .swap .a{opacity:0}
+.done .swap .b{opacity:1;color:var(--accent-ink);transition-delay:.3s}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-size:var(--t-xs);padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.tag.on{border-color:var(--accent-line);background:var(--accent-soft)}
 
-@media(max-width:900px){
-  .hero-grid,.services-top,.services-grid,.offre-row,.offre-row.reverse,.testi-grid,.footer-grid{grid-template-columns:1fr;}
-  .offre-row.reverse{direction:ltr;}
-  nav .nav-links{display:none;}
+/* 01 : Target */
+.target{width:100%;max-width:360px;margin:0 auto;aspect-ratio:1}
+.ring{fill:none;stroke:var(--line);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:scale(1.25);opacity:0;transition:transform 1.3s var(--ease),opacity 1s}
+.ring.r2{transition-delay:.12s}
+.ring.icp{stroke:var(--accent);stroke-dasharray:3 4;transition-delay:.24s}
+.play .ring{transform:scale(1);opacity:1}
+.ring-label{paint-order:stroke;stroke:var(--surface);stroke-width:6px;stroke-linejoin:round;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;fill:var(--ink-2);opacity:0;transition:opacity .8s 1.1s}
+.ring-label.icp{fill:var(--accent-ink)}
+.play .ring-label{opacity:1}
+.dot{fill:var(--ink-3);transform:translate(var(--tx),var(--ty));transition:transform 1.6s var(--ease) var(--dl),opacity .8s 1.5s,fill .8s 1.5s}
+.play .dot{transform:translate(0,0)}
+.play .dot.out{opacity:.28}
+.play .dot.fit{fill:var(--accent)}
+
+/* 02 : Leads */
+.leads{position:relative;height:400px}
+.lead{position:absolute;left:0;right:0;top:0;height:60px;transform:translateY(calc(var(--i) * 68px));transition:transform 1s var(--ease),opacity .6s,border-color .6s,background .6s;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:var(--t-xs);font-weight:600;color:var(--ink-2)}
+.lead-t{font-size:var(--t-sm);font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lead-s{font-size:var(--t-xs);color:var(--ink-2);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:56px}
+.score b{font-size:var(--t-sm);font-variant-numeric:tabular-nums;font-weight:600}
+.meter{width:56px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+@media (max-width:480px){ .lead{gap:10px;padding:0 10px} .score{min-width:40px} .meter{width:40px} }
+.meter i{display:block;height:100%;width:calc(var(--s) * 1%);background:var(--ink-3);transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease) .2s,background .6s}
+.play .meter i{transform:scaleX(1)}
+.done .lead.fit{border-color:var(--accent-line);background:linear-gradient(90deg,var(--accent-soft),var(--surface) 55%)}
+.done .lead.fit .meter i{background:var(--accent)}
+.done .lead.fit .avatar{background:var(--accent);border-color:var(--accent);color:#fff}
+.done .lead.mid{opacity:.72}
+.done .lead.out{opacity:.42}
+.leads-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:var(--t-xs);color:var(--ink-2)}
+.leads-legend span{display:inline-flex;align-items:center;gap:8px}
+.leads-legend span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.leads-legend span.dim::before{background:var(--ink-3)}
+
+/* 03 : Sequence */
+.seq{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.seq-track,.seq-fill{position:absolute;top:20px;left:10%;right:10%;height:2px;background:var(--line)}
+.seq-fill{background:var(--accent);transform-origin:left;transform:scaleX(0);transition:transform 2.4s linear .2s}
+.play .seq-fill{transform:scaleX(1)}
+.seq-step{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.seq-dot{width:42px;height:42px;border-radius:50%;background:var(--surface);border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink-2);transition:background .4s,border-color .4s,color .4s;transition-delay:calc(.2s + var(--k) * .58s)}
+.seq-dot svg{width:18px;height:18px}
+.play .seq-dot{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.play .seq-step:last-child .seq-dot{background:var(--accent);color:#fff}
+.seq-day{font-size:var(--t-xs);color:var(--ink-2);font-weight:600;letter-spacing:.06em}
+.seq-ch{font-size:var(--t-sm);line-height:1.25}
+.kpis{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.kpis p{margin:0 0 12px;font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center;gap:14px;font-size:var(--t-sm);padding:6px 0}
+.kpi .bars{display:flex;align-items:flex-end;gap:4px;height:24px}
+.kpi .bars i{flex:1;background:var(--accent-soft);border-radius:3px 3px 0 0;height:calc(var(--h) * 1%);transform-origin:bottom;transform:scaleY(0);transition:transform .8s var(--ease);transition-delay:calc(2.6s + var(--k) * .08s)}
+.kpi .bars i:last-child{background:var(--accent)}
+.play .kpi .bars i{transform:scaleY(1)}
+.b2b{margin-top:32px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:20px;border-radius:18px;background:var(--surface);border:1px solid var(--accent-line)}
+.b2b-mark{font-family:var(--serif);font-size:var(--t-xl);line-height:1;color:var(--accent);white-space:nowrap;padding-top:2px}
+.b2b p{margin:0;font-size:var(--t-md);color:var(--ink-2)}
+.b2b strong{color:var(--ink)}
+
+/* 04 : Process */
+.stages{position:relative;display:grid;gap:10px}
+.stages::before{content:"";position:absolute;left:29px;top:26px;bottom:26px;width:1.5px;background:var(--accent);transform-origin:top;transform:scaleY(0);transition:transform 1s var(--ease) 1.1s}
+.play .stages::before{transform:scaleY(1)}
+.stage{position:relative;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transform:translate(var(--x),var(--y)) rotate(var(--r));transition:transform 1.1s var(--ease),border-color .6s;transition-delay:calc(var(--k) * .09s)}
+.play .stage{transform:none}
+.stage-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:var(--t-xs);font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--ink-2);transition:all .5s 1.2s;position:relative;z-index:1}
+.play .stage-n{background:var(--accent);border-color:var(--accent);color:#fff}
+.stage-t{font-size:var(--t-sm);font-weight:600;line-height:1.25}
+.stage-s{font-size:var(--t-xs);color:var(--ink-2);line-height:1.3}
+.owner{font-size:var(--t-xs);padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink-2);white-space:nowrap}
+
+/* 05 : Automation bricks */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.bricks{display:flex;flex-direction:column;overflow:hidden;padding:0 1px 1px}
+.brick{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);margin-top:22px;opacity:0;transform:translateX(var(--from));transition:transform .9s var(--ease),opacity .6s,margin-top .7s var(--ease),border-color .6s;transition-delay:calc(var(--k) * .2s),calc(var(--k) * .2s),calc(1s + var(--k) * .1s),1.6s}
+.brick:first-child{margin-top:0}
+.brick:nth-child(1){z-index:4}.brick:nth-child(2){z-index:3}.brick:nth-child(3){z-index:2}.brick:nth-child(4){z-index:1}
+.brick:not(:last-child)::after{content:"";position:absolute;left:34px;bottom:-11px;width:20px;height:11px;background:inherit;border:1.5px solid var(--line);border-top:0;border-radius:0 0 8px 8px;transition:border-color .6s 1.6s}
+.play .brick{opacity:1;transform:none;margin-top:-1.5px;border-color:var(--accent-line)}
+.play .brick::after{border-color:var(--accent-line)}
+.brick-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink)}
+.brick-ic svg{width:18px;height:18px}
+.brick-t{font-size:var(--t-sm);font-weight:600;line-height:1.25}
+.brick-s{font-size:var(--t-xs);color:var(--ink-2);line-height:1.3}
+.doc{margin-top:22px;padding:18px 18px 16px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}
+.doc-h{display:flex;align-items:center;gap:10px;font-size:var(--t-sm);font-weight:600;margin-bottom:10px}
+.doc-h svg{width:18px;height:18px;color:var(--accent)}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:var(--t-sm);color:var(--ink-2)}
+@media (max-width:420px){ .checks{grid-template-columns:1fr} }
+.checks li{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.checks svg{flex:0 0 16px;width:16px;height:16px;margin-top:1px}
+.checks circle{fill:none;stroke:var(--line);stroke-width:1.5;transition:fill .4s,stroke .4s;transition-delay:calc(1.9s + var(--k) * .2s)}
+.checks path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:12;stroke-dashoffset:12;transition:stroke-dashoffset .4s;transition-delay:calc(2s + var(--k) * .2s)}
+.play .checks circle{fill:var(--accent);stroke:var(--accent)}
+.play .checks path{stroke-dashoffset:0}
+
+/* 06 : Gauge */
+.gauge{width:100%;max-width:340px;margin:0 auto}
+.g-bg{fill:none;stroke:var(--line);stroke-width:12;stroke-linecap:round}
+.g-fill{fill:none;stroke:var(--accent);stroke-width:12;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.2s var(--ease) .3s}
+.play .g-fill{stroke-dashoffset:0}
+.g-mark{fill:var(--surface);stroke:var(--line);stroke-width:2;transition:fill .4s,stroke .4s;transition-delay:calc(.3s + var(--k) * .7s)}
+.play .g-mark{fill:var(--accent);stroke:var(--surface)}
+.g-small{font:600 10.5px var(--sans);letter-spacing:.06em;text-transform:uppercase;fill:var(--ink-2)}
+.g-word{font-family:var(--serif);font-size:24px;fill:var(--ink);transition:opacity .6s}
+.g-word.b{opacity:0;fill:var(--accent-ink)}
+.play .g-word.a{opacity:0;transition-delay:1.6s}
+.play .g-word.b{opacity:1;transition-delay:1.9s}
+.modules{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.modules li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);font-size:var(--t-sm);transition:border-color .5s,background .5s;transition-delay:calc(.3s + var(--k) * .7s)}
+.modules li span{font-size:var(--t-xs);font-weight:600;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink-2);transition:all .5s;transition-delay:inherit}
+.modules small{display:block;color:var(--ink-2);font-size:var(--t-xs)}
+.play .modules li{border-color:var(--accent-line);background:linear-gradient(90deg,var(--accent-soft),var(--surface) 60%)}
+.play .modules li span{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* 07 : Co-réalisation */
+.phases{display:grid;gap:14px;margin-top:36px}
+@media (min-width:700px){ .phases{grid-template-columns:1fr 1fr} }
+.phase{padding:22px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+@media (hover:hover){ .phase:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)} }
+.phase .ph{font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent-ink);margin:0 0 10px}
+.phase h3{margin-bottom:8px}
+.phase p{margin:0;font-size:var(--t-md);color:var(--ink-2)}
+.result{margin-top:14px;padding:16px 22px;border-radius:18px;background:var(--ink);color:var(--bg);display:flex;gap:14px;align-items:center;font-size:var(--t-ui)}
+.result span{max-width:36em}
+.result b{font-family:var(--serif);font-weight:400;font-style:italic;color:#F3C9B6;white-space:nowrap}
+@media (min-width:700px){ .result{grid-column:1/-1} }
+.converge-row{grid-column:1/-1;position:relative;padding-top:24px}
+.waypoint{position:absolute;left:calc(var(--node) / 2 - 1px);top:0;width:2px;height:2px}
+.converge{position:relative;width:100%;max-width:560px;margin:48px auto 0;aspect-ratio:1}
+.converge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 5;vector-effect:non-scaling-stroke}
+.c-line{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease);transition-delay:calc(.2s + var(--k) * .14s)}
+.play .c-line{stroke-dashoffset:0}
+.c-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:var(--t-sm);text-decoration:none;white-space:nowrap;box-shadow:var(--shadow);transition:border-color .5s,transform .4s var(--ease);transition-delay:calc(.2s + var(--k) * .14s),0s}
+.c-node span{font-size:var(--t-xs);font-weight:600;color:var(--accent)}
+.play .c-node{border-color:var(--accent-line)}
+.c-node:hover{transform:translate(-50%,-50%) scale(1.05)}
+@media (max-width:520px){ .c-node{font-size:var(--t-xs);padding:6px 10px;gap:6px} }
+.core{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;margin:-19% 0 0 -19%;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-content:center;text-align:center;padding:10px;transform:scale(.55);opacity:.0;transition:transform 1.1s var(--ease) 1.1s,opacity .8s 1.1s,box-shadow .6s}
+.play .core{transform:scale(1);opacity:1}
+.core.reached{box-shadow:0 0 0 10px var(--accent-soft)}
+.core span{font-family:var(--serif);font-size:clamp(.9rem,2.4vw,1.35rem);line-height:1.15}
+.core em{display:block;margin-top:6px;font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#F3C9B6}
+
+/* Hero : preuves */
+.proof{margin-top:44px;display:grid;gap:18px;justify-items:center}
+.proof-stats{margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font-size:var(--t-sm);color:var(--ink-2)}
+.proof-stats b{font-family:var(--serif);font-weight:500;font-size:var(--t-lg);color:var(--ink);margin-right:4px}
+.logos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;font-family:var(--serif);font-size:var(--t-ui);letter-spacing:.02em;color:var(--ink-2)}
+
+/* Preuves */
+.proofs{padding:clamp(88px,13vh,150px) var(--gutter) 0;text-align:center;scroll-margin-top:64px}
+.proofs .node{margin:0 auto 32px}
+.proofs-head h2{max-width:14em;margin:0 auto}
+.proofs-head .lede{margin-inline:auto}
+.cases{max-width:var(--maxw);margin:48px auto 0;display:grid;gap:16px;text-align:left}
+@media (min-width:900px){ .cases{grid-template-columns:repeat(3,1fr)} }
+.case{display:flex;flex-direction:column;padding:26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+@media (hover:hover){ .case:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)} }
+.case{position:relative}
+.case h3 a{text-decoration:none}
+.case h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.case h3 a:focus-visible{outline:none}
+.case:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.case-go{margin:20px 0 0;font-size:var(--t-ui);font-weight:600;color:var(--accent-ink)}
+.case:hover .case-go{text-decoration:underline;text-underline-offset:4px}
+.cases-all{margin:26px 0 0;font-weight:600}
+.cases-all a{color:var(--accent-ink);text-underline-offset:4px}
+.case-tools{margin:0 0 14px;font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--accent-ink)}
+.case h3{margin-bottom:10px}
+.case > p:not(.case-tools):not(.case-go){margin:0 0 22px;font-size:var(--t-md);color:var(--ink-2)}
+.case-kpis{margin:auto 0 0;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:28px}
+.case-kpis dt{font-size:var(--t-xs);color:var(--ink-2)}
+.case-kpis dd{margin:2px 0 0;font-family:var(--serif);font-size:var(--t-xl);line-height:1.1}
+.about-quote{max-width:var(--maxw);margin:16px auto 0;display:grid;gap:16px;text-align:left}
+@media (min-width:900px){ .about-quote{grid-template-columns:1.4fr 1fr} }
+.quote{margin:0;padding:30px;border-radius:var(--radius);background:var(--ink);color:var(--bg)}
+.stars{color:#F3C9B6;letter-spacing:.2em;font-size:var(--t-sm)}
+.quote blockquote{margin:14px 0 18px}
+.quote blockquote p{margin:0;font-family:var(--serif);font-size:var(--t-lg);line-height:1.4}
+.quote figcaption{font-size:var(--t-sm);color:#D8D1C5}
+.quote figcaption b{color:var(--bg);font-weight:600}
+.about{padding:30px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.about h3{margin-bottom:12px}
+.about p:last-child{margin:0;font-size:var(--t-md);color:var(--ink-2)}
+
+/* Trouver mon offre */
+.finder{max-width:920px;margin:44px auto 0;display:grid;gap:16px;text-align:left}
+@media (min-width:860px){ .finder{grid-template-columns:1fr 1.3fr;gap:24px} }
+.situations{display:grid;gap:8px;align-content:start}
+.situations button{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;text-align:left;font:500 var(--t-ui)/1.35 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:background .3s,border-color .3s}
+.situations button:hover{border-color:var(--ink-3)}
+.situations button span{font-size:var(--t-xs);font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.situations button em{font-style:normal;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 8px;grid-column:2;justify-self:start;margin-left:0;white-space:nowrap}
+.situations button[aria-selected="true"]{background:var(--surface);border-color:var(--accent);box-shadow:var(--shadow)}
+.situations button[aria-selected="true"] span{color:var(--accent)}
+.offer{padding:clamp(22px,3vw,32px);border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.offer.swap-in{animation:offerIn .5s var(--ease)}
+@keyframes offerIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.offer-type{margin:0 0 10px;font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent-ink)}
+.offer h3{margin-bottom:10px}
+.offer > p#o-desc{margin:0;font-size:var(--t-md);color:var(--ink-2)}
+.offer-facts{margin:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.offer-facts div{padding:10px 12px;border-radius:12px;background:var(--bg)}
+.offer-facts dt{font-size:var(--t-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.offer-facts dd{margin:2px 0 0;font-size:var(--t-ui);font-weight:600;line-height:1.3}
+@media (max-width:480px){ .offer-facts{grid-template-columns:1fr} }
+.offer-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:var(--t-ui)}
+.offer-list li{display:flex;gap:10px;align-items:baseline}
+.offer-list li::before{content:"✓";color:var(--accent);font-weight:600}
+.offer-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.offer-foot small{color:var(--ink-2);font-size:var(--t-sm);flex:1 1 200px}
+
+/* 08 : CTA */
+.cta{padding:clamp(88px,13vh,150px) var(--gutter) 96px;text-align:center;scroll-margin-top:64px}
+.cta .node{margin:0 auto 32px}
+.cta h2{max-width:14em;margin:0 auto}
+.cta .lede{margin-inline:auto}
+.cta-box{max-width:920px;margin:48px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,44px);display:grid;gap:36px;text-align:left;box-shadow:var(--shadow-lg)}
+@media (min-width:860px){ .cta-box{grid-template-columns:1fr 1.3fr;gap:48px} }
+.cta-side h3{margin-bottom:10px}
+.cta-side p{margin:0 0 22px;color:var(--ink-2);font-size:var(--t-md)}
+.cta-side .alt{margin-top:22px;font-size:var(--t-ui);color:var(--ink-2)}
+.cta-side .alt a{color:var(--ink);font-weight:500}
+form{display:grid;gap:14px}
+.row{display:grid;gap:14px}
+@media (min-width:560px){ .row{grid-template-columns:1fr 1fr} }
+label{display:block;font-size:var(--t-sm);font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:var(--t-ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{min-height:110px;resize:vertical}
+.form-foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.form-foot small{color:var(--ink-2);font-size:var(--t-xs)}
+.status{font-size:var(--t-sm);color:var(--accent-ink);min-height:1.2em;margin:0}
+
+footer{border-top:1px solid var(--line);padding:32px var(--gutter);font-size:var(--t-sm);color:var(--ink-2)}
+footer .in{max-width:var(--maxw);margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--accent-ink)}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;transition-delay:0s !important}
+  .js [data-reveal]{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <svg width="42" height="32" viewBox="0 0 42 32" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2" y="2" width="7" height="28" rx="2" fill="#1a1a2e"/>
-        <rect x="13" y="8" width="7" height="22" rx="2" fill="#1a1a2e"/>
-        <rect x="24" y="2" width="7" height="28" rx="2" fill="#1a1a2e"/>
-        <rect x="35" y="10" width="5" height="12" rx="2" fill="#2b5540"/>
-      </svg>
+<header class="site-header" id="top">
+  <div class="bar">
+    <a class="brand" href="#accueil" aria-label="Retour en haut de page">
+      <span class="brand-name" data-cfg="brand">Devinblack</span>
+      <span class="brand-role">GTM · RevOps · Sales Ops</span>
     </a>
-    <ul class="nav-links">
-      <li>
-        <a href="#" class="bordered">Solutions <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
-        <div class="mega-menu mega-menu--solutions">
-          <div class="mega-grid mega-grid--2col">
-            <a href="recherche-leads.html" class="mega-item"><div class="mega-item-icon green">&#128640;</div><div class="mega-item-text"><div class="mega-item-title">Besoin de nouvelles leads <span class="mega-tag">Populaire</span></div><div class="mega-item-desc">Faites grandir votre entreprise et soyez dans la boîte mail de vos prospects.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon purple">&#128202;</div><div class="mega-item-text"><div class="mega-item-title">Comprendre mes données</div><div class="mega-item-desc">Vous avez des données mais n'avez pas pour habitude de prendre des décisions en fonction d'elles.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon blue">&#9889;</div><div class="mega-item-text"><div class="mega-item-title">Traiter mes leads efficacement</div><div class="mega-item-desc">Vous avez des leads entrantes mais besoin d'une meilleure gestion et d'un suivi automatisé.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon teal">&#128269;</div><div class="mega-item-text"><div class="mega-item-title">Besoin d'un audit Global</div><div class="mega-item-desc">Vous n'arrivez pas à avoir une vision claire des actions à mener pour grandir.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#129302;</div><div class="mega-item-text"><div class="mega-item-title">Gagner du temps sur mes process</div><div class="mega-item-desc">Vous avez beaucoup de double saisie et des tâches redondantes.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon pink">&#127919;</div><div class="mega-item-text"><div class="mega-item-title">Pages de ventes</div><div class="mega-item-desc">Besoin d'une présence personnalisée pour convaincre vos prospects.</div></div></a>
-          </div>
-        </div>
-      </li>
-      <li>
-        <a href="#">Formations <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
-        <div class="mega-menu mega-menu--formations">
-          <div class="mega-grid mega-grid--1col">
-            <a href="formation-ga4.html" class="mega-item"><div class="mega-item-icon blue">&#128200;</div><div class="mega-item-text"><div class="mega-item-title">Google Analytics 4</div><div class="mega-item-desc">Maîtrisez GA4 de A à Z : configuration, rapports, événements et conversions.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#128236;</div><div class="mega-item-text"><div class="mega-item-title">ActiveCampaign</div><div class="mega-item-desc">Automatisez votre marketing et votre CRM.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon green">&#128279;</div><div class="mega-item-text"><div class="mega-item-title">HubSpot CRM</div><div class="mega-item-desc">Pipeline commercial, marketing automation et reporting.</div></div></a>
-          </div>
-          <div class="mega-divider"></div>
-          <div class="mega-footer"><span>&#127891;</span> Toutes mes formations sont certifiées <strong style="color:#1a1a2e;margin-left:4px;">QUALIOPI</strong></div>
-        </div>
-      </li>
-      <li><a href="use-cases.html">Use Case</a></li>
-      <li><a href="#">Qui suis-je ?</a></li>
-    </ul>
-    <div><a href="#cta-banner" class="btn-nav">Prendre Rendez-vous</a></div>
+    <p class="where" aria-live="polite"><span class="num" id="whereNum">00</span><span id="whereTitle">Introduction</span></p>
+    <div class="header-actions">
+      <a class="nav-uc" href="use-cases.html">Use cases</a>
+      <a class="nav-uc" href="formations.html">Formations</a>
+      <a class="nav-uc" href="qui-suis-je.html">Qui suis-je ?</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Sommaire</button>
+      <a class="btn btn-primary btn-sm hide-sm magnetic" href="#contact">Prendre rendez-vous</a>
+    </div>
+    <nav class="menu" id="menu" aria-label="Sommaire">
+      <ol>
+        <li><a href="#strategie" data-nav="1"><span class="n">01</span>Stratégie</a></li>
+        <li><a href="#leads" data-nav="2"><span class="n">02</span>Leads</a></li>
+        <li><a href="#campagnes" data-nav="3"><span class="n">03</span>Campagnes</a></li>
+        <li><a href="#processus" data-nav="4"><span class="n">04</span>Processus</a></li>
+        <li><a href="#automatisation" data-nav="5"><span class="n">05</span>Automatisation</a></li>
+        <li><a href="#formation" data-nav="6"><span class="n">06</span>Formation</a></li>
+        <li><a href="#co-realisation" data-nav="7"><span class="n">07</span>Co-réalisation</a></li>
+        <li><a href="#preuves" data-nav="8"><span class="n">✓</span>Preuves & avis</a></li>
+        <li><a href="#contact" data-nav="9"><span class="n">→</span>Trouver mon offre</a></li>
+        <li><a href="use-cases.html"><span class="n">↗</span>Tous les use cases</a></li>
+        <li><a href="formations.html"><span class="n">↗</span>Toutes les formations</a></li>
+        <li><a href="qui-suis-je.html"><span class="n">↗</span>Qui suis-je ?</a></li>
+      </ol>
+    </nav>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
   </div>
+</header>
+
+<nav class="dots" aria-label="Progression dans l’histoire">
+  <ol>
+    <li><a href="#strategie" data-dot="1"><span class="l">01 Stratégie</span><i></i></a></li>
+    <li><a href="#leads" data-dot="2"><span class="l">02 Leads</span><i></i></a></li>
+    <li><a href="#campagnes" data-dot="3"><span class="l">03 Campagnes</span><i></i></a></li>
+    <li><a href="#processus" data-dot="4"><span class="l">04 Processus</span><i></i></a></li>
+    <li><a href="#automatisation" data-dot="5"><span class="l">05 Automatisation</span><i></i></a></li>
+    <li><a href="#formation" data-dot="6"><span class="l">06 Formation</span><i></i></a></li>
+    <li><a href="#co-realisation" data-dot="7"><span class="l">07 Co-réalisation</span><i></i></a></li>
+    <li><a href="#preuves" data-dot="8"><span class="l">Preuves & avis</span><i></i></a></li>
+    <li><a href="#contact" data-dot="9"><span class="l">Trouver mon offre</span><i></i></a></li>
+  </ol>
 </nav>
 
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
+<main class="story" id="contenu">
+  <svg class="thread" aria-hidden="true" focusable="false">
+    <defs><mask id="drawnMask" maskUnits="userSpaceOnUse"><path class="thread-mask" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></mask></defs>
+    <path class="thread-track"/>
+    <path class="thread-draw"/>
+    <path class="thread-flow" mask="url(#drawnMask)"/>
+    <circle class="thread-halo" r="11" cx="-50" cy="-50"/>
+    <circle class="thread-tip" r="4.5" cx="-50" cy="-50"/>
+  </svg>
+
+  <!-- ===================== 0. HERO ===================== -->
+  <section class="hero" id="accueil" data-step="0" data-title="Introduction" aria-labelledby="h-hero">
+    <svg class="shape shape-a" data-speed="0.12" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="none" stroke="#E6DFD3" stroke-width=".8"/><circle cx="100" cy="100" r="64" fill="none" stroke="#E6DFD3" stroke-width=".8"/></svg>
+    <svg class="shape shape-b" data-speed="-0.08" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#F3E3DA" opacity=".7"/></svg>
+    <svg class="shape shape-c" data-speed="0.22" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 95 A90 90 0 0 1 95 5" fill="none" stroke="#B8492A" stroke-width="1.2" stroke-linecap="round"/></svg>
+
+    <p class="kicker" data-reveal>GTM, RevOps & Sales Ops · <b>B2B uniquement</b></p>
+    <h1 id="h-hero" data-reveal style="--d:1">Votre croissance B2B, <span class="hl">structurée</span> et automatisée.</h1>
+    <p class="lede" data-reveal style="--d:2">Je construis avec vous une machine commerciale complète, de la stratégie à l’automatisation, puis je forme vos équipes pour qu’elles la pilotent seules. En offre packagée ou sur mesure, selon vos besoins et votre budget.</p>
+    <div class="hero-ctas" data-reveal style="--d:3">
+      <a class="btn btn-primary magnetic" href="#contact">Discutons de votre projet <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost magnetic" href="#strategie">Voir la méthode</a>
+    </div>
+    <ol class="chain" aria-label="Les étapes, dans l’ordre" data-reveal style="--d:4">
+      <li><a href="#strategie">Stratégie</a></li>
+      <li><a href="#leads">Leads</a></li>
+      <li><a href="#campagnes">Campagnes</a></li>
+      <li><a href="#processus">Process</a></li>
+      <li><a href="#automatisation">Automatisation</a></li>
+      <li><a href="#formation">Formation</a></li>
+    </ol>
+    <div class="proof" data-reveal style="--d:5">
+      <p class="proof-stats"><span><b>80+</b> entreprises accompagnées</span><span><b>10 ans</b> d’expertise data & automatisation</span><span><b>Qualiopi</b> formations finançables OPCO</span></p>
+      <p class="sr-only">Ils m’ont fait confiance :</p>
+      <ul class="logos" aria-label="Références clients">
+        <li>Saint-Gobain</li><li>DGAC</li><li>Institut Pasteur</li><li>SupdePub</li><li>Geolid</li>
+      </ul>
+    </div>
+    <div class="hero-start" aria-hidden="true">
+      <span>Suivez le fil</span>
+      <span class="start-node" data-node></span>
+    </div>
+  </section>
+
+  <!-- ===================== 1. STRATÉGIE ===================== -->
+  <section class="step" id="strategie" data-step="1" data-title="Stratégie" aria-labelledby="h-1">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">01</span></div>
       <div>
-        <h1 class="hero-title">Votre Croissance B2B Automatisée</h1>
-        <p class="hero-desc">Des offres packagées ou personnalisées en fonction de vos besoins et budget. Je vous aide à mettre en place, optimiser et suivre une stratégie de croissance B2B de bout en bout. Installation d'outils, formations et conseils, au service de vos performances.</p>
-        <div class="hero-form">
-          <input type="tel" placeholder="Votre numéro de téléphone">
-          <button>Demande de rappel</button>
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="dashboard-card">
-          <div class="dash-label">Dashboard en temps réel</div>
-          <div class="dash-number">186k21</div>
-          <div class="dash-sub">
-            <span class="dash-badge">+18%</span>
-            <span class="dash-text">Mails Envoyés</span>
+        <div class="step-body">
+          <div data-reveal>
+            <p class="kicker"><b>01</b> Stratégie</p>
+            <h2 id="h-1">Tout commence par <span class="hl">comprendre</span> votre marché.</h2>
+            <p class="lede">Les méthodes évoluent sans cesse. Avant le moindre outil, on clarifie à qui vous vendez, pourquoi on vous choisit et quels leviers choisir selon vos contraintes et vos objectifs.</p>
+            <ul class="points">
+              <li><span><strong>Audit global.</strong> Vous manquez de visibilité sur les actions à mener ? On part de vos données pour arrêter le marketing à l’aveugle.</span></li>
+              <li><span><strong>ICP et positionnement.</strong> Le profil exact des entreprises et des décideurs qui achètent chez vous, et un message qui leur parle.</span></li>
+              <li><span><strong>Canaux.</strong> Où concentrer l’effort : outbound, LinkedIn, inbound, pages de vente, partenariats.</span></li>
+            </ul>
+          </div>
+          <div class="viz-col" data-reveal style="--d:2">
+            <figure class="viz" data-play style="margin:0">
+              <figcaption class="viz-cap"><span>Votre marché</span><span class="swap"><span class="a">Tout le monde</span><span class="b">Votre cible idéale</span></span></figcaption>
+              <svg class="target" viewBox="0 0 320 320" role="img" aria-label="Trois cercles concentriques : le marché, le segment, puis l’ICP au centre, où se regroupent les comptes les plus pertinents.">
+                <circle class="ring" cx="160" cy="160" r="150"/>
+                <circle class="ring r2" cx="160" cy="160" r="96"/>
+                <circle class="ring icp" cx="160" cy="160" r="48"/>
+                <g id="dots"></g>
+                <text class="ring-label" x="160" y="30" text-anchor="middle">Marché</text>
+                <text class="ring-label" x="160" y="84" text-anchor="middle">Segment</text>
+                <text class="ring-label icp" x="160" y="133" text-anchor="middle">ICP</text>
+              </svg>
+              <div class="tags"><span class="tag on">Secteur</span><span class="tag on">Taille</span><span class="tag on">Décideur</span><span class="tag">Signaux d’achat</span></div>
+            </figure>
           </div>
         </div>
       </div>
+      <div class="rail relay-rail"><span class="relay" data-node aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span></div>
+      <div class="relay-text" data-reveal>
+        <p class="relay-rule"><span class="relay-tag">Automatisé</span><span class="relay-when">Quand l’ICP est validé</span><span class="relay-arrow" aria-hidden="true">→</span><span class="relay-then">la recherche de leads démarre</span></p>
+        <p class="next">Une cible claire. Reste à trouver <a href="#leads">les bonnes personnes</a>.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- LOGOS -->
-<section id="logos">
-  <div class="container">
-    <div class="logos-row">
-      <div class="logo-placeholder"></div>
-      <div class="logo-placeholder"></div>
-      <div class="logo-placeholder"></div>
-      <div class="logo-placeholder"></div>
-      <div class="logo-placeholder"></div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="container">
-    <div class="services-top">
+  <!-- ===================== 2. LEADS ===================== -->
+  <section class="step" id="leads" data-step="2" data-title="Leads" aria-labelledby="h-2">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">02</span></div>
       <div>
-        <h2 class="services-title">En Moy <span>10x</span> de ventes effectives</h2>
+        <div class="step-body">
+          <div data-reveal>
+            <p class="kicker"><b>02</b> Leads</p>
+            <h2 id="h-2">Ensuite, on trouve les <span class="hl">bonnes</span> personnes.</h2>
+            <p class="lede">Une base propre et qualifiée vaut mieux que dix mille contacts achetés. Et les leads que vous avez déjà méritent un vrai suivi.</p>
+            <ul class="points">
+              <li><span><strong>Recherche de leads</strong> : les comptes et décideurs qui correspondent à votre ICP, enrichis et vérifiés.</span></li>
+              <li><span><strong>Traitement des leads entrants</strong> : scoring, attribution et suivi automatisé, pour qu’aucun contact ne se perde.</span></li>
+              <li><span><strong>Maturation.</strong> On nourrit ceux qui ne sont pas encore prêts, jusqu’au bon moment.</span></li>
+            </ul>
+          </div>
+          <div class="viz-col" data-reveal style="--d:2">
+            <figure class="viz" data-play="leads" style="margin:0">
+              <figcaption class="viz-cap"><span>Liste de prospection</span><span class="swap"><span class="a">Liste brute</span><span class="b">Triée par score</span></span></figcaption>
+              <div class="leads" role="list" aria-label="Exemple de leads triés par score de pertinence">
+                <div class="lead fit" role="listitem" data-rank="1" style="--i:0"><span class="avatar">DC</span><span><span class="lead-t">Directrice commerciale</span><span class="lead-s">SaaS RH · 120 pers.</span></span><span class="score"><b>92</b><span class="meter"><i style="--s:92"></i></span></span></div>
+                <div class="lead out" role="listitem" data-rank="5" style="--i:1"><span class="avatar">P</span><span><span class="lead-t">Particulier</span><span class="lead-s">Achat personnel · B2C</span></span><span class="score"><b>6</b><span class="meter"><i style="--s:6"></i></span></span></div>
+                <div class="lead fit" role="listitem" data-rank="0" style="--i:2"><span class="avatar">HS</span><span><span class="lead-t">Head of Sales</span><span class="lead-s">Fintech · 200 pers.</span></span><span class="score"><b>95</b><span class="meter"><i style="--s:95"></i></span></span></div>
+                <div class="lead out" role="listitem" data-rank="4" style="--i:3"><span class="avatar">SM</span><span><span class="lead-t">Stagiaire marketing</span><span class="lead-s">Agence · 8 pers.</span></span><span class="score"><b>22</b><span class="meter"><i style="--s:22"></i></span></span></div>
+                <div class="lead fit" role="listitem" data-rank="2" style="--i:4"><span class="avatar">CE</span><span><span class="lead-t">CEO</span><span class="lead-s">Logiciel industriel · 45 pers.</span></span><span class="score"><b>86</b><span class="meter"><i style="--s:86"></i></span></span></div>
+                <div class="lead mid" role="listitem" data-rank="3" style="--i:5"><span class="avatar">AC</span><span><span class="lead-t">Acheteur</span><span class="lead-s">Distribution · 2 000 pers.</span></span><span class="score"><b>48</b><span class="meter"><i style="--s:48"></i></span></span></div>
+              </div>
+              <div class="leads-legend"><span>À contacter en priorité</span><span class="dim">À nourrir ou hors cible</span></div>
+            </figure>
+          </div>
+        </div>
       </div>
+      <div class="rail relay-rail"><span class="relay" data-node aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span></div>
+      <div class="relay-text" data-reveal>
+        <p class="relay-rule"><span class="relay-tag">Automatisé</span><span class="relay-when">Lead qualifié (score ≥ 70)</span><span class="relay-arrow" aria-hidden="true">→</span><span class="relay-then">inscrit dans la bonne séquence</span></p>
+        <p class="next">Des contacts qualifiés. Il est temps de <a href="#campagnes">leur parler</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. CAMPAGNES ===================== -->
+  <section class="step" id="campagnes" data-step="3" data-title="Campagnes" aria-labelledby="h-3">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">03</span></div>
       <div>
-        <p class="services-desc">Les méthodologies sont les mêmes que pour les plus grosses entreprises mondiales. Installation, je suis votre partenaire pour vous aider à choisir les bons outils que vous comprenez et maîtrisez. Je fonctionne de vos industries et découpe.</p>
-      </div>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-card-icon">&#128232;</div>
-        <h3>Marketing B2B Innovant</h3>
-        <p>Mise en place de centres et d'outils d'envoi pour approcher les nouveaux prospects, acquisition et moules logiciels de marketing numérique performants.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-card-icon">&#128200;</div>
-        <h3>Tableau de bord &amp; Audit Data</h3>
-        <p>Mise en place d'outils de capture, de lecture et d'exploitation basées sur des données des entreprises, des fiches pro du marketing à l'indexage.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-card-icon">&#9881;&#65039;</div>
-        <h3>CRM &amp; Automatisations</h3>
-        <p>Le CRM Marketing et les automatisations est la base d'une bonne stratégie et d'une bonne réponse pour traiter tous les prospects.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-card-icon">&#127919;</div>
-        <h3>Pages de ventes</h3>
-        <p>Un site catalogue ne remplace pas la bonne conception d'une page de vente, plus modulaire, plus rapide et surtout beaucoup plus adaptée à la conversion de vos leads.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OFFRES PRE-FAITES -->
-<div class="container">
-  <div class="offre-row reverse">
-    <div class="offre-img">
-      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=450&fit=crop" alt="Dashboard marketing analytics">
-    </div>
-    <div class="offre-content">
-      <h2>Des offres pré-faites, simples à comprendre et efficaces</h2>
-      <p>Les packages sont le fruit de mes 10 années d'expérience dans le B2B. Ils vous permettent simplement de lancer une action marketing efficace rapidement et avec un budget contrôlé.</p>
-      <a href="#" class="offre-link">Retrouver mes Packages &rarr;</a>
-    </div>
-  </div>
-</div>
-
-<!-- OFFRES PERSONNALISEES -->
-<div class="container">
-  <div class="offre-row">
-    <div class="offre-content">
-      <h2>Des offres personnalisées !</h2>
-      <p>Si votre besoin n'est pas typique ou ne rentre pas dans mes packages, je cherche avec vous la stratégie à adopter.</p>
-      <div class="process-label">Processus de mise en place:</div>
-      <ul class="check-list">
-        <li>Rendez-vous gratuit de découverte/découverte</li>
-        <li>Envoi d'un devis/CPP</li>
-        <li>Mise en place calendrier prévisionnel</li>
-      </ul>
-    </div>
-    <div class="offre-img">
-      <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=600&h=450&fit=crop" alt="Réunion stratégie personnalisée">
-    </div>
-  </div>
-</div>
-
-<!-- FORMATIONS -->
-<div class="container">
-  <div class="offre-row reverse">
-    <div class="offre-img">
-      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=450&fit=crop" alt="Formation professionnelle certifiée">
-    </div>
-    <div class="offre-content">
-      <h2>Des formations personnalisées et certifiées</h2>
-      <p>Plus de formations toutes faites qualitatives. Chaque formation est faite de façon participative afin de vous corriger si une mauvaise utilisation ou considération de vos outils remonte. Je suis expert sur Google Analytics et ActiveCampaign. L'ensemble est suivi d'une période de suivi possible de 3 mois afin de vous guider sur le meilleur chemin.</p>
-      <a href="formation-ga4.html" class="offre-link">Découvrir mes formations &rarr;</a>
-    </div>
-  </div>
-</div>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials">
-  <div class="container">
-    <p style="text-align:center;font-size:.82rem;color:#6b7280;margin-bottom:4px;">Plus de 80 clients depuis 1.5 ans</p>
-    <h2 class="section-title" style="margin-bottom:48px;">Quelques retours clients</h2>
-    <div class="testi-grid">
-      <div class="testi-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testi-text">"Stéphane nous a permis de mettre en place notre pipeline d'emailing en Outbound. Réactif, organisé, disponible et à l'écoute. En moins d'un mois le problème technique était résolu. Je le recommande pour une mise en place de mailing Cold et OutData."</div>
-        <div class="testi-author">
-          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=88&h=88&fit=crop&crop=face" alt="Morgan"></div>
-          <div><div class="author-name">Morgan</div><div class="author-role">Freelance React Developer</div></div>
+        <div class="step-body">
+          <div data-reveal>
+            <p class="kicker"><b>03</b> Campagnes</p>
+            <h2 id="h-3">Puis on passe à <span class="hl">l’action</span>.</h2>
+            <p class="lede">Soyez dans la boîte mail de vos prospects, au bon moment, avec le bon message. Et pilotez tout sur des indicateurs qui comptent.</p>
+            <ul class="points">
+              <li><span><strong>Cold emailing et LinkedIn</strong> : pipeline outbound complet, de la délivrabilité aux séquences écrites pour votre cible.</span></li>
+              <li><span><strong>Pages de vente</strong> : plus rapides et moins coûteuses qu’un site complet, pour commencer à vendre vite ou personnaliser votre argumentaire.</span></li>
+              <li><span><strong>Un pilotage clair</strong> : taux de réponse, rendez-vous obtenus, pipeline généré, suivis chaque semaine.</span></li>
+            </ul>
+            <div class="b2b">
+              <span class="b2b-mark">100&nbsp;% B2B</span>
+              <p><strong>Je travaille uniquement avec des entreprises B2B.</strong> Cycles de vente longs, décideurs multiples, CRM exigeants : c’est mon terrain, et c’est ce qui me permet d’aller vite et juste.</p>
+            </div>
+          </div>
+          <div class="viz-col" data-reveal style="--d:2">
+            <figure class="viz" data-play style="margin:0">
+              <figcaption class="viz-cap"><span>Une séquence type</span><span>10 jours</span></figcaption>
+              <div class="seq">
+                <span class="seq-track" aria-hidden="true"></span><span class="seq-fill" aria-hidden="true"></span>
+                <div class="seq-step" style="--k:0"><span class="seq-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="seq-day">J1</span><span class="seq-ch">Email</span></div>
+                <div class="seq-step" style="--k:1"><span class="seq-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M18 8v6M15 11h6"/></svg></span><span class="seq-day">J3</span><span class="seq-ch">LinkedIn</span></div>
+                <div class="seq-step" style="--k:2"><span class="seq-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></span><span class="seq-day">J6</span><span class="seq-ch">Relance</span></div>
+                <div class="seq-step" style="--k:3"><span class="seq-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span><span class="seq-day">J10</span><span class="seq-ch">Appel</span></div>
+                <div class="seq-step" style="--k:4"><span class="seq-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span><span class="seq-day">&nbsp;</span><span class="seq-ch"><strong>RDV</strong></span></div>
+              </div>
+              <div class="kpis">
+                <p>Pilotage hebdomadaire</p>
+                <div class="kpi"><span>Taux de réponse</span><span class="bars" aria-hidden="true"><i style="--h:30;--k:0"></i><i style="--h:42;--k:1"></i><i style="--h:40;--k:2"></i><i style="--h:58;--k:3"></i><i style="--h:70;--k:4"></i></span></div>
+                <div class="kpi"><span>Rendez-vous obtenus</span><span class="bars" aria-hidden="true"><i style="--h:20;--k:1"></i><i style="--h:35;--k:2"></i><i style="--h:50;--k:3"></i><i style="--h:55;--k:4"></i><i style="--h:80;--k:5"></i></span></div>
+                <div class="kpi"><span>Pipeline généré</span><span class="bars" aria-hidden="true"><i style="--h:25;--k:2"></i><i style="--h:30;--k:3"></i><i style="--h:48;--k:4"></i><i style="--h:66;--k:5"></i><i style="--h:92;--k:6"></i></span></div>
+              </div>
+            </figure>
+          </div>
         </div>
       </div>
-      <div class="testi-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testi-text">"Impact content et event remarquable avec Stéphane. Il s'intéresse de suite à notre problématique. Synthèse en atmosphère, généreuse et bienveillant. On s'est à chaque fois retrouvé à travailler dans la joie. Consultant guidé de confiance en stratégie d'automatisation marketing."</div>
-        <div class="testi-author">
-          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=88&h=88&fit=crop&crop=face" alt="Michael"></div>
-          <div><div class="author-name">Michael</div><div class="author-role">Entrepreneur</div></div>
+      <div class="rail relay-rail"><span class="relay" data-node aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span></div>
+      <div class="relay-text" data-reveal>
+        <p class="relay-rule"><span class="relay-tag">Automatisé</span><span class="relay-when">Réponse positive</span><span class="relay-arrow" aria-hidden="true">→</span><span class="relay-then">deal créé dans le CRM et assigné au bon commercial</span></p>
+        <p class="next">Les rendez-vous arrivent. Encore faut-il que <a href="#processus">l’interne suive</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4. PROCESSUS ===================== -->
+  <section class="step" id="processus" data-step="4" data-title="Processus" aria-labelledby="h-4">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">04</span></div>
+      <div>
+        <div class="step-body">
+          <div data-reveal>
+            <p class="kicker"><b>04</b> Processus · RevOps & Sales Ops</p>
+            <h2 id="h-4">Pour que ça tienne, on <span class="hl">optimise</span> l’interne.</h2>
+            <p class="lede">Un pipeline qui se remplit ne sert à rien si le CRM est flou, que les infos se perdent entre marketing et commerciaux, et que chacun a sa propre méthode.</p>
+            <ul class="points">
+              <li><span><strong>Cartographie</strong> de vos processus métiers et commerciaux, du premier contact à la facturation.</span></li>
+              <li><span><strong>Un CRM commun</strong> au marketing et aux sales : mise en place, restructuration ou migration (ex. Salesforce → HubSpot).</span></li>
+              <li><span><strong>Tableaux de bord & data</strong> : capture, lecture et explication de vos données (GA4, CRM) pour décider sur des faits.</span></li>
+            </ul>
+          </div>
+          <div class="viz-col" data-reveal style="--d:2">
+            <figure class="viz" data-play style="margin:0">
+              <figcaption class="viz-cap"><span>Votre cycle de vente</span><span class="swap"><span class="a">Chacun sa méthode</span><span class="b">Un process partagé</span></span></figcaption>
+              <ol class="stages" style="list-style:none;margin:0;padding:0">
+                <li class="stage" style="--k:0;--x:-26px;--y:4px;--r:-3deg"><span class="stage-n">1</span><span><span class="stage-t">Lead entrant</span><span class="stage-s">Source tracée dans le CRM</span></span><span class="owner">Marketing</span></li>
+                <li class="stage" style="--k:1;--x:34px;--y:-2px;--r:2.5deg"><span class="stage-n">2</span><span><span class="stage-t">Qualifié</span><span class="stage-s">Critères ICP validés</span></span><span class="owner">SDR</span></li>
+                <li class="stage" style="--k:2;--x:-10px;--y:6px;--r:-1.5deg"><span class="stage-n">3</span><span><span class="stage-t">Rendez-vous</span><span class="stage-s">Besoin et budget confirmés</span></span><span class="owner">Commercial</span></li>
+                <li class="stage" style="--k:3;--x:24px;--y:-4px;--r:3deg"><span class="stage-n">4</span><span><span class="stage-t">Proposition</span><span class="stage-s">Offre envoyée, relance planifiée</span></span><span class="owner">Commercial</span></li>
+                <li class="stage" style="--k:4;--x:-34px;--y:2px;--r:-2deg"><span class="stage-n">5</span><span><span class="stage-t">Signé</span><span class="stage-s">Passation à l’onboarding</span></span><span class="owner">Customer success</span></li>
+              </ol>
+            </figure>
+          </div>
         </div>
       </div>
-      <div class="testi-card">
-        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-        <div class="testi-text">"Stéphane a pris le temps de m'aider avec GA4 et ActiveCampaign et data visualisation. Aujourd'hui j'ai mon lieu de travail parfaitement géré. Stéphane est professionnel et compétent. Toujours un mot gentil. Un vrai plaisir de travailler avec lui!"</div>
-        <div class="testi-author">
-          <div class="author-avatar"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=88&h=88&fit=crop&crop=face" alt="Sonia"></div>
-          <div><div class="author-name">Sonia</div><div class="author-role">Créatrice d'entreprise</div></div>
+      <div class="rail relay-rail"><span class="relay" data-node aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span></div>
+      <div class="relay-text" data-reveal>
+        <p class="relay-rule"><span class="relay-tag">Automatisé</span><span class="relay-when">Le deal change d’étape</span><span class="relay-arrow" aria-hidden="true">→</span><span class="relay-then">tâches, relances et reporting se mettent à jour</span></p>
+        <p class="next">Des process clairs. Maintenant, on peut <a href="#automatisation">automatiser sans risque</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. AUTOMATISATION ===================== -->
+  <section class="step" id="automatisation" data-step="5" data-title="Automatisation" aria-labelledby="h-5">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">05</span></div>
+      <div>
+        <div class="step-body">
+          <div data-reveal>
+            <p class="kicker"><b>05</b> Automatisation & IA</p>
+            <h2 id="h-5">On automatise ce qui <span class="hl">doit</span> l’être.</h2>
+            <p class="lede">Make, n8n, Zapier et l’IA au service de vos process, pas l’inverse. Et surtout : construit pour durer, pas bricolé.</p>
+            <ul class="points">
+              <li><span><strong>Fini la double saisie</strong> : enrichissement, relances, synchronisations CRM ↔ facturation (Pennylane, Sellsy), reporting.</span></li>
+              <li><span><strong>L’IA là où elle est utile</strong> : tri des réponses, résumés d’appels, personnalisation des messages.</span></li>
+              <li><span><strong>Maintenable dans le temps</strong> : scénarios nommés, documentés, lisibles. Vous gardez la main, même sans moi.</span></li>
+            </ul>
+            <p class="auto-note"><b>Regardez le fil</b>Jusqu’ici, c’est vous qui le tiriez en faisant défiler la page. À partir de maintenant, il circule tout seul, y compris dans les étapes précédentes. C’est exactement ce que l’automatisation fait pour votre machine commerciale.</p>
+          </div>
+          <div class="viz-col" data-reveal style="--d:2">
+            <figure class="viz" data-play style="margin:0">
+              <figcaption class="viz-cap"><span>Un scénario, brique par brique</span><span>Exemple</span></figcaption>
+              <div class="tools"><span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Zapier</span><span class="tag">IA</span><span class="tag">HubSpot</span><span class="tag">Pennylane</span><span class="tag">Sellsy</span></div>
+              <div class="bricks">
+                <div class="brick" style="--k:0;--from:-60px"><span class="brick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span><span><span class="brick-t">Déclencheur</span><span class="brick-s">Un nouveau lead arrive dans le CRM</span></span></div>
+                <div class="brick" style="--k:1;--from:60px"><span class="brick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><span><span class="brick-t">Enrichissement</span><span class="brick-s">Données entreprise et contact complétées</span></span></div>
+                <div class="brick" style="--k:2;--from:-60px"><span class="brick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><span><span class="brick-t">IA · Qualification</span><span class="brick-s">Score et résumé du compte en une ligne</span></span></div>
+                <div class="brick" style="--k:3;--from:60px"><span class="brick-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span><span><span class="brick-t">Action</span><span class="brick-s">Tâche assignée au bon commercial</span></span></div>
+              </div>
+              <div class="doc">
+                <div class="doc-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Livré avec chaque scénario</div>
+                <ul class="checks">
+                  <li style="--k:0"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Nommage clair, structure lisible</li>
+                  <li style="--k:1"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Schéma et documentation du flux</li>
+                  <li style="--k:2"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Alertes en cas d’erreur</li>
+                  <li style="--k:3"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="m5 8.2 2 2 4-4.4"/></svg>Passation à votre équipe</li>
+                </ul>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="rail relay-rail"><span class="relay" data-node aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span></div>
+      <div class="relay-text" data-reveal>
+        <p class="relay-rule"><span class="relay-tag">Automatisé</span><span class="relay-when">Scénario livré</span><span class="relay-arrow" aria-hidden="true">→</span><span class="relay-then">documentation et passation à votre équipe</span></p>
+        <p class="next">La machine tourne. Reste l’essentiel : que vous sachiez <a href="#formation">la piloter</a>.</p>
+        <p class="next">En pratique : <a href="use-case-galion.html">six processus automatisés chez The Galion Project</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. FORMATION ===================== -->
+  <section class="step" id="formation" data-step="6" data-title="Formation" aria-labelledby="h-6">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">06</span></div>
+      <div>
+        <div class="step-body">
+          <div data-reveal>
+            <p class="kicker"><b>06</b> Formation</p>
+            <h2 id="h-6">Et on vous rend <span class="hl">autonome</span>.</h2>
+            <p class="lede">Des formations participatives sur vos outils et vos cas réels : on corrige en direct les mauvaises habitudes, et vos équipes repartent autonomes.</p>
+            <ul class="points">
+              <li><span><strong>HubSpot</strong> : parcours Essentials (20 h), Fullstack (45 h) ou Expert (90 h), et modules de 14 h (pipeline & CRM ventes, support & tickets, emails, workflows & scoring).</span></li>
+              <li><span><strong>Google Analytics 4 et ActiveCampaign</strong> (21 h chacune), mes deux spécialités depuis 10 ans.</span></li>
+              <li><span><strong>Automatisation, growth & IA</strong> : comprendre, modifier et créer vos scénarios Make, n8n ou Zapier.</span></li>
+            </ul>
+            <div class="tags"><span class="tag on">Certifié Qualiopi</span><span class="tag on">Finançable OPCO</span><span class="tag">Jusqu’à 3 mois de suivi</span></div>
+            <p class="cases-all" style="text-align:left"><a href="formations.html">Voir toutes les formations</a></p>
+          </div>
+          <div class="viz-col" data-reveal style="--d:2">
+            <figure class="viz" data-play style="margin:0">
+              <figcaption class="viz-cap"><span>Niveau d’autonomie de l’équipe</span><span>Avant → après</span></figcaption>
+              <svg class="gauge" viewBox="0 0 240 140" role="img" aria-label="Jauge d’autonomie qui passe de dépendant à autonome au fil des trois modules de formation.">
+                <path class="g-bg" d="M20 120 A100 100 0 0 1 220 120"/>
+                <path class="g-fill" pathLength="100" d="M20 120 A100 100 0 0 1 220 120"/>
+                <circle class="g-mark" style="--k:1" cx="70" cy="33.4" r="6"/>
+                <circle class="g-mark" style="--k:2" cx="170" cy="33.4" r="6"/>
+                <circle class="g-mark" style="--k:3" cx="220" cy="120" r="6"/>
+                <text class="g-small" x="120" y="82" text-anchor="middle">Votre équipe est</text>
+                <text class="g-word a" x="120" y="114" text-anchor="middle">dépendante</text>
+                <text class="g-word b" x="120" y="114" text-anchor="middle">autonome</text>
+              </svg>
+              <ol class="modules">
+                <li style="--k:1"><span>1</span><div>HubSpot<small>Essentials 20 h · Fullstack 45 h · Expert 90 h</small></div></li>
+                <li style="--k:2"><span>2</span><div>Google Analytics 4 · ActiveCampaign<small>21 h chacune</small></div></li>
+                <li style="--k:3"><span>3</span><div>Automatisation, growth & IA<small>Make, n8n, Zapier dans vos process</small></div></li>
+              </ol>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="rail relay-rail"><span class="relay" data-node aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></span></div>
+      <div class="relay-text" data-reveal>
+        <p class="relay-rule"><span class="relay-tag">Automatisé</span><span class="relay-when">Équipe formée</span><span class="relay-arrow" aria-hidden="true">→</span><span class="relay-then">elle fait évoluer les automatisations elle-même</span></p>
+        <p class="next">Et si l’on réunissait <a href="#co-realisation">tout cela</a> ?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7. CO-RÉALISATION ===================== -->
+  <section class="step" id="co-realisation" data-step="7" data-title="Co-réalisation" aria-labelledby="h-7">
+    <div class="step-grid">
+      <div class="rail"><span class="node" data-node aria-hidden="true">07</span></div>
+      <div data-reveal>
+        <p class="kicker"><b>07</b> Co-réalisation · l’offre complète</p>
+        <h2 id="h-7">Le meilleur des deux : on construit <span class="hl">ensemble</span>, puis on vous forme.</h2>
+        <p class="lede">Je mets en place votre machine commerciale avec vous, puis je forme vos équipes sur exactement ce qui a été construit. Pas de formation générique : votre CRM, vos scénarios, vos campagnes.</p>
+        <div class="phases">
+          <article class="phase">
+            <p class="ph">Phase 1 · Construire</p>
+            <h3>On met en place, à quatre mains</h3>
+            <p>Stratégie, leads, campagnes, CRM, automatisations : on réalise ensemble les premières actions sur vos propres outils. On définit dès le départ ce que je prends en charge et ce que votre équipe reprend.</p>
+          </article>
+          <article class="phase">
+            <p class="ph">Phase 2 · Transmettre</p>
+            <h3>Une formation sur mesure</h3>
+            <p>Des sessions participatives basées sur votre propre système, certifiées Qualiopi et finançables OPCO, suivies de jusqu’à 3 mois d’accompagnement.</p>
+          </article>
+          <p class="result"><b>Résultat</b><span>Une machine documentée, et une équipe qui reprend la main et sait la faire évoluer.</span></p>
+        </div>
+      </div>
+      <div class="converge-row">
+        <span class="waypoint" data-node aria-hidden="true"></span>
+        <div class="converge" data-play>
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <circle class="orbit" cx="50" cy="50" r="36"/>
+            <line class="c-line" style="--k:0" pathLength="1" x1="32" y1="18.8" x2="50" y2="50"/>
+            <line class="c-line" style="--k:1" pathLength="1" x1="68" y1="18.8" x2="50" y2="50"/>
+            <line class="c-line" style="--k:2" pathLength="1" x1="86" y1="50" x2="50" y2="50"/>
+            <line class="c-line" style="--k:3" pathLength="1" x1="68" y1="81.2" x2="50" y2="50"/>
+            <line class="c-line" style="--k:4" pathLength="1" x1="32" y1="81.2" x2="50" y2="50"/>
+            <line class="c-line" style="--k:5" pathLength="1" x1="14" y1="50" x2="50" y2="50"/>
+          </svg>
+          <a class="c-node" style="--x:32%;--y:18.8%;--k:0" href="#strategie"><span>01</span>Stratégie</a>
+          <a class="c-node" style="--x:68%;--y:18.8%;--k:1" href="#leads"><span>02</span>Leads</a>
+          <a class="c-node" style="--x:86%;--y:50%;--k:2" href="#campagnes"><span>03</span>Campagnes</a>
+          <a class="c-node" style="--x:68%;--y:81.2%;--k:3" href="#processus"><span>04</span>Process</a>
+          <a class="c-node" style="--x:32%;--y:81.2%;--k:4" href="#automatisation"><span>05</span>Automatisation</a>
+          <a class="c-node" style="--x:14%;--y:50%;--k:5" href="#formation"><span>06</span>Formation</a>
+          <div class="core" data-node><span>Votre machine commerciale</span><em>autonome</em></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- CTA BANNER -->
-<section id="cta-banner">
-  <div class="container">
-    <div class="cta-inner">
-      <h2>Vous n'êtes pas sûr de votre besoin ?</h2>
-      <p>Prenez rendez-vous gratuit de 30 minutes pour expliquer vos objectifs et possibilités.</p>
-      <div class="cta-form">
-        <input type="text" placeholder="Sélectionnez une information">
-        <button>Demande de rappel</button>
+  <!-- ===================== PREUVES ===================== -->
+  <section class="proofs" id="preuves" data-step="8" data-title="Preuves & avis" aria-labelledby="h-proofs">
+    <span class="node" data-node aria-hidden="true">✓</span>
+    <div class="proofs-head" data-reveal>
+      <p class="kicker">La preuve par l’exemple</p>
+      <h2 id="h-proofs">Des machines qui <span class="hl">tournent</span> déjà.</h2>
+      <p class="lede">Plus de 80 entreprises accompagnées depuis un an et demi. Trois exemples de bout en bout.</p>
+    </div>
+    <div class="cases">
+      <article class="case" data-reveal style="--d:0">
+        <p class="case-tools">Make · IA · HubSpot · Sellsy · Pennylane</p>
+        <h3><a href="use-case-galion.html">The Galion Project</a></h3>
+        <p>Automatisation, IA et CRM : mise en relation des membres, prospection, suivi commercial et facturation d’une communauté d’entrepreneurs.</p>
+        <dl class="case-kpis"><div><dt>Tâches manuelles</dt><dd>Beaucoup moins</dd></div><div><dt>Missions</dt><dd>6</dd></div></dl>
+        <p class="case-go" aria-hidden="true">Voir les 6 processus automatisés →</p>
+      </article>
+      <article class="case" data-reveal style="--d:1">
+        <p class="case-tools">HubSpot · Zapier · Pennylane</p>
+        <h3><a href="use-case-immobilier.html">Immobilier sur Mesure</a></h3>
+        <p>HubSpot intégré depuis le début : vente, location, support, marketing automation et facturation Pennylane.</p>
+        <dl class="case-kpis"><div><dt>Tickets gérés</dt><dd>1&nbsp;000+/mois</dd></div><div><dt>Missions</dt><dd>8</dd></div></dl>
+        <p class="case-go" aria-hidden="true">Voir les 8 missions →</p>
+      </article>
+      <article class="case" data-reveal style="--d:2">
+        <p class="case-tools">Salesforce → HubSpot</p>
+        <h3><a href="use-cases.html#rydge">KPMG → RYDGE</a></h3>
+        <p>Cartographie des processus, migration CRM, intégration support et marketing, et formation des équipes dans le cadre du rebranding.</p>
+        <dl class="case-kpis"><div><dt>Migration</dt><dd>CRM</dd></div><div><dt>Missions</dt><dd>6</dd></div></dl>
+        <p class="case-go" aria-hidden="true">Voir les 6 missions →</p>
+      </article>
+    </div>
+    <p class="cases-all"><a href="use-cases.html">Voir tous les use cases</a></p>
+    <div class="about-quote">
+      <figure class="quote" data-reveal>
+        <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+        <blockquote><p>« Sophiane s’est montré extrêmement réactif, professionnel et rigoureux. Il a très vite compris nos enjeux et livré des analyses claires, pertinentes et exploitables sur HubSpot, avec une rapidité d’exécution remarquable. »</p></blockquote>
+        <figcaption><b>Margot</b> · CEO de The Galion Project</figcaption>
+      </figure>
+      <div class="about" data-reveal style="--d:1">
+        <p class="kicker">Qui suis-je ?</p>
+        <h3><span data-cfg="name">Sophiane Ammour</span>, <span data-cfg="brand">Devinblack</span></h3>
+        <p>Depuis 10 ans, j’accompagne les entreprises B2B sur la croissance, le marketing et la data : conseil, mise en place et transfert de compétences. Expert Google Analytics et ActiveCampaign, formations HubSpot certifiées Qualiopi. <a href="qui-suis-je.html">En savoir plus</a></p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
+  <!-- ===================== 8. CTA ===================== -->
+  <section class="cta" id="contact" data-step="9" data-title="Trouver mon offre" aria-labelledby="h-8">
+    <span class="node" data-node aria-hidden="true">→</span>
+    <div data-reveal>
+      <p class="kicker">Prochaine étape · trouver mon offre en 15 secondes</p>
+      <h2 id="h-8">Discutons de votre <span class="hl">prochaine</span> étape.</h2>
+      <p class="lede">Dites-moi où vous en êtes, je vous dis par où commencer.</p>
+    </div>
+
+    <div class="finder" data-reveal style="--d:1">
+      <div class="situations" role="tablist" aria-label="Ma situation aujourd’hui">
+        <button role="tab" id="t-1" aria-controls="p-offer" aria-selected="true" data-offer="0"><span>01</span>J’ai besoin d’une solution sur mesure</button>
+        <button role="tab" id="t-2" aria-controls="p-offer" aria-selected="false" tabindex="-1" data-offer="1"><span>02</span>Mon équipe doit monter en compétence</button>
+        <button role="tab" id="t-3" aria-controls="p-offer" aria-selected="false" tabindex="-1" data-offer="2"><span>03</span>Je veux être formé et accompagné sur la mise en œuvre</button>
+        <button role="tab" id="t-4" aria-controls="p-offer" aria-selected="false" tabindex="-1" data-offer="3"><span>04</span>Je veux lancer une action rapidement <em>Bientôt</em></button>
+      </div>
+      <div class="offer" id="p-offer" role="tabpanel" aria-labelledby="t-1" aria-live="polite">
+        <p class="offer-type" id="o-type">Offre personnalisée</p>
+        <h3 id="o-title">Une offre construite pour votre cas</h3>
+        <p id="o-desc">Votre besoin n’est pas typique ou ne rentre pas dans un package ? On cherche ensemble la stratégie à adopter.</p>
+        <dl class="offer-facts" id="o-facts"></dl>
+        <ul class="offer-list" id="o-list"></ul>
+        <div class="offer-foot">
+          <a class="btn btn-primary magnetic" id="o-cta" href="#contactForm">Prendre rendez-vous <span class="arr" aria-hidden="true">→</span></a>
+          <small id="o-next">Appel de découverte : votre contexte, vos outils, vos objectifs.</small>
+        </div>
+      </div>
+    </div>
+    <div class="cta-box" data-reveal style="--d:1">
+      <div class="cta-side">
+        <h3>Le plus simple : un appel</h3>
+        <p>30 minutes en visio, gratuit et sans engagement. On fait le point sur vos objectifs, vos contraintes et la meilleure stratégie pour y arriver. Devis et calendrier détaillés avant tout démarrage.</p>
+        <a class="btn btn-primary magnetic" data-cfg-href="calendly" href="https://calendly.com/sophiane-ammour/rendez-vous" target="_blank" rel="noopener">Réserver un créneau <span class="arr" aria-hidden="true">→</span></a>
+        <p class="alt">Ou par email : <a data-cfg="email" href="mailto:bonjour@votredomaine.fr">bonjour@votredomaine.fr</a></p>
+      </div>
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <div><label for="f-name">Nom</label><input id="f-name" name="nom" autocomplete="name" required></div>
+          <div><label for="f-company">Entreprise</label><input id="f-company" name="entreprise" autocomplete="organization" required></div>
+        </div>
+        <div><label for="f-email">Email professionnel</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div>
+          <label for="f-need">Par où voulez-vous commencer ?</label>
+          <select id="f-need" name="besoin">
+            <option>Je ne sais pas encore</option>
+            <option>Solution sur mesure</option>
+            <option>Formation certifiée (HubSpot, GA4, ActiveCampaign)</option>
+            <option>Formation + coréalisation</option>
+            <option>Lancer une action rapidement</option>
+            <option>Audit global</option>
+          </select>
+        </div>
+        <div><label for="f-msg">En quelques mots</label><textarea id="f-msg" name="message" placeholder="Votre contexte, votre équipe, ce qui bloque aujourd’hui…"></textarea></div>
+        <div class="form-foot">
+          <small>Je vous rappelle sous 48 h ouvrées.</small>
+          <button class="btn btn-primary magnetic" type="submit">Envoyer <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <p class="status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
 <footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <svg width="42" height="32" viewBox="0 0 42 32" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="7" height="28" rx="2" fill="#fff"/>
-          <rect x="13" y="8" width="7" height="22" rx="2" fill="#fff"/>
-          <rect x="24" y="2" width="7" height="28" rx="2" fill="#fff"/>
-          <rect x="35" y="10" width="5" height="12" rx="2" fill="#2b5540"/>
-        </svg>
-        <p>Une méthodologie éprouvée et professionnalisée dans la croissance, marketing et data B2B.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Solutions</h4>
-        <ul>
-          <li><a href="recherche-leads.html">Recherche de leads</a></li>
-          <li><a href="#">Traitement des leads</a></li>
-          <li><a href="#">Données de conversion</a></li>
-          <li><a href="#">Besoin d'un Audit</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Apporteur d'Affaires</h4>
-        <ul>
-          <li><a href="#">Je suis une Agence</a></li>
-          <li><a href="#">Je suis Freelance</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Formations</h4>
-        <ul>
-          <li><a href="formation-ga4.html">Formation Google Analytics 4</a></li>
-          <li><a href="#">Formation ActiveCampaign</a></li>
-          <li><a href="#">Formation HubSpot</a></li>
-          <li><a href="#">Formation Gestion Clients</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Espace Clients</h4>
-        <ul>
-          <li><a href="#">Espace de Tickets</a></li>
-          <li><a href="#">Chat Messenger</a></li>
-          <li><a href="#">Suivi mes Factures</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2024 - Devinblack Stéphane Aminaux</p>
-      <div class="footer-legal">
-        <a href="#">Politique de confidentialité</a>
-        <a href="#">Conditions de services</a>
-      </div>
-    </div>
+  <div class="in">
+    <span>© <span id="year">2026</span> <span data-cfg="brand">Devinblack</span> · <span data-cfg="name">Sophiane Ammour</span> · GTM, RevOps & Sales Ops. Entreprises B2B uniquement.</span>
+    <span><a href="use-cases.html">Use cases</a> · <a href="formations.html">Formations</a> · <a href="qui-suis-je.html">Qui suis-je ?</a> · <a href="#">Espace clients</a> · <a href="#">Politique de confidentialité</a> · <a href="#">Conditions de service</a></span>
+    <span><a data-cfg="email" href="mailto:bonjour@votredomaine.fr">bonjour@votredomaine.fr</a> · <a data-cfg-href="linkedin" href="https://www.linkedin.com/in/votre-profil" target="_blank" rel="noopener">LinkedIn</a> · <a href="#accueil">Haut de page ↑</a></span>
   </div>
 </footer>
 
+<script src="rdv.js"></script>
+<script>
+(() => {
+  /* =========================================================
+     À PERSONNALISER
+     ========================================================= */
+  const CONFIG = {
+    brand: 'Devinblack',
+    name: 'Sophiane Ammour',
+    email: 'bonjour@votredomaine.fr',
+    calendly: RDV.calendly  /* se règle dans rdv.js */,
+    linkedin: 'https://www.linkedin.com/in/votre-profil'
+  };
+
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Config
+  $$('[data-cfg="name"]').forEach(e => e.textContent = CONFIG.name);
+  $$('[data-cfg="brand"]').forEach(e => e.textContent = CONFIG.brand);
+  $$('[data-cfg="email"]').forEach(e => { e.textContent = CONFIG.email; e.href = 'mailto:' + CONFIG.email; });
+  $$('[data-cfg-href="calendly"]').forEach(e => e.href = CONFIG.calendly);
+  $$('[data-cfg-href="linkedin"]').forEach(e => e.href = CONFIG.linkedin);
+  document.title = CONFIG.brand + ' | Votre croissance B2B, structurée et automatisée';
+  $('#year').textContent = new Date().getFullYear();
+
+  // 01 : nuage de points du marché (déterministe)
+  (() => {
+    let seed = 11;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const g = $('#dots'), ns = 'http://www.w3.org/2000/svg';
+    [[6, 6, 38, 'fit'], [8, 58, 86, 'mid'], [12, 106, 140, 'out']].forEach(([n, min, max, cls]) => {
+      for (let i = 0; i < n; i++) {
+        const a = rnd() * Math.PI * 2, r = min + rnd() * (max - min);
+        const fx = 160 + Math.cos(a) * r, fy = 160 + Math.sin(a) * r;
+        const ix = 24 + rnd() * 272, iy = 24 + rnd() * 272;
+        const c = document.createElementNS(ns, 'circle');
+        c.setAttribute('cx', fx.toFixed(1)); c.setAttribute('cy', fy.toFixed(1)); c.setAttribute('r', cls === 'fit' ? 5.5 : 4.5);
+        c.setAttribute('class', 'dot ' + cls);
+        c.style.setProperty('--tx', (ix - fx).toFixed(1) + 'px');
+        c.style.setProperty('--ty', (iy - fy).toFixed(1) + 'px');
+        c.style.setProperty('--dl', (rnd() * .35).toFixed(2) + 's');
+        g.appendChild(c);
+      }
+    });
+  })();
+
+  // Révélations
+  const revealIO = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -10% 0px', threshold: .1 });
+  $$('[data-reveal]').forEach(el => reduced ? el.classList.add('is-in') : revealIO.observe(el));
+
+  // Moments "surprise" de chaque section
+  const sortLeads = viz => {
+    $$('.lead', viz).forEach(l => l.style.setProperty('--i', l.dataset.rank));
+    viz.classList.add('done');
+  };
+  const play = el => {
+    el.classList.add('play');
+    if (el.dataset.play === 'leads') setTimeout(() => sortLeads(el), reduced ? 0 : 1100);
+    else el.classList.add('done');
+  };
+  const playIO = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { play(en.target); playIO.unobserve(en.target); }
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .35 });
+  $$('[data-play]').forEach(el => reduced ? play(el) : playIO.observe(el));
+
+  // Fil rouge
+  const story = $('.story'), svg = $('.thread');
+  const flow = $('.thread-flow'), maskPath = $('.thread-mask'), autoNode = $('#automatisation .node');
+  let automated = false;
+  const track = $('.thread-track'), draw = $('.thread-draw'), tip = $('.thread-tip'), halo = $('.thread-halo');
+  const nodes = $$('[data-node]');
+  const STEP = 10;
+  let L = 0, S = [], nodeLen = [];
+
+  const lenAt = y => {
+    if (!S.length || y <= S[0][2]) return 0;
+    if (y >= S[S.length - 1][2]) return L;
+    let lo = 0, hi = S.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m][2] < y) lo = m; else hi = m; }
+    const a = S[lo], b = S[hi], t = (y - a[2]) / ((b[2] - a[2]) || 1);
+    return a[0] + (b[0] - a[0]) * t;
+  };
+  const pointAt = len => {
+    if (!S.length) return [-50, -50];
+    const i = Math.min(Math.floor(len / STEP), S.length - 2), a = S[i], b = S[i + 1];
+    const t = Math.max(0, Math.min(1, (len - a[0]) / ((b[0] - a[0]) || 1)));
+    return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  };
+
+  function build() {
+    const r = story.getBoundingClientRect(), W = story.clientWidth, H = story.scrollHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    const m = $('#drawnMask'); m.setAttribute('x', -20); m.setAttribute('y', -20); m.setAttribute('width', W + 40); m.setAttribute('height', H + 40);
+    const pts = nodes.map(n => { const b = n.getBoundingClientRect(); return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2]; });
+    const amp = innerWidth >= 960 ? 34 : 0;
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dy = by - ay;
+      const s = Math.abs(ax - bx) < 2 ? amp * (i % 2 ? 1 : -1) : 0;
+      d += ` C${(ax + s).toFixed(1)} ${(ay + dy * .5).toFixed(1)} ${(bx + s).toFixed(1)} ${(by - dy * .5).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+    }
+    track.setAttribute('d', d); draw.setAttribute('d', d);
+    flow.setAttribute('d', d); maskPath.setAttribute('d', d);
+    L = draw.getTotalLength();
+    draw.style.strokeDasharray = `${L} ${L}`;
+    maskPath.style.strokeDasharray = `${L} ${L}`;
+    S = [];
+    for (let s = 0; s < L; s += STEP) { const p = draw.getPointAtLength(s); S.push([s, p.x, p.y]); }
+    const e = draw.getPointAtLength(L); S.push([L, e.x, e.y]);
+    nodeLen = pts.map(p => lenAt(p[1]));
+    update();
+  }
+
+  const header = $('.site-header'), bar = $('#bar');
+  const sections = $$('[data-step]');
+  const dots = $$('[data-dot]'), navLinks = $$('[data-nav]');
+  const parallax = $$('[data-speed]');
+  let current = -1;
+
+  function setActive(i) {
+    const s = sections[i];
+    $('#whereNum').textContent = i === 0 ? '00' : i === 8 ? '✓' : i === 9 ? '→' : String(i).padStart(2, '0') + ' / 07';
+    $('#whereTitle').textContent = s.dataset.title;
+    dots.forEach(a => { const n = +a.dataset.dot; a.classList.toggle('done', n < i); n === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+    navLinks.forEach(a => +a.dataset.nav === i ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'));
+  }
+
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const r = story.getBoundingClientRect();
+    const len = reduced ? L : lenAt(innerHeight * .66 - r.top);
+    draw.style.strokeDashoffset = L - len;
+    maskPath.style.strokeDashoffset = L - len;
+    // Une fois la section Automatisation atteinte, le fil "tourne tout seul" (et ne s'arrête plus)
+    if (!automated && len >= nodeLen[nodes.indexOf(autoNode)] - 2) { automated = true; story.classList.add('auto'); }
+    const [x, y] = pointAt(len);
+    const vis = len > 1 && len < L - 1 ? 1 : 0;
+    tip.setAttribute('cx', x); tip.setAttribute('cy', y); halo.setAttribute('cx', x); halo.setAttribute('cy', y);
+    tip.style.opacity = vis; halo.style.opacity = vis ? .16 : 0;
+    nodes.forEach((n, i) => n.classList.toggle('reached', len >= nodeLen[i] - 2));
+    bar.style.transform = `scaleX(${L ? len / L : 0})`;
+
+    let a = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= innerHeight * .45) a = i; });
+    if (a !== current) { current = a; setActive(a); }
+    header.classList.toggle('scrolled', scrollY > 8);
+
+    if (!reduced && innerWidth >= 768) parallax.forEach(el => el.style.transform = `translate3d(0,${(scrollY * +el.dataset.speed).toFixed(1)}px,0)`);
+  }
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  let rebuild = 0;
+  const schedule = () => { cancelAnimationFrame(rebuild); rebuild = requestAnimationFrame(build); };
+  new ResizeObserver(schedule).observe(story);
+  addEventListener('resize', schedule);
+  if (document.fonts) document.fonts.ready.then(schedule);
+  build();
+
+  // Boutons magnétiques
+  if (finePointer && !reduced) {
+    $$('.magnetic').forEach(b => {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${((e.clientX - r.left - r.width / 2) * .2).toFixed(1)}px, ${((e.clientY - r.top - r.height / 2) * .3).toFixed(1)}px)`;
+      });
+      b.addEventListener('pointerleave', () => b.style.transform = '');
+    });
+  }
+
+  // Sommaire
+  const menuBtn = $('#menuBtn'), menu = $('#menu');
+  const toggleMenu = open => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) toggleMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); } });
+  document.addEventListener('click', e => { if (!menu.contains(e.target) && e.target !== menuBtn && !menuBtn.contains(e.target)) toggleMenu(false); });
+
+  // Trouver mon offre
+  const OFFERS = [
+    { type: 'Offre personnalisée', title: 'Une offre construite pour votre cas', select: 'Solution sur mesure',
+      desc: 'Votre besoin n’est pas typique ou ne rentre pas dans un package ? On cherche ensemble la stratégie à adopter.',
+      facts: [['Périmètre', 'Sur étude'], ['Engagement', 'Devis + CPP'], ['Format', 'Sur mesure']],
+      list: ['Rendez-vous de découverte gratuit', 'Devis et CPP détaillés avant tout démarrage', 'Calendrier prévisionnel partagé'],
+      cta: 'Prendre rendez-vous', next: 'Appel de découverte : votre contexte, vos outils, vos objectifs.' },
+    { type: 'Formation certifiée', title: 'Des formations personnalisées et certifiées', select: 'Formation certifiée (HubSpot, GA4, ActiveCampaign)',
+      desc: 'Pas de formation toute faite : chaque session est participative, pour corriger en direct les mauvais usages de vos outils. HubSpot, Google Analytics 4, ActiveCampaign.',
+      facts: [['Suivi', 'Jusqu’à 3 mois'], ['Financement', 'OPCO · Qualiopi'], ['Format', 'Participatif']],
+      list: ['Format participatif, corrections en direct', 'Programme construit sur vos cas réels', '3 mois de suivi après la session'],
+      cta: 'Construire ma formation', next: 'Je vous propose un programme sur vos cas réels, puis on fixe les dates.' },
+    { type: 'Formation + coréalisation', title: 'Formé, puis accompagné sur la mise en œuvre', select: 'Formation + coréalisation',
+      desc: 'La formation seule ne suffit pas toujours : on réalise ensemble les premières actions sur vos propres outils. Vous montez en compétence sur vos cas réels, et vous repartez autonome.',
+      facts: [['Suivi', 'Jusqu’à 3 mois'], ['Financement', 'OPCO · Qualiopi'], ['Format', 'Formation + mise en œuvre']],
+      list: ['Formation participative sur vos outils', 'Premières actions réalisées à quatre mains', 'Votre équipe reprend la main à la fin'],
+      cta: 'Prendre rendez-vous', next: 'On définit ensemble ce que je réalise et ce que votre équipe prend en charge.' },
+    { type: 'Bientôt disponible', title: 'Des packages prêts à lancer', select: 'Lancer une action rapidement',
+      desc: 'Des offres packagées pour lancer une action marketing rapidement arrivent bientôt. En attendant, parlons-en : on peut souvent démarrer par une action ciblée.',
+      facts: [['Format', 'Package prêt à lancer'], ['Objectif', 'Démarrer vite'], ['Disponibilité', 'Bientôt']],
+      list: ['Périmètre défini à l’avance', 'Pensé pour démarrer rapidement', 'Possibilité d’évoluer vers du sur mesure'],
+      cta: 'Être prévenu·e', next: 'Laissez-moi vos coordonnées, je vous préviens dès l’ouverture.' }
+  ];
+  const tabs = $$('.situations [role="tab"]'), needSelect = $('#f-need');
+  let offerIdx = 0;
+  const showOffer = (i, focus) => {
+    const o = OFFERS[i]; offerIdx = i;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    $('#p-offer').setAttribute('aria-labelledby', tabs[i].id);
+    $('#o-type').textContent = o.type; $('#o-title').textContent = o.title; $('#o-desc').textContent = o.desc;
+    $('#o-facts').innerHTML = o.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+    $('#o-list').innerHTML = o.list.map(l => `<li>${l}</li>`).join('');
+    $('#o-cta').firstChild.textContent = o.cta + ' ';
+    $('#o-next').textContent = o.next;
+    const panel = $('#p-offer'); panel.classList.remove('swap-in'); void panel.offsetWidth; panel.classList.add('swap-in');
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showOffer(i));
+    t.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); showOffer((i + d + tabs.length) % tabs.length, true); }
+    });
+  });
+  $('#o-cta').addEventListener('click', () => {
+    needSelect.value = OFFERS[offerIdx].select;
+    setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced ? 0 : 600);
+  });
+  showOffer(0);
+
+  // Formulaire → ouvre le client mail (remplacez par Formspree, Tally, etc. si besoin)
+  const form = $('#contactForm'), status = $('#formStatus');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const f = new FormData(form);
+    const subject = `Prise de contact : ${f.get('entreprise')}`;
+    const body = `Nom : ${f.get('nom')}\nEntreprise : ${f.get('entreprise')}\nEmail : ${f.get('email')}\nBesoin : ${f.get('besoin')}\n\n${f.get('message') || ''}`;
+    location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = 'Votre messagerie s’ouvre avec le message prérempli. Merci !';
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,394 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formation Google Analytics 4 – Devinblack</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation Google Analytics 4 | Devinblack</title>
+<meta name="description" content="GA4 est complexe à paramétrer, mais c’est là que se lisent les données de votre activité. Vous apprenez à les comprendre et à vous en servir.">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#fff;color:#1a1a2e;line-height:1.6;overflow-x:hidden;}
-img{max-width:100%;height:auto;display:block;}
-a{text-decoration:none;color:inherit;}
-ul{list-style:none;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,0.04);padding:0 24px;}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo svg{display:block;}
-.nav-links{display:flex;gap:6px;align-items:center;}
-.nav-links>li{position:relative;}
-.nav-links>li>a{color:#1a1a2e;font-size:15px;font-weight:500;padding:9px 20px;display:inline-flex;align-items:center;gap:7px;border-radius:10px;transition:all .2s;}
-.nav-links>li>a:hover{background:#f5f5f5;}
-.nav-links>li>a.bordered{border:1.5px solid #d8d8d8;}
-.chevron{width:10px;height:6px;stroke:#1a1a2e;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
-.nav-links>li:hover .chevron{transform:rotate(180deg);}
-.btn-nav{display:inline-flex;align-items:center;background:#2b5540;color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:all .25s;white-space:nowrap;}
-.btn-nav:hover{background:#1e3d2e;}
-.mega-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);padding:28px 32px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;z-index:200;}
-.mega-menu::before{content:'';position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-links>li:hover>.mega-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.mega-menu--solutions{width:680px;}.mega-menu--formations{width:480px;}
-.mega-grid{display:grid;gap:4px;}.mega-grid--2col{grid-template-columns:1fr 1fr;}.mega-grid--1col{grid-template-columns:1fr;}
-.mega-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;transition:background .18s;cursor:pointer;}
-.mega-item:hover{background:#f5f7f6;}
-.mega-item-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;}
-.mega-item-icon.green{background:#eaf5ef;}.mega-item-icon.purple{background:#f0edf7;}.mega-item-icon.blue{background:#edf2fb;}.mega-item-icon.orange{background:#fdf1e8;}.mega-item-icon.teal{background:#e8f4f4;}.mega-item-icon.pink{background:#fceef2;}
-.mega-item-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:3px;display:flex;align-items:center;gap:8px;}
-.mega-item-desc{font-size:12.5px;color:#6b7280;line-height:1.5;}
-.mega-tag{display:inline-block;background:#2b5540;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;}
-.mega-divider{height:1px;background:#eee;margin:12px 0;}
-.mega-footer{display:flex;align-items:center;gap:8px;padding:12px 16px 0;font-size:12.5px;color:#6b7280;}
-
-.container{max-width:1200px;margin:0 auto;padding:0 32px;}
-
-/* HERO */
-#hero{padding:140px 0 80px;background:#fff;}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-.hero-tag{display:inline-block;background:#eaf5ef;color:#2b5540;font-size:.75rem;font-weight:600;padding:6px 14px;border-radius:50px;letter-spacing:.04em;margin-bottom:20px;}
-.hero-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px;}
-.hero-title span{color:#2b5540;}
-.hero-desc{font-size:1rem;color:#6b7280;line-height:1.7;margin-bottom:32px;max-width:500px;}
-.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;background:#2b5540;color:#fff;padding:14px 28px;border-radius:12px;font-weight:600;font-size:.95rem;border:none;cursor:pointer;transition:all .25s;}
-.btn-primary:hover{background:#1e3d2e;transform:translateY(-1px);}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#1a1a2e;padding:14px 28px;border-radius:12px;font-weight:600;font-size:.95rem;border:1.5px solid #d8d8d8;cursor:pointer;transition:all .25s;}
-.btn-outline:hover{border-color:#2b5540;color:#2b5540;}
-.trust-row{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#6b7280;}
-.trust-row span{font-weight:600;color:#1a1a2e;}
-.trust-logos{display:flex;gap:20px;margin-top:12px;align-items:center;opacity:.5;}
-.trust-logo{width:90px;height:28px;background:#d0d0d0;border-radius:4px;}
-.hero-img{border-radius:20px;overflow:hidden;}
-.hero-img img{width:100%;height:auto;object-fit:cover;}
-
-/* SUJETS */
-#sujets{padding:100px 0;background:#f8f9fa;}
-.section-title{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:center;margin-bottom:60px;}
-.sujets-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.sujet-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;transition:all .3s;}
-.sujet-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);}
-.sujet-card-img{height:200px;overflow:hidden;background:#eee;}
-.sujet-card-img img{width:100%;height:100%;object-fit:cover;}
-.sujet-card-body{padding:24px;}
-.sujet-card-body h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;}
-.sujet-card-body p{font-size:.88rem;color:#6b7280;line-height:1.6;}
-
-/* COMMENT CA MARCHE */
-#process{padding:100px 0;background:#fff;}
-.process-header{text-align:center;margin-bottom:60px;}
-.process-header h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;margin-bottom:8px;}
-
-/* ACCORDION */
-.accordion{max-width:800px;margin:0 auto;}
-.accordion-section{margin-bottom:32px;}
-.accordion-title{font-size:1.3rem;font-weight:700;margin-bottom:24px;display:flex;align-items:center;gap:12px;}
-.accordion-title::before{content:'';width:40px;height:2px;background:#1a1a2e;}
-.step-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.step-card{background:#f8f9fa;border:1px solid #eee;border-radius:14px;padding:24px;text-align:center;}
-.step-card-icon{width:52px;height:52px;background:#eaf5ef;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin:0 auto 14px;}
-.step-card h4{font-size:.92rem;font-weight:700;margin-bottom:8px;color:#1a1a2e;}
-.step-card p{font-size:.82rem;color:#6b7280;line-height:1.6;}
-
-/* AIDE SUPP */
-#aide{padding:100px 0;background:#f8f9fa;}
-.aide-title{text-align:center;font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:48px;max-width:600px;margin-left:auto;margin-right:auto;}
-.aide-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:800px;margin:0 auto;}
-.aide-card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;transition:all .3s;}
-.aide-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);}
-.aide-card-body{padding:24px;}
-.aide-card-body h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;}
-.aide-card-body p{font-size:.85rem;color:#6b7280;line-height:1.6;}
-.aide-card-img{height:180px;overflow:hidden;}
-.aide-card-img img{width:100%;height:100%;object-fit:cover;}
-
-/* CONTACT */
-#contact{padding:100px 0;background:#fff;}
-.contact-inner{max-width:600px;}
-.contact-inner h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-bottom:24px;}
-.contact-info{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
-.contact-info a{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#6b7280;transition:color .2s;}
-.contact-info a:hover{color:#2b5540;}
-.contact-info a svg{width:18px;height:18px;stroke:#2b5540;fill:none;stroke-width:2;}
-
-/* CTA */
-#cta-banner{background:#1a2e22;padding:60px 0;position:relative;overflow:hidden;}
-#cta-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#2b5540,#1a2e22);}
-.cta-inner{position:relative;z-index:1;text-align:center;color:#fff;}
-.cta-inner h2{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:700;margin-bottom:12px;}
-.cta-inner p{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;}
-.cta-form{display:flex;gap:0;max-width:500px;margin:0 auto;}
-.cta-form input{flex:1;padding:14px 20px;border:none;border-radius:12px 0 0 12px;font-size:14px;font-family:inherit;outline:none;}
-.cta-form button{padding:14px 24px;background:#f0b429;color:#1a1a2e;border:none;border-radius:0 12px 12px 0;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;}
-
-/* FOOTER */
-footer{background:#0f1117;color:#8888a0;padding:60px 0 30px;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
-.footer-brand p{font-size:.82rem;line-height:1.7;margin-top:14px;}
-.footer-col h4{color:#fff;font-size:.85rem;font-weight:600;margin-bottom:16px;}
-.footer-col ul{display:flex;flex-direction:column;gap:9px;}
-.footer-col ul a{color:#8888a0;font-size:.82rem;transition:color .2s;}
-.footer-col ul a:hover{color:#2b5540;}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.footer-bottom p{font-size:.78rem;color:#555568;}
-.footer-legal{display:flex;gap:20px;}
-.footer-legal a{color:#555568;font-size:.78rem;}
-
-/* DECO */
-.deco-circle{position:absolute;border-radius:50%;z-index:0;pointer-events:none;}
-.deco-gold{width:120px;height:120px;background:rgba(240,180,41,.3);filter:blur(40px);}
-.deco-pink{width:150px;height:150px;background:rgba(240,60,120,.2);filter:blur(50px);}
-.deco-green{width:100px;height:100px;background:rgba(43,85,64,.2);filter:blur(40px);}
-
-@media(max-width:900px){
-  .hero-grid,.sujets-grid,.step-cards,.aide-grid,.footer-grid{grid-template-columns:1fr;}
-  nav .nav-links{display:none;}
+:root{
+  --accent:#B8492A; --accent-ink:#9C3A1F; --accent-soft:#F3E3DA; --accent-line:#E7C3B3;
+  --bg:#F7F3EC; --surface:#FFFDF9; --ink:#1F1E1C; --ink-2:#57534C; --ink-3:#B3ADA2; --line:#E6DFD3;
+  --todo:#F8E7BF; --todo-ink:#6A4A06; --done:#DCE9DC; --done-ink:#2F5B3C;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-xs:.8125rem; --t-sm:.875rem; --t-ui:1rem; --t-md:1.0625rem; --t-lg:clamp(1.125rem,1.7vw,1.25rem); --t-xl:1.5rem;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --shadow:0 1px 2px rgba(31,30,28,.05), 0 14px 30px -16px rgba(31,30,28,.22);
+  --gutter:16px;
 }
+@media (min-width:768px){ :root{ --gutter:32px; } }
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--t-md);line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+@media (max-width:767px){ h1,h2,h3{font-weight:460} }
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.15}
+h3{font-size:var(--t-xl);line-height:1.2;letter-spacing:-.01em}
+.hl{font-style:italic;color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sec{padding-top:72px}
+.sub{margin:10px 0 0;color:var(--ink-2);max-width:38em}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+
+header{border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap}
+.brand{text-decoration:none;font-family:var(--serif);font-size:1.12rem}
+.bar nav{display:flex;align-items:center;gap:22px;font-size:var(--t-ui)}
+.bar nav a:not(.btn){text-decoration:none;color:var(--ink-2)}
+.bar nav a:not(.btn):hover,.bar nav a[aria-current]{color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:12px 21px;border-radius:999px;font:600 var(--t-ui)/1.15 var(--sans);text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:var(--bg);text-align:center;transition:background .3s}
+.btn:hover{background:var(--accent)}
+.btn.p{background:var(--accent);color:#fff;padding:15px 24px}
+.btn.p:hover{background:var(--accent-ink)}
+.txt-l{color:var(--accent-ink);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--accent-line)}
+.txt-l:hover{text-decoration-color:currentColor}
+
+.intro{padding-top:40px}
+.crumb{margin:0 0 18px;font-size:var(--t-ui)}
+.crumb a{color:var(--accent-ink);text-underline-offset:4px}
+.eyebrow{margin:0 0 10px;font-weight:600;color:var(--accent-ink);font-size:var(--t-md)}
+.lead{margin:18px 0 0;color:var(--ink-2);font-size:var(--t-lg);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.hero{display:grid;gap:36px;align-items:center}
+@media (min-width:900px){ .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px} }
+.scene{border-radius:22px;padding:34px 22px;background:var(--tint,#F3E3DA);display:grid;place-items:center;min-height:340px}
+
+/* Petites interfaces d'exemple */
+.ui{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:6px 20px 10px;box-shadow:var(--shadow);font-size:var(--t-ui)}
+.ui-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:600}
+.tool{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-sm);font-weight:500;color:var(--ink-2);white-space:nowrap}
+.tool svg{width:18px;height:18px;flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}
+.row > span:first-child{color:var(--ink-2)}
+.row b{font-weight:600;text-align:right}
+.ok{padding:3px 11px;border-radius:999px;background:var(--done);color:var(--done-ink);font-size:var(--t-sm);font-weight:600;white-space:nowrap}
+.g{display:block;flex:none;width:42%;height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.g i{display:block;height:100%;border-radius:9px;background:var(--accent);width:var(--w);transform-origin:0 0}
+.flow{display:grid;justify-items:center;width:100%;max-width:330px}
+.flow span{width:100%;padding:12px 16px;border-radius:13px;background:#fff;box-shadow:var(--shadow);text-align:center;font-weight:600;font-size:var(--t-ui);line-height:1.35}
+.flow span.w{width:auto;background:var(--todo);color:var(--todo-ink);box-shadow:none;font-size:var(--t-sm);padding:6px 14px;border-radius:999px}
+.flow i{width:2px;height:20px;background:var(--accent)}
+
+/* Repères clés */
+.facts{list-style:none;margin:44px 0 0;padding:26px 30px;border-radius:22px;background:var(--accent-soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.facts svg{width:26px;height:26px;color:var(--accent);margin-bottom:10px}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.2}
+.facts span{display:block;margin-top:3px;font-size:var(--t-ui);line-height:1.4;color:var(--ink-2)}
+@media (min-width:860px){ .facts{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:599px){ .facts{padding:24px 20px} }
+
+/* Ce que vous saurez faire */
+.skills{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px}
+.skills li{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;gap:20px}
+.skills .t{padding:8px 6px;align-self:center}
+.skills p{margin:10px 0 0;color:var(--ink-2)}
+.skills .v{display:grid;place-items:center;border-radius:14px;padding:24px 18px;background:var(--tint)}
+.num{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:var(--t-ui)}
+@media (min-width:860px){ .skills{grid-template-columns:repeat(2,minmax(0,1fr))} .skills li{grid-template-rows:minmax(270px,auto) auto} .skills .v{order:-1} .skills .t{align-self:start;padding:4px 14px 14px} }
+
+/* Déroulé */
+.path{margin-top:30px;display:grid;gap:18px}
+.phase{border-radius:22px;border:1px solid var(--line);background:var(--surface);padding:28px 26px 30px}
+.phase h3{margin-bottom:22px}
+.phase ol{list-style:none;margin:0;padding:0;position:relative}
+.phase li{position:relative;padding:0 0 26px 58px}
+.phase li:last-child{padding-bottom:0}
+.phase li:not(:last-child)::before{content:"";position:absolute;left:20px;top:42px;bottom:0;width:2px;background:var(--accent)}
+.mod{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.mod svg{width:21px;height:21px}
+.phase b{display:block;font-weight:600;line-height:1.35;padding-top:2px}
+.phase p{margin:4px 0 0;color:var(--ink-2)}
+@media (min-width:860px){ .path{grid-template-columns:repeat(2,minmax(0,1fr))} .phase{padding:34px 34px 36px} }
+
+/* Aller plus loin */
+.more{margin-top:30px;display:grid;gap:18px}
+.more > div{padding:28px 26px;border-radius:22px;background:var(--tint)}
+.more svg{width:28px;height:28px;color:var(--accent);margin-bottom:14px}
+.more p{margin:10px 0 0;color:var(--ink-2)}
+@media (min-width:860px){ .more{grid-template-columns:repeat(2,minmax(0,1fr))} .more > div{padding:34px} }
+
+/* Catalogue */
+.cat{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.cat a{display:flex;flex-direction:column;height:100%;padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,box-shadow .4s var(--ease),transform .4s var(--ease)}
+.cat a:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px)}
+.cat .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.logo{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.logo svg{width:28px;height:28px}
+.h{padding:6px 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:var(--t-ui);line-height:1.2}
+.cat p{margin:8px 0 20px;color:var(--ink-2);font-size:var(--t-ui)}
+.cat i{margin-top:auto;font-style:normal;font-weight:600;font-size:var(--t-ui);color:var(--accent-ink)}
+.lvl{display:inline-flex;align-items:flex-end;gap:4px;height:22px}
+.lvl s{width:7px;border-radius:3px;background:var(--line)}
+.lvl s:nth-child(1){height:9px}.lvl s:nth-child(2){height:15px}.lvl s:nth-child(3){height:22px}
+.lvl s.o{background:var(--accent)}
+
+/* Bandeau final */
+.final{margin:76px 0 64px;padding:clamp(28px,5vw,56px);border-radius:22px;background:var(--ink);color:var(--bg);display:grid;gap:26px;align-items:center}
+.final p{margin:12px 0 0;color:#D8D1C5;max-width:36em}
+@media (min-width:860px){ .final{grid-template-columns:minmax(0,1fr) auto} }
+
+.foot{border-top:1px solid var(--line);padding-top:26px;padding-bottom:30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-size:var(--t-sm);color:var(--ink-2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .g i{animation:fill 1s var(--ease) .2s both}
+  @keyframes fill{from{transform:scaleX(0)}}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition-duration:.01ms !important;animation:none !important} }
+.cat + .sub,.skills + .sub{margin-top:22px}
+.skills{grid-template-columns:minmax(0,1fr)}
+.skills li{grid-template-columns:minmax(0,1fr)}
+.skills .v,.scene{grid-template-columns:minmax(0,1fr);justify-items:center}
+@media (min-width:860px){ .skills{grid-template-columns:repeat(2,minmax(0,1fr))} .skills li{grid-template-rows:300px auto} }
+@media (max-width:420px){ .skills .v{padding:20px 12px} .ui{padding-left:15px;padding-right:15px} }
+
+/* Menu mobile, identique sur toutes les pages */
+.nav-m{display:none;position:relative}
+.nav-m summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;font-size:1rem;cursor:pointer}
+.nav-m summary::-webkit-details-marker{display:none}
+.nav-m div{position:absolute;right:0;top:52px;z-index:50;min-width:230px;padding:8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px -18px rgba(31,30,28,.4)}
+.nav-m a{display:block;padding:11px 14px;border-radius:10px;font-size:1rem;text-decoration:none}
+.nav-m a:hover,.nav-m a[aria-current]{background:var(--accent-soft);color:var(--accent-ink)}
+@media (max-width:799px){ .bar nav.nav-d{display:none} .nav-m{display:block} }
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">Devinblack</a>
+  <nav class="nav-d" aria-label="Navigation"><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html" aria-current="page">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a class="btn" href="index.html#contact">Prendre rendez-vous</a></nav>
+  <details class="nav-m"><summary>Menu</summary><div><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html" aria-current="page">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="index.html#contact">Prendre rendez-vous</a></div></details>
+</div></header>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <svg width="42" height="32" viewBox="0 0 42 32" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2" y="2" width="7" height="28" rx="2" fill="#1a1a2e"/>
-        <rect x="13" y="8" width="7" height="22" rx="2" fill="#1a1a2e"/>
-        <rect x="24" y="2" width="7" height="28" rx="2" fill="#1a1a2e"/>
-        <rect x="35" y="10" width="5" height="12" rx="2" fill="#2b5540"/>
-      </svg>
-    </a>
-    <ul class="nav-links">
-      <li>
-        <a href="#" class="bordered">Solutions <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
-        <div class="mega-menu mega-menu--solutions">
-          <div class="mega-grid mega-grid--2col">
-            <a href="recherche-leads.html" class="mega-item"><div class="mega-item-icon green">&#128640;</div><div class="mega-item-text"><div class="mega-item-title">Besoin de nouvelles leads <span class="mega-tag">Populaire</span></div><div class="mega-item-desc">Faites grandir votre entreprise et soyez dans la boîte mail de vos prospects.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon purple">&#128202;</div><div class="mega-item-text"><div class="mega-item-title">Comprendre mes données</div><div class="mega-item-desc">Vous avez des données mais n'avez pas pour habitude de prendre des décisions en fonction d'elles.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon blue">&#9889;</div><div class="mega-item-text"><div class="mega-item-title">Traiter mes leads efficacement</div><div class="mega-item-desc">Vous avez des leads entrantes mais besoin d'une meilleure gestion.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon teal">&#128269;</div><div class="mega-item-text"><div class="mega-item-title">Besoin d'un audit Global</div><div class="mega-item-desc">Vision claire des actions à mener pour grandir.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#129302;</div><div class="mega-item-text"><div class="mega-item-title">Gagner du temps sur mes process</div><div class="mega-item-desc">Double saisie et tâches redondantes.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon pink">&#127919;</div><div class="mega-item-text"><div class="mega-item-title">Pages de ventes</div><div class="mega-item-desc">Présence personnalisée pour convaincre vos prospects.</div></div></a>
-          </div>
-        </div>
-      </li>
-      <li>
-        <a href="#">Formations <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
-        <div class="mega-menu mega-menu--formations">
-          <div class="mega-grid mega-grid--1col">
-            <a href="formation-ga4.html" class="mega-item"><div class="mega-item-icon blue">&#128200;</div><div class="mega-item-text"><div class="mega-item-title">Google Analytics 4</div><div class="mega-item-desc">Maîtrisez GA4 de A à Z.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#128236;</div><div class="mega-item-text"><div class="mega-item-title">ActiveCampaign</div><div class="mega-item-desc">Automatisez votre marketing et CRM.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon green">&#128279;</div><div class="mega-item-text"><div class="mega-item-title">HubSpot CRM</div><div class="mega-item-desc">Pipeline commercial et automation.</div></div></a>
-          </div>
-          <div class="mega-divider"></div>
-          <div class="mega-footer"><span>&#127891;</span> Formations certifiées <strong style="color:#1a1a2e;margin-left:4px;">QUALIOPI</strong></div>
-        </div>
-      </li>
-      <li><a href="use-cases.html">Use Case</a></li>
-      <li><a href="#">Qui suis-je ?</a></li>
-    </ul>
-    <div><a href="#cta-banner" class="btn-nav">Prendre Rendez-vous</a></div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-tag">&#128200; Formation certifiée</div>
-        <h1 class="hero-title">Soyez indépendant sur <span>GA4</span> et l'analyse de vos metrics</h1>
-        <p class="hero-desc">La paramétrisation de Google Analytics est complexe et pourtant c'est le seul endroit où vous pouvez analyser et comprendre les datas de votre business. Grâce à cette formation vous serez capable de comprendre la structure de vos données.</p>
-        <div class="hero-btns">
-          <a href="#cta-banner" class="btn-primary">Prendre rendez-vous</a>
-          <a href="#sujets" class="btn-outline">En savoir plus</a>
-        </div>
-        <div>
-          <div class="trust-row">Ils m'ont déjà fait confiance :</div>
-          <div class="trust-logos">
-            <div class="trust-logo"></div>
-            <div class="trust-logo"></div>
-            <div class="trust-logo"></div>
-            <div class="trust-logo"></div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=560&h=400&fit=crop" alt="Google Analytics Dashboard">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SUJETS MAITRISES -->
-<section id="sujets">
-  <div class="container">
-    <h2 class="section-title">Sujets Maîtrisés après la formation</h2>
-    <div class="sujets-grid">
-      <div class="sujet-card">
-        <div class="sujet-card-img"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=560&h=280&fit=crop" alt="Configuration GA4"></div>
-        <div class="sujet-card-body">
-          <h3>Configuration de votre compte</h3>
-          <p>Maîtrisez les paramètres clés : création de comptes et propriétés, mise en place du suivi professionnel sans code, les meilleures pratiques pour installer votre tag.</p>
-        </div>
-      </div>
-      <div class="sujet-card">
-        <div class="sujet-card-img"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=560&h=280&fit=crop" alt="Rapports personnalisés"></div>
-        <div class="sujet-card-body">
-          <h3>Création de rapports personnalisés</h3>
-          <p>Être à la capacité d'extraire seul les bons indicateurs de performance de votre site, de créer un rapport de suivi et des alertes sur les données clefs de votre business.</p>
-        </div>
-      </div>
-      <div class="sujet-card">
-        <div class="sujet-card-img"><img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=560&h=280&fit=crop" alt="Vocabulaire et lecture"></div>
-        <div class="sujet-card-body">
-          <h3>Vocabulaire et lecture des données</h3>
-          <p>Comprendre les termes techniques comme la différence entre GA4 Universal. Les types de sources des utilisateurs, les conversions et leurs attributions, les sessions et bien plus.</p>
-        </div>
-      </div>
-      <div class="sujet-card">
-        <div class="sujet-card-img"><img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=560&h=280&fit=crop" alt="Paramétrage avancé"></div>
-        <div class="sujet-card-body">
-          <h3>Paramétrage Avancé</h3>
-          <p>Allez encore plus loin dans vos configurations : mettre en place des événements personnalisés, des dimensions sur mesure et intégrer les paramétrages basés de tracking, UTM, etc.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMMENT UNE FORMATION EST MISE EN PLACE -->
-<section id="process" style="position:relative;">
-  <div class="deco-circle deco-gold" style="top:60px;left:-40px;"></div>
-  <div class="deco-circle deco-pink" style="bottom:80px;right:-50px;"></div>
-  <div class="container">
-    <div class="process-header">
-      <h2>Comment une formation est mise en place</h2>
-    </div>
-
-    <div class="accordion">
-      <div class="accordion-section">
-        <div class="accordion-title">Étude besoin et démarches</div>
-        <div class="step-cards">
-          <div class="step-card">
-            <div class="step-card-icon">&#128172;</div>
-            <h4>Appel de découverte des besoins</h4>
-            <p>On s'appelle ensemble, vous m'expliquez vos problématiques actuelles sur votre compte ou site internet. On fait un premier jet de vos attentes.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-card-icon">&#128203;</div>
-            <h4>Définition des objectifs de la formation</h4>
-            <p>Suite à mon échange avec vous, vous me partagez vos accès à la formation, à la suite je vous programme et vous propose le programme de formation.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-card-icon">&#128188;</div>
-            <h4>Mise en place administrative</h4>
-            <p>Suite à la prise de décision finale, je mets en place avec vous le programme des journées. Formation(s), compétences, date(s) et durée(s) de la dernière séance publier.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="accordion-section" style="margin-top:48px;">
-        <div class="accordion-title">La formation et son suivi</div>
-        <div class="step-cards">
-          <div class="step-card">
-            <div class="step-card-icon">&#127891;</div>
-            <h4>Mise en place formation présentiel/distanciel</h4>
-            <p>Votre place est réservée soit en distanciel chez vous soit en formation présentiel sur un espace de co-working prévu à cet effet.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-card-icon">&#128203;</div>
-            <h4>Suivi administratif</h4>
-            <p>Après la session je vais vous de la remise de la formation, de la convention et ensuite je vous envoie l'attest et un export présentiel de la formation.</p>
-          </div>
-          <div class="step-card">
-            <div class="step-card-icon">&#128222;</div>
-            <h4>Support pendant 3 mois</h4>
-            <p>Une fois la formation terminée, vous avez possibilité de revenir vers moi avec un suivi support pour toute compléter l'ensemble sur la formation.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- AIDE SUPPLEMENTAIRE -->
-<section id="aide">
-  <div class="container">
-    <h2 class="aide-title">Besoin d'une aide supplémentaire pour la mise en place de votre projet ?</h2>
-    <p style="text-align:center;color:#6b7280;font-size:.9rem;max-width:600px;margin:-28px auto 48px;">Pour certains de mes clients, la formation n'est pas suffisante et il serait utile de co-construire la mise en place du projet en parallèle. La coopération est l'enseignement y prévalent.</p>
-    <div class="aide-grid">
-      <div class="aide-card">
-        <div class="aide-card-body">
-          <h3>Formation et co-réalisation</h3>
-          <p>Une formation plus en sur la base de votre propre cas. Elle est orientée en plus de cela sur le montage en compétence de votre outil et l'application des notions vues en formation en conditions réelles.</p>
-        </div>
-        <div class="aide-card-img"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=240&fit=crop" alt="Formation et co-réalisation"></div>
-      </div>
-      <div class="aide-card">
-        <div class="aide-card-body">
-          <h3>Prolongement Suivi / Support</h3>
-          <p>Mon service de support est présent pendant les mois qui suivent. Les sessions de suivi de long terme et mise en place permettent de maintenir les quelques points de des nouvelles connaissances.</p>
-        </div>
-        <div class="aide-card-img"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?w=400&h=240&fit=crop" alt="Prolongement suivi support"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="container">
-    <div class="contact-inner">
-      <h2>N'hésitez pas à m'appeler ou prendre RDV pour en discuter.</h2>
-      <p style="color:#6b7280;font-size:.95rem;">Chaque projet est différent et seuls discussions permettent de faire le point sur vos besoins afin de vous guider dans le choix de la meilleure formation à votre disposition.</p>
-      <div class="contact-info">
-        <a href="tel:+33000000000"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+33 0 00 00 00 00</a>
-        <a href="mailto:contact@devinblack.fr"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contact@devinblack.fr</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA BANNER -->
-<section id="cta-banner">
-  <div class="container">
-    <div class="cta-inner">
-      <h2>Vous n'êtes pas sûr de votre besoin ?</h2>
-      <p>Prenez rendez-vous gratuit de 30 minutes pour expliquer vos objectifs et possibilités.</p>
-      <div class="cta-form">
-        <input type="text" placeholder="Sélectionnez une information">
-        <button>Demande de rappel</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <svg width="42" height="32" viewBox="0 0 42 32" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="7" height="28" rx="2" fill="#fff"/>
-          <rect x="13" y="8" width="7" height="22" rx="2" fill="#fff"/>
-          <rect x="24" y="2" width="7" height="28" rx="2" fill="#fff"/>
-          <rect x="35" y="10" width="5" height="12" rx="2" fill="#2b5540"/>
-        </svg>
-        <p>Une méthodologie éprouvée et professionnalisée dans la croissance, marketing et data B2B.</p>
-      </div>
-      <div class="footer-col"><h4>Solutions</h4><ul><li><a href="recherche-leads.html">Recherche de leads</a></li><li><a href="#">Traitement des leads</a></li><li><a href="#">Données de conversion</a></li><li><a href="#">Besoin d'un Audit</a></li></ul></div>
-      <div class="footer-col"><h4>Apporteur d'Affaires</h4><ul><li><a href="#">Je suis une Agence</a></li><li><a href="#">Je suis Freelance</a></li></ul></div>
-      <div class="footer-col"><h4>Formations</h4><ul><li><a href="formation-ga4.html">Formation Google Analytics 4</a></li><li><a href="#">Formation ActiveCampaign</a></li><li><a href="#">Formation HubSpot</a></li></ul></div>
-      <div class="footer-col"><h4>Espace Clients</h4><ul><li><a href="#">Espace de Tickets</a></li><li><a href="#">Chat Messenger</a></li><li><a href="#">Suivi mes Factures</a></li></ul></div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2024 - Devinblack Stéphane Aminaux</p>
-      <div class="footer-legal"><a href="#">Politique de confidentialité</a><a href="#">Conditions de services</a></div>
-    </div>
-  </div>
+<main id="contenu">
+<div class="wrap intro"><p class="crumb"><a href="formations.html">← Toutes les formations</a></p>
+<div class="hero"><div><p class="eyebrow">Formation Google Analytics 4</p><h1>Devenez autonome sur <span class="hl">Google Analytics 4</span>.</h1><p class="lead">GA4 est complexe à paramétrer, mais c’est là que se lisent les données de votre activité. Vous apprenez à les comprendre et à vous en servir.</p><div class="acts"><button class="btn p" type="button" data-rdv="Formation Google Analytics 4" data-rdv-from="Formation" data-rdv-title="Parlons de votre formation" data-rdv-topic="Autre">Parler de ma formation</button><a class="txt-l" href="#programme">Voir le programme</a></div></div><div class="scene" style="--tint:#F1E8D3"><div class="ui"><div class="ui-h"><span>D’où viennent vos visites</span><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="2" width="6" height="20" rx="3" fill="#F9AB00"/><rect x="9" y="9" width="6" height="13" rx="3" fill="#E37400"/><circle cx="5" cy="19" r="3" fill="#E37400"/></svg>GA4</span></div><div class="row"><span>Recherche Google</span><span class="g"><i style="--w:86%"></i></span></div><div class="row"><span>Newsletter</span><span class="g"><i style="--w:58%"></i></span></div><div class="row"><span>LinkedIn</span><span class="g"><i style="--w:41%"></i></span></div><div class="row"><span>Accès direct</span><span class="g"><i style="--w:27%"></i></span></div></div></div></div>
+<ul class="facts"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><b>21 h</b><span>de formation</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8.500 20h7M12 16.500V20"/></svg><b>Au choix</b><span>présentiel ou à distance</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 21l5-2.500L17 21l-1.500-7"/></svg><b>Qualiopi</b><span>formation certifiée, finançable OPCO</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 19c.5-3.500 2.500-5 5.500-5s5 1.500 5.500 5M15 14.200c3-.4 5.500 1 6 4.300"/></svg><b>3 mois</b><span>de support après la formation</span></li></ul></div>
+<section class="wrap sec" id="programme" aria-labelledby="h-prog"><h2 id="h-prog">Ce que vous saurez faire</h2><p class="sub">Quatre sujets, travaillés sur vos propres données.</p><ol class="skills"><li><div class="t"><span class="num" aria-hidden="true">1</span><h3>Configurer votre compte</h3><p>Des données propres commencent par une bonne configuration.</p></div><div class="v" style="--tint:#F3E3DA" aria-hidden="true"><div class="ui"><div class="ui-h"><span>Votre compte</span><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="2" width="6" height="20" rx="3" fill="#F9AB00"/><rect x="9" y="9" width="6" height="13" rx="3" fill="#E37400"/><circle cx="5" cy="19" r="3" fill="#E37400"/></svg>GA4</span></div><div class="row"><span>Trafic interne</span><span class="ok">✓ exclu</span></div><div class="row"><span>Événements clés</span><span class="ok">✓ définis</span></div><div class="row"><span>Google Ads</span><span class="ok">✓ relié</span></div></div></div></li><li><div class="t"><span class="num" aria-hidden="true">2</span><h3>Créer vos rapports</h3><p>Une fois les rapports de base maîtrisés, vous créez les vôtres pour analyser exactement ce qui vous intéresse.</p></div><div class="v" style="--tint:#E3E8ED" aria-hidden="true"><div class="ui"><div class="ui-h"><span>Demandes de devis par canal</span><span class="tool"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="2" width="6" height="20" rx="3" fill="#F9AB00"/><rect x="9" y="9" width="6" height="13" rx="3" fill="#E37400"/><circle cx="5" cy="19" r="3" fill="#E37400"/></svg>GA4</span></div><div class="row"><span>Newsletter</span><span class="g"><i style="--w:78%"></i></span></div><div class="row"><span>Recherche</span><span class="g"><i style="--w:52%"></i></span></div><div class="row"><span>LinkedIn</span><span class="g"><i style="--w:34%"></i></span></div></div></div></li><li><div class="t"><span class="num" aria-hidden="true">3</span><h3>Lire et comprendre les données</h3><p>Les termes de GA4 peuvent sembler étranges. On les explique, puis on les met en pratique.</p></div><div class="v" style="--tint:#E4EBE2" aria-hidden="true"><div class="ui"><div class="ui-h"><span>En clair</span></div><div class="row"><span>Session</span><b>une visite</b></div><div class="row"><span>Événement</span><b>une action</b></div><div class="row"><span>Canal</span><b>une provenance</b></div></div></div></li><li><div class="t"><span class="num" aria-hidden="true">4</span><h3>Aller vers le paramétrage avancé</h3><p>Groupes de canaux, segments, liens de suivi : pour tirer le meilleur de GA4.</p></div><div class="v" style="--tint:#F1E8D3" aria-hidden="true"><div class="ui"><div class="ui-h"><span>Lien de suivi</span></div><div class="row"><span>Source</span><b>newsletter</b></div><div class="row"><span>Support</span><b>e-mail</b></div><div class="row"><span>Campagne</span><b>rentrée</b></div></div></div></li></ol><p class="sub" style="font-size:var(--t-sm)">Les noms et chiffres affichés sont des exemples.</p></section>
+<section class="wrap sec" aria-labelledby="h-path"><h2 id="h-path">Le déroulé de votre formation</h2><p class="sub">Six étapes, du premier appel au suivi.</p><div class="path"><div class="phase"><h3>Avant : cadrer votre besoin</h3><ol><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg></span><b>Appel de découverte</b><p>Un premier rendez-vous pour cerner vos besoins et personnaliser la formation.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg></span><b>Objectifs de la formation</b><p>Je mets votre besoin au propre et je l’aligne avec le programme.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span><b>Financement et administratif</b><p>Des aides peuvent couvrir tout ou partie de la formation. Des experts vous accompagnent dans les démarches.</p></li></ol></div><div class="phase"><h3>Pendant et après : pratiquer</h3><ol><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.500 3.500 2 5.500 2s4-.5 5.500-2v-4.500"/></svg></span><b>La formation</b><p>En présentiel ou à distance, avec des travaux pratiques en lien direct avec votre besoin.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><b>Suivi administratif</b><p>En cas de prise en charge, un expert suit le dossier pendant toute la formation.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 19c.5-3.500 2.500-5 5.500-5s5 1.500 5.500 5M15 14.200c3-.4 5.500 1 6 4.300"/></svg></span><b>3 mois de support</b><p>Vous pouvez revenir vers moi pendant 3 mois pour compléter ou revoir un point.</p></li></ol></div></div></section>
+<section class="wrap sec" aria-labelledby="h-more"><h2 id="h-more">Besoin d’aller plus loin ?</h2><p class="sub">Parfois, la formation ne suffit pas. On peut alors construire le projet ensemble.</p><div class="more"><div style="--tint:#E3E8ED"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h7v7"/></svg><h3>Formation et co-réalisation</h3><p>La formation part de votre propre cas. Vous montez en compétence tout en mettant votre outil en place, en conditions réelles.</p></div><div style="--tint:#E4EBE2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 19c.5-3.500 2.500-5 5.500-5s5 1.500 5.500 5M15 14.200c3-.4 5.500 1 6 4.300"/></svg><h3>Suivi dans la durée</h3><p>Des sessions régulières dans les mois qui suivent, pour ancrer les connaissances et avancer sur votre projet.</p></div></div></section>
+<section class="wrap sec" aria-labelledby="h-oth"><h2 id="h-oth">D’autres formations</h2><ul class="cat"><li><a href="formation-activecampaign.html"><span class="top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#356AE6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l12 9-12 9"/><path d="M6 9.500l4 2.800"/></svg></span><span class="h">21 h</span></span><h3>ActiveCampaign</h3><p>Segmenter vos contacts, automatiser vos relances et envoyer le bon e-mail.</p><i>Voir le programme →</i></a></li><li><a href="formation-hubspot-essentials.html"><span class="top"><span class="logo"><svg viewBox="0 0 24 24" fill="#FF7A59" aria-hidden="true"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></span><span class="lvl" role="img" aria-label="Niveau 1 sur 3"><s class="o"></s><s></s><s></s></span><span class="h">20 h</span></span><h3>HubSpot Essentials</h3><p>Le premier niveau du parcours HubSpot.</p><i>Programme à venir →</i></a></li><li><a href="formation-hubspot-fullstack.html"><span class="top"><span class="logo"><svg viewBox="0 0 24 24" fill="#FF7A59" aria-hidden="true"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></span><span class="lvl" role="img" aria-label="Niveau 2 sur 3"><s class="o"></s><s class="o"></s><s></s></span><span class="h">45 h</span></span><h3>HubSpot Fullstack</h3><p>Le deuxième niveau du parcours HubSpot.</p><i>Programme à venir →</i></a></li></ul><p class="sub"><a class="txt-l" href="formations.html">Voir toutes les formations</a></p></section>
+<div class="wrap"><section class="final"><div><h2>Pas sûr de votre besoin ?</h2><p>Un appel gratuit de 30 minutes pour parler de vos objectifs et choisir la bonne formation.</p></div><button class="btn p" type="button" data-rdv="Formation Google Analytics 4" data-rdv-from="Formation" data-rdv-title="Parlons de votre formation" data-rdv-topic="Autre">Prendre rendez-vous</button></section></div>
+</main>
+<footer class="wrap foot">
+  <span>© 2026 Devinblack · Sophiane Ammour. Entreprises B2B uniquement.</span>
+  <nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="index.html#contact">Contact</a></nav>
 </footer>
-
+<script src="rdv.js" defer></script>
 </body>
 </html>

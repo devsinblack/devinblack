@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formation ActiveCampaign | Devinblack</title>
+<meta name="description" content="ActiveCampaign réunit CRM, e-mailing et automatisation. Vous apprenez à créer des campagnes personnalisées, segmenter vos contacts et automatiser votre marketing.">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#B8492A; --accent-ink:#9C3A1F; --accent-soft:#F3E3DA; --accent-line:#E7C3B3;
+  --bg:#F7F3EC; --surface:#FFFDF9; --ink:#1F1E1C; --ink-2:#57534C; --ink-3:#B3ADA2; --line:#E6DFD3;
+  --todo:#F8E7BF; --todo-ink:#6A4A06; --done:#DCE9DC; --done-ink:#2F5B3C;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-xs:.8125rem; --t-sm:.875rem; --t-ui:1rem; --t-md:1.0625rem; --t-lg:clamp(1.125rem,1.7vw,1.25rem); --t-xl:1.5rem;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --shadow:0 1px 2px rgba(31,30,28,.05), 0 14px 30px -16px rgba(31,30,28,.22);
+  --gutter:16px;
+}
+@media (min-width:768px){ :root{ --gutter:32px; } }
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:var(--t-md);line-height:1.6;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+@media (max-width:767px){ h1,h2,h3{font-weight:460} }
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.15}
+h3{font-size:var(--t-xl);line-height:1.2;letter-spacing:-.01em}
+.hl{font-style:italic;color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+.sec{padding-top:72px}
+.sub{margin:10px 0 0;color:var(--ink-2);max-width:38em}
+.ic{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+
+header{border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap}
+.brand{text-decoration:none;font-family:var(--serif);font-size:1.12rem}
+.bar nav{display:flex;align-items:center;gap:22px;font-size:var(--t-ui)}
+.bar nav a:not(.btn){text-decoration:none;color:var(--ink-2)}
+.bar nav a:not(.btn):hover,.bar nav a[aria-current]{color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:12px 21px;border-radius:999px;font:600 var(--t-ui)/1.15 var(--sans);text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:var(--bg);text-align:center;transition:background .3s}
+.btn:hover{background:var(--accent)}
+.btn.p{background:var(--accent);color:#fff;padding:15px 24px}
+.btn.p:hover{background:var(--accent-ink)}
+.txt-l{color:var(--accent-ink);font-weight:600;text-underline-offset:4px;text-decoration-color:var(--accent-line)}
+.txt-l:hover{text-decoration-color:currentColor}
+
+.intro{padding-top:40px}
+.crumb{margin:0 0 18px;font-size:var(--t-ui)}
+.crumb a{color:var(--accent-ink);text-underline-offset:4px}
+.eyebrow{margin:0 0 10px;font-weight:600;color:var(--accent-ink);font-size:var(--t-md)}
+.lead{margin:18px 0 0;color:var(--ink-2);font-size:var(--t-lg);max-width:34em}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+.hero{display:grid;gap:36px;align-items:center}
+@media (min-width:900px){ .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px} }
+.scene{border-radius:22px;padding:34px 22px;background:var(--tint,#F3E3DA);display:grid;place-items:center;min-height:340px}
+
+/* Petites interfaces d'exemple */
+.ui{width:100%;max-width:420px;background:#fff;border-radius:16px;padding:6px 20px 10px;box-shadow:var(--shadow);font-size:var(--t-ui)}
+.ui-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;font-weight:600}
+.tool{display:inline-flex;align-items:center;gap:7px;font-size:var(--t-sm);font-weight:500;color:var(--ink-2);white-space:nowrap}
+.tool svg{width:18px;height:18px;flex:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--line);line-height:1.35}
+.row > span:first-child{color:var(--ink-2)}
+.row b{font-weight:600;text-align:right}
+.ok{padding:3px 11px;border-radius:999px;background:var(--done);color:var(--done-ink);font-size:var(--t-sm);font-weight:600;white-space:nowrap}
+.g{display:block;flex:none;width:42%;height:9px;border-radius:9px;background:var(--line);overflow:hidden}
+.g i{display:block;height:100%;border-radius:9px;background:var(--accent);width:var(--w);transform-origin:0 0}
+.flow{display:grid;justify-items:center;width:100%;max-width:330px}
+.flow span{width:100%;padding:12px 16px;border-radius:13px;background:#fff;box-shadow:var(--shadow);text-align:center;font-weight:600;font-size:var(--t-ui);line-height:1.35}
+.flow span.w{width:auto;background:var(--todo);color:var(--todo-ink);box-shadow:none;font-size:var(--t-sm);padding:6px 14px;border-radius:999px}
+.flow i{width:2px;height:20px;background:var(--accent)}
+
+/* Repères clés */
+.facts{list-style:none;margin:44px 0 0;padding:26px 30px;border-radius:22px;background:var(--accent-soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.facts svg{width:26px;height:26px;color:var(--accent);margin-bottom:10px}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.2}
+.facts span{display:block;margin-top:3px;font-size:var(--t-ui);line-height:1.4;color:var(--ink-2)}
+@media (min-width:860px){ .facts{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media (max-width:599px){ .facts{padding:24px 20px} }
+
+/* Ce que vous saurez faire */
+.skills{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px}
+.skills li{display:grid;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;gap:20px}
+.skills .t{padding:8px 6px;align-self:center}
+.skills p{margin:10px 0 0;color:var(--ink-2)}
+.skills .v{display:grid;place-items:center;border-radius:14px;padding:24px 18px;background:var(--tint)}
+.num{display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:var(--t-ui)}
+@media (min-width:860px){ .skills{grid-template-columns:repeat(2,minmax(0,1fr))} .skills li{grid-template-rows:minmax(270px,auto) auto} .skills .v{order:-1} .skills .t{align-self:start;padding:4px 14px 14px} }
+
+/* Déroulé */
+.path{margin-top:30px;display:grid;gap:18px}
+.phase{border-radius:22px;border:1px solid var(--line);background:var(--surface);padding:28px 26px 30px}
+.phase h3{margin-bottom:22px}
+.phase ol{list-style:none;margin:0;padding:0;position:relative}
+.phase li{position:relative;padding:0 0 26px 58px}
+.phase li:last-child{padding-bottom:0}
+.phase li:not(:last-child)::before{content:"";position:absolute;left:20px;top:42px;bottom:0;width:2px;background:var(--accent)}
+.mod{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.mod svg{width:21px;height:21px}
+.phase b{display:block;font-weight:600;line-height:1.35;padding-top:2px}
+.phase p{margin:4px 0 0;color:var(--ink-2)}
+@media (min-width:860px){ .path{grid-template-columns:repeat(2,minmax(0,1fr))} .phase{padding:34px 34px 36px} }
+
+/* Aller plus loin */
+.more{margin-top:30px;display:grid;gap:18px}
+.more > div{padding:28px 26px;border-radius:22px;background:var(--tint)}
+.more svg{width:28px;height:28px;color:var(--accent);margin-bottom:14px}
+.more p{margin:10px 0 0;color:var(--ink-2)}
+@media (min-width:860px){ .more{grid-template-columns:repeat(2,minmax(0,1fr))} .more > div{padding:34px} }
+
+/* Catalogue */
+.cat{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.cat a{display:flex;flex-direction:column;height:100%;padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,box-shadow .4s var(--ease),transform .4s var(--ease)}
+.cat a:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px)}
+.cat .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.logo{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.logo svg{width:28px;height:28px}
+.h{padding:6px 13px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:var(--t-ui);line-height:1.2}
+.cat p{margin:8px 0 20px;color:var(--ink-2);font-size:var(--t-ui)}
+.cat i{margin-top:auto;font-style:normal;font-weight:600;font-size:var(--t-ui);color:var(--accent-ink)}
+.lvl{display:inline-flex;align-items:flex-end;gap:4px;height:22px}
+.lvl s{width:7px;border-radius:3px;background:var(--line)}
+.lvl s:nth-child(1){height:9px}.lvl s:nth-child(2){height:15px}.lvl s:nth-child(3){height:22px}
+.lvl s.o{background:var(--accent)}
+
+/* Bandeau final */
+.final{margin:76px 0 64px;padding:clamp(28px,5vw,56px);border-radius:22px;background:var(--ink);color:var(--bg);display:grid;gap:26px;align-items:center}
+.final p{margin:12px 0 0;color:#D8D1C5;max-width:36em}
+@media (min-width:860px){ .final{grid-template-columns:minmax(0,1fr) auto} }
+
+.foot{border-top:1px solid var(--line);padding-top:26px;padding-bottom:30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-size:var(--t-sm);color:var(--ink-2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){
+  .g i{animation:fill 1s var(--ease) .2s both}
+  @keyframes fill{from{transform:scaleX(0)}}
+}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition-duration:.01ms !important;animation:none !important} }
+.cat + .sub,.skills + .sub{margin-top:22px}
+.skills{grid-template-columns:minmax(0,1fr)}
+.skills li{grid-template-columns:minmax(0,1fr)}
+.skills .v,.scene{grid-template-columns:minmax(0,1fr);justify-items:center}
+@media (min-width:860px){ .skills{grid-template-columns:repeat(2,minmax(0,1fr))} .skills li{grid-template-rows:300px auto} }
+@media (max-width:420px){ .skills .v{padding:20px 12px} .ui{padding-left:15px;padding-right:15px} }
+
+/* Menu mobile, identique sur toutes les pages */
+.nav-m{display:none;position:relative}
+.nav-m summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;font-size:1rem;cursor:pointer}
+.nav-m summary::-webkit-details-marker{display:none}
+.nav-m div{position:absolute;right:0;top:52px;z-index:50;min-width:230px;padding:8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px -18px rgba(31,30,28,.4)}
+.nav-m a{display:block;padding:11px 14px;border-radius:10px;font-size:1rem;text-decoration:none}
+.nav-m a:hover,.nav-m a[aria-current]{background:var(--accent-soft);color:var(--accent-ink)}
+@media (max-width:799px){ .bar nav.nav-d{display:none} .nav-m{display:block} }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">Devinblack</a>
+  <nav class="nav-d" aria-label="Navigation"><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html" aria-current="page">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a class="btn" href="index.html#contact">Prendre rendez-vous</a></nav>
+  <details class="nav-m"><summary>Menu</summary><div><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html" aria-current="page">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="index.html#contact">Prendre rendez-vous</a></div></details>
+</div></header>
+
+<main id="contenu">
+<div class="wrap intro"><p class="crumb"><a href="formations.html">← Toutes les formations</a></p>
+<div class="hero"><div><p class="eyebrow">Formation ActiveCampaign</p><h1>Devenez autonome sur <span class="hl">ActiveCampaign</span>.</h1><p class="lead">ActiveCampaign réunit CRM, e-mailing et automatisation. Vous apprenez à créer des campagnes personnalisées, segmenter vos contacts et automatiser votre marketing.</p><div class="acts"><button class="btn p" type="button" data-rdv="Formation ActiveCampaign" data-rdv-from="Formation" data-rdv-title="Parlons de votre formation" data-rdv-topic="CRM / Marketing Automation">Parler de ma formation</button><a class="txt-l" href="#programme">Voir le programme</a></div></div><div class="scene" style="--tint:#E3E8ED"><div class="flow"><span>Formulaire rempli</span><i></i><span>E-mail de bienvenue</span><i></i><span class="w">Attendre 2 jours</span><i></i><span>E-mail selon le profil</span><i></i><span>Le commercial est prévenu</span></div></div></div>
+<ul class="facts"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><b>21 h</b><span>de formation</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M8.500 20h7M12 16.500V20"/></svg><b>Au choix</b><span>présentiel ou à distance</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.500 14 7 21l5-2.500L17 21l-1.500-7"/></svg><b>Qualiopi</b><span>formation certifiée, finançable OPCO</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 19c.5-3.500 2.500-5 5.500-5s5 1.500 5.500 5M15 14.200c3-.4 5.500 1 6 4.300"/></svg><b>3 mois</b><span>de support après la formation</span></li></ul></div>
+<section class="wrap sec" id="programme" aria-labelledby="h-prog"><h2 id="h-prog">Ce que vous saurez faire</h2><p class="sub">Quatre sujets, travaillés sur vos propres données.</p><ol class="skills"><li><div class="t"><span class="num" aria-hidden="true">1</span><h3>Segmenter vos contacts</h3><p>Le bon message, à la bonne personne, au bon moment.</p></div><div class="v" style="--tint:#F3E3DA" aria-hidden="true"><div class="ui"><div class="ui-h"><span>Vos segments</span><span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#356AE6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l12 9-12 9"/><path d="M6 9.500l4 2.800"/></svg>ActiveCampaign</span></div><div class="row"><span>Clients actifs</span><b>214</b></div><div class="row"><span>Prospects à relancer</span><b>86</b></div><div class="row"><span>Inscrits ce mois-ci</span><b>37</b></div></div></div></li><li><div class="t"><span class="num" aria-hidden="true">2</span><h3>Automatiser vos parcours</h3><p>Suivi des prospects, accueil des clients, relances : vous gagnez du temps et chaque message reste personnalisé.</p></div><div class="v" style="--tint:#E3E8ED" aria-hidden="true"><div class="flow"><span>Nouveau client</span><i></i><span>E-mail d’accueil</span><i></i><span class="w">Attendre 7 jours</span><i></i><span>Tout se passe bien ?</span></div></div></li><li><div class="t"><span class="num" aria-hidden="true">3</span><h3>Mettre en place un scoring</h3><p>Vous repérez les contacts les plus intéressés et priorisez vos actions commerciales.</p></div><div class="v" style="--tint:#E4EBE2" aria-hidden="true"><div class="ui"><div class="ui-h"><span>Score de Camille</span><span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#356AE6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l12 9-12 9"/><path d="M6 9.500l4 2.800"/></svg>ActiveCampaign</span></div><div class="row"><span>A ouvert 3 e-mails</span><b>+15</b></div><div class="row"><span>A vu la page tarifs</span><b>+30</b></div><div class="row"><span>Total : 45</span><span class="ok">✓ à appeler</span></div></div></div></li><li><div class="t"><span class="num" aria-hidden="true">4</span><h3>Créer des <span style="white-space:nowrap">e-mails</span> personnalisés</h3><p>Contenu dynamique, tests A/B et modèles adaptés à chaque segment.</p></div><div class="v" style="--tint:#F1E8D3" aria-hidden="true"><div class="ui"><div class="ui-h"><span>Test A/B</span><span class="tool"><svg viewBox="0 0 24 24" fill="none" stroke="#356AE6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l12 9-12 9"/><path d="M6 9.500l4 2.800"/></svg>ActiveCampaign</span></div><div class="row"><span>Objet A</span><span class="g"><i style="--w:46%"></i></span></div><div class="row"><span>Objet B</span><span class="g"><i style="--w:72%"></i></span></div><div class="row"><span>Version retenue</span><span class="ok">✓ objet B</span></div></div></div></li></ol><p class="sub" style="font-size:var(--t-sm)">Les noms et chiffres affichés sont des exemples.</p></section>
+<section class="wrap sec" aria-labelledby="h-path"><h2 id="h-path">Le déroulé de votre formation</h2><p class="sub">Six étapes, du premier appel au suivi.</p><div class="path"><div class="phase"><h3>Avant : cadrer votre besoin</h3><ol><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg></span><b>Appel de découverte</b><p>Un premier rendez-vous pour cerner vos besoins et personnaliser la formation.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></svg></span><b>Objectifs de la formation</b><p>Je mets votre besoin au propre et je l’aligne avec le programme.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg></span><b>Financement et administratif</b><p>Des aides peuvent couvrir tout ou partie de la formation. Des experts vous accompagnent dans les démarches.</p></li></ol></div><div class="phase"><h3>Pendant et après : pratiquer</h3><ol><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.500 3.500 2 5.500 2s4-.5 5.500-2v-4.500"/></svg></span><b>La formation</b><p>En présentiel ou à distance, avec des travaux pratiques en lien direct avec votre besoin.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span><b>Suivi administratif</b><p>En cas de prise en charge, un expert suit le dossier pendant toute la formation.</p></li><li><span class="mod"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 19c.5-3.500 2.500-5 5.500-5s5 1.500 5.500 5M15 14.200c3-.4 5.500 1 6 4.300"/></svg></span><b>3 mois de support</b><p>Vous pouvez revenir vers moi pendant 3 mois pour compléter ou revoir un point.</p></li></ol></div></div></section>
+<section class="wrap sec" aria-labelledby="h-more"><h2 id="h-more">Besoin d’aller plus loin ?</h2><p class="sub">Parfois, la formation ne suffit pas. On peut alors construire le projet ensemble.</p><div class="more"><div style="--tint:#E3E8ED"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h7v7"/></svg><h3>Formation et co-réalisation</h3><p>La formation part de votre propre cas. Vous montez en compétence tout en mettant votre outil en place, en conditions réelles.</p></div><div style="--tint:#E4EBE2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M2.500 19c.5-3.500 2.500-5 5.500-5s5 1.500 5.500 5M15 14.200c3-.4 5.500 1 6 4.300"/></svg><h3>Suivi dans la durée</h3><p>Des sessions régulières dans les mois qui suivent, pour ancrer les connaissances et avancer sur votre projet.</p></div></div></section>
+<section class="wrap sec" aria-labelledby="h-oth"><h2 id="h-oth">D’autres formations</h2><ul class="cat"><li><a href="formation-ga4.html"><span class="top"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="2" width="6" height="20" rx="3" fill="#F9AB00"/><rect x="9" y="9" width="6" height="13" rx="3" fill="#E37400"/><circle cx="5" cy="19" r="3" fill="#E37400"/></svg></span><span class="h">21 h</span></span><h3>Google Analytics 4</h3><p>Lire vos données, créer vos rapports et décider avec les bons chiffres.</p><i>Voir le programme →</i></a></li><li><a href="formation-hubspot-essentials.html"><span class="top"><span class="logo"><svg viewBox="0 0 24 24" fill="#FF7A59" aria-hidden="true"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></span><span class="lvl" role="img" aria-label="Niveau 1 sur 3"><s class="o"></s><s></s><s></s></span><span class="h">20 h</span></span><h3>HubSpot Essentials</h3><p>Le premier niveau du parcours HubSpot.</p><i>Programme à venir →</i></a></li><li><a href="formation-hubspot-fullstack.html"><span class="top"><span class="logo"><svg viewBox="0 0 24 24" fill="#FF7A59" aria-hidden="true"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg></span><span class="lvl" role="img" aria-label="Niveau 2 sur 3"><s class="o"></s><s class="o"></s><s></s></span><span class="h">45 h</span></span><h3>HubSpot Fullstack</h3><p>Le deuxième niveau du parcours HubSpot.</p><i>Programme à venir →</i></a></li></ul><p class="sub"><a class="txt-l" href="formations.html">Voir toutes les formations</a></p></section>
+<div class="wrap"><section class="final"><div><h2>Pas sûr de votre besoin ?</h2><p>Un appel gratuit de 30 minutes pour parler de vos objectifs et choisir la bonne formation.</p></div><button class="btn p" type="button" data-rdv="Formation ActiveCampaign" data-rdv-from="Formation" data-rdv-title="Parlons de votre formation" data-rdv-topic="CRM / Marketing Automation">Prendre rendez-vous</button></section></div>
+</main>
+<footer class="wrap foot">
+  <span>© 2026 Devinblack · Sophiane Ammour. Entreprises B2B uniquement.</span>
+  <nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="index.html#contact">Contact</a></nav>
+</footer>
+<script src="rdv.js" defer></script>
+</body>
+</html>

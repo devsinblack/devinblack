@@ -1,445 +1,538 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Use Case – The Galion Project | Devinblack</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Galion Project : six processus automatisés | Devinblack</title>
+<meta name="description" content="Use case The Galion Project : six processus automatisés pour une communauté d’entrepreneurs, de la mise en relation des membres à la facturation, avec Make, l’IA et HubSpot.">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#fff;color:#1a1a2e;line-height:1.6;overflow-x:hidden;}
-img{max-width:100%;height:auto;display:block;}
-a{text-decoration:none;color:inherit;}
-ul{list-style:none;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,0.04);padding:0 24px;}
-.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo svg{display:block;}
-.nav-links{display:flex;gap:6px;align-items:center;}
-.nav-links>li{position:relative;}
-.nav-links>li>a{color:#1a1a2e;font-size:15px;font-weight:500;padding:9px 20px;display:inline-flex;align-items:center;gap:7px;border-radius:10px;transition:all .2s;}
-.nav-links>li>a:hover{background:#f5f5f5;}
-.nav-links>li>a.bordered{border:1.5px solid #d8d8d8;}
-.chevron{width:10px;height:6px;stroke:#1a1a2e;stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s;}
-.nav-links>li:hover .chevron{transform:rotate(180deg);}
-.btn-nav{display:inline-flex;align-items:center;background:#2b5540;color:#fff;padding:12px 26px;border-radius:50px;font-weight:600;font-size:14px;border:none;cursor:pointer;transition:all .25s;white-space:nowrap;}
-.btn-nav:hover{background:#1e3d2e;transform:translateY(-1px);box-shadow:0 4px 16px rgba(43,85,64,.3);}
-.mega-menu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(8px);background:#fff;border-radius:16px;box-shadow:0 12px 48px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.04);padding:28px 32px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s;z-index:200;}
-.mega-menu::before{content:'';position:absolute;top:-12px;left:0;right:0;height:12px;}
-.nav-links>li:hover>.mega-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0);}
-.mega-menu--solutions{width:680px;}.mega-menu--formations{width:480px;}
-.mega-grid{display:grid;gap:4px;}.mega-grid--2col{grid-template-columns:1fr 1fr;}.mega-grid--1col{grid-template-columns:1fr;}
-.mega-item{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-radius:12px;transition:background .18s;cursor:pointer;}
-.mega-item:hover{background:#f5f7f6;}
-.mega-item-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0;}
-.mega-item-icon.green{background:#eaf5ef;}.mega-item-icon.purple{background:#f0edf7;}.mega-item-icon.blue{background:#edf2fb;}.mega-item-icon.orange{background:#fdf1e8;}.mega-item-icon.teal{background:#e8f4f4;}.mega-item-icon.pink{background:#fceef2;}
-.mega-item-title{font-size:14px;font-weight:600;color:#1a1a2e;margin-bottom:3px;display:flex;align-items:center;gap:8px;}
-.mega-item-desc{font-size:12.5px;color:#6b7280;line-height:1.5;}
-.mega-tag{display:inline-block;background:#2b5540;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:50px;}
-.mega-divider{height:1px;background:#eee;margin:12px 0;}
-.mega-footer{display:flex;align-items:center;gap:8px;padding:12px 16px 0;font-size:12.5px;color:#6b7280;}
-
-.container{max-width:1200px;margin:0 auto;padding:0 32px;}
-
-/* BREADCRUMB */
-.breadcrumb{padding-top:88px;padding-bottom:0;font-size:.82rem;color:#9ca3af;}
-.breadcrumb a{color:#2b5540;font-weight:500;transition:opacity .2s;}
-.breadcrumb a:hover{opacity:.7;}
-.breadcrumb span{margin:0 8px;}
-
-/* HERO */
-#hero{padding:40px 0 60px;}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
-.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;padding:5px 14px;border-radius:50px;letter-spacing:.03em;}
-.hero-tag.make{background:#ede9fe;color:#7c3aed;}
-.hero-tag.ia{background:#fef3c7;color:#b45309;}
-.hero-tag.hubspot{background:#ffe4e6;color:#e11d48;}
-.client-name{font-size:.9rem;font-weight:600;color:#2b5540;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
-.hero-title{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:20px;}
-.hero-desc{font-size:1rem;color:#6b7280;line-height:1.7;margin-bottom:28px;}
-.hero-img{border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#f0f0f0;}
-.hero-img img{width:100%;height:100%;object-fit:cover;}
-
-/* STATS BAR */
-#stats{padding:0;margin-bottom:60px;}
-.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#eee;border-radius:16px;overflow:hidden;}
-.stat-item{background:#f8f9fa;padding:28px 24px;text-align:center;}
-.stat-number{font-size:1.6rem;font-weight:800;color:#2b5540;letter-spacing:-.03em;margin-bottom:4px;}
-.stat-label{font-size:.78rem;color:#6b7280;}
-
-/* MISSIONS */
-#missions{padding:60px 0 100px;}
-.missions-title{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px;}
-.missions-desc{font-size:.95rem;color:#6b7280;margin-bottom:48px;max-width:600px;}
-
-.mission-card{display:grid;grid-template-columns:auto 1fr;gap:24px;padding:32px;background:#f8f9fa;border:1px solid #eee;border-radius:20px;margin-bottom:24px;transition:all .3s;align-items:start;}
-.mission-card:hover{border-color:#2b5540;box-shadow:0 8px 32px rgba(0,0,0,.06);transform:translateY(-2px);}
-.mission-num{width:48px;height:48px;background:#2b5540;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;color:#fff;flex-shrink:0;}
-.mission-body h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;color:#1a1a2e;line-height:1.3;}
-.mission-body p{font-size:.9rem;color:#6b7280;line-height:1.7;}
-.mission-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
-.tool-badge{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:50px;}
-.tool-badge.make{background:#ede9fe;color:#7c3aed;}
-.tool-badge.ia{background:#fef3c7;color:#b45309;}
-.tool-badge.hubspot{background:#ffe4e6;color:#e11d48;}
-.tool-badge.sellsy{background:#e0f2fe;color:#0369a1;}
-.tool-badge.pennylane{background:#ecfdf5;color:#047857;}
-.tool-badge.api{background:#f1f5f9;color:#475569;}
-.hero-tag.sellsy{background:#e0f2fe;color:#0369a1;}
-.hero-tag.pennylane{background:#ecfdf5;color:#047857;}
-.tool-badge img,.hero-tag img{height:14px;width:auto;}
-.tool-icon img{height:32px;width:auto;}
-
-/* RESULTS */
-#results{padding:80px 0;background:#f8f9fa;}
-.results-header{text-align:center;margin-bottom:48px;}
-.results-header h2{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px;}
-.results-header p{font-size:.95rem;color:#6b7280;line-height:1.7;max-width:600px;margin:0 auto;}
-.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-.result-card{background:#fff;border:1px solid #eee;border-radius:16px;padding:24px;transition:all .3s;position:relative;overflow:hidden;}
-.result-card:hover{border-color:#2b5540;transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.06);}
-.result-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:#2b5540;border-radius:4px 0 0 4px;}
-.result-card-icon{width:40px;height:40px;background:#eaf5ef;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:14px;}
-.result-card p{font-size:.88rem;color:#1a1a2e;font-weight:500;line-height:1.5;}
-.results-grid-bottom{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;}
-
-/* TOOLS USED */
-#tools{padding:80px 0;}
-.tools-title{font-size:1.2rem;font-weight:700;text-align:center;margin-bottom:40px;}
-.tools-row{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;}
-.tool-item{display:flex;flex-direction:column;align-items:center;gap:10px;}
-.tool-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;}
-.tool-icon.purple{background:#ede9fe;}
-.tool-icon.orange{background:#fef3c7;}
-.tool-icon.rose{background:#ffe4e6;}
-.tool-icon.blue{background:#edf2fb;}
-.tool-label{font-size:.82rem;font-weight:600;color:#1a1a2e;}
-
-/* CTA */
-#cta-banner{background:#1a2e22;padding:60px 0;position:relative;overflow:hidden;}
-#cta-banner::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#2b5540,#1a2e22);}
-.cta-inner{position:relative;z-index:1;text-align:center;color:#fff;}
-.cta-inner h2{font-size:clamp(1.4rem,2.5vw,1.8rem);font-weight:700;margin-bottom:12px;}
-.cta-inner p{font-size:.9rem;color:rgba(255,255,255,.7);margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;background:#f0b429;color:#1a1a2e;padding:14px 32px;border-radius:12px;font-weight:700;font-size:.95rem;border:none;cursor:pointer;transition:all .25s;}
-.btn-primary:hover{background:#ffd166;transform:translateY(-1px);}
-.btn-outline-light{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:14px 32px;border-radius:12px;font-weight:600;font-size:.95rem;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;transition:all .25s;}
-.btn-outline-light:hover{border-color:#fff;}
-.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
-
-/* FOOTER */
-footer{background:#0f1117;color:#8888a0;padding:60px 0 30px;}
-.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
-.footer-brand p{font-size:.82rem;line-height:1.7;margin-top:14px;}
-.footer-col h4{color:#fff;font-size:.85rem;font-weight:600;margin-bottom:16px;}
-.footer-col ul{display:flex;flex-direction:column;gap:9px;}
-.footer-col ul a{color:#8888a0;font-size:.82rem;transition:color .2s;}
-.footer-col ul a:hover{color:#2b5540;}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-.footer-bottom p{font-size:.78rem;color:#555568;}
-.footer-legal{display:flex;gap:20px;}
-.footer-legal a{color:#555568;font-size:.78rem;transition:color .2s;}
-.footer-legal a:hover{color:#8888a0;}
-
-@media(max-width:900px){
-  .hero-grid,.results-inner,.stats-bar,.footer-grid{grid-template-columns:1fr;}
-  .mission-card{grid-template-columns:1fr;}
-  nav .nav-links{display:none;}
-  .stats-bar{grid-template-columns:1fr 1fr;}
+/* Mêmes tokens que index.html, plus deux couleurs d’état : à la main / automatisé */
+/* Mêmes tokens que index.html, plus deux couleurs d'état : à la main / automatisé */
+:root{
+  --accent:#B8492A; --accent-ink:#9C3A1F; --accent-soft:#F3E3DA; --accent-line:#E7C3B3;
+  --bg:#F7F3EC; --surface:#FFFDF9; --ink:#1F1E1C; --ink-2:#57534C; --ink-3:#B3ADA2; --line:#E6DFD3;
+  --todo:#F8E7BF; --todo-ink:#6A4A06; --done:#DCE9DC; --done-ink:#2F5B3C;
+  --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --shadow:0 1px 2px rgba(31,30,28,.05), 0 14px 30px -16px rgba(31,30,28,.22);
+  --gutter:16px;
 }
+@media (min-width:768px){ :root{ --gutter:32px; } }
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+svg{display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:fixed;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hl{font-style:italic;color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+
+header{border-bottom:1px solid var(--line)}
+.bar{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap}
+.brand{text-decoration:none;font-family:var(--serif);font-size:1.12rem}
+.bar nav{display:flex;align-items:center;gap:20px;font-size:.88rem}
+.bar nav a:not(.btn){text-decoration:none;color:var(--ink-2)}
+.bar nav a:not(.btn):hover{color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:999px;font:600 .88rem/1 var(--sans);text-decoration:none;border:0;cursor:pointer;background:var(--ink);color:var(--bg);white-space:nowrap;transition:background .3s}
+.btn:hover{background:var(--accent)}
+@media (max-width:599px){ .bar .btn{display:none} }
+.intro{padding-top:44px;padding-bottom:34px}
+h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.1;max-width:16em}
+.intro p{margin:14px 0 0;color:var(--ink-2);font-size:1.06rem;max-width:38em}
+
+/* ---------- Encarts ---------- */
+.cards{list-style:none;margin:0 auto;padding-bottom:70px}
+.card{position:relative}
+.card + .card{margin-top:34px}
+.card + .card::before{content:"";position:absolute;top:-34px;left:46px;width:2px;height:34px;background:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:border-color .3s,box-shadow .4s var(--ease),transform .4s var(--ease)}
+
+/* Fermé : aperçu cliquable */
+.peek{position:relative;display:grid;gap:22px;padding:22px}
+.peek-t{display:flex;flex-direction:column;align-items:flex-start}
+.who{margin:0 0 4px;font-size:.88rem;font-weight:600;color:var(--accent-ink)}
+.card h2{font-size:clamp(1.55rem,2.8vw,2.1rem);line-height:1.12}
+.card h2 button{all:unset;cursor:pointer}
+.card h2 button::after{content:"";position:absolute;inset:0;border-radius:22px}
+.card h2 button:focus-visible{outline:none}
+.card h2 button:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.gain{margin:8px 0 0;color:var(--ink-2)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:16px 0 20px;padding:0}
+.tool{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 8px;border-radius:9px;background:#fff;border:1px solid var(--line);font-size:.82rem;font-weight:500;white-space:nowrap}
+.tool svg{width:17px;height:17px;flex:none}
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}
+.run-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.go{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:.92rem;line-height:1;transition:background .3s}
+.go svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.view{display:grid;place-items:center;border-radius:14px;padding:22px 18px;background:var(--tint);min-width:0;overflow:hidden}
+@media (min-width:860px){ .peek{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);padding:18px 18px 18px 32px} .peek-t{padding:14px 0} .peek .view{min-height:270px} }
+@media (hover:hover){
+  .card:not(.open) .panel:hover{border-color:var(--accent);box-shadow:var(--shadow);transform:translateY(-3px)}
+  .panel:hover .go{background:var(--accent-ink)}
+  .panel:hover .go svg{transform:translateY(3px)}
+}
+
+/* Ouvert : le panneau reste à l'écran, le scroll fait avancer les étapes */
+.card.open{z-index:2}
+.card.open .panel{border-color:var(--accent);box-shadow:var(--shadow)}
+.run{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:16px;padding:20px}
+.run-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.run-h h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+.close{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ink-3);background:none;font-size:.86rem;font-weight:600;cursor:pointer}
+.close:hover{border-color:var(--ink)}
+.gestes{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
+.g{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border-radius:999px;background:var(--todo);color:var(--todo-ink);font-size:.88rem;font-weight:500;line-height:1.35;transition:background .5s,color .5s}
+.g span{background:linear-gradient(currentColor,currentColor) no-repeat left 55%/0 1.5px;transition:background-size .6s var(--ease)}
+.g.gone{background:var(--done);color:var(--done-ink)}
+.g.gone span{background-size:100% 1.5px}
+.g.gone::after{content:"✓";font-weight:600}
+.g.keep{background:var(--ink);color:var(--bg)}
+.run-b{display:grid;gap:14px;min-height:0;grid-template-rows:auto minmax(0,1fr)}
+.steps{position:relative;list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;padding-bottom:92px}
+.steps::before,.steps::after{content:"";position:absolute;background:var(--line);top:20px;left:20px;right:20px;height:2px}
+.steps::after{background:var(--accent);transform-origin:0 0;transform:scaleX(var(--p,0));transition:transform .5s var(--ease)}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;z-index:1;display:flex;align-items:center;gap:14px}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.mod{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--ink-3);color:var(--ink-2);transition:background .4s,border-color .4s,color .4s,box-shadow .4s}
+.mod svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.human .mod{border-radius:50%}
+.on .mod{background:var(--accent);border-color:var(--accent);color:#fff}
+.on.human .mod{background:var(--ink);border-color:var(--ink)}
+.now .mod{box-shadow:0 0 0 5px var(--accent-line)}
+.name{display:none}
+.txt{position:absolute;left:0;right:0;top:56px;margin:0;font-size:.93rem;line-height:1.42;opacity:0;visibility:hidden;transition:opacity .35s}
+.txt b{font-weight:600}
+.now .txt{opacity:1;visibility:visible}
+.hint{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.88rem;font-weight:600;color:var(--accent-ink);text-align:center}
+.hint svg{width:16px;height:16px;flex:none}
+@media (min-height:561px){
+  .card.open .panel{position:sticky;top:12px}
+  .card.open .run{height:calc(100vh - 26px);height:calc(100svh - 26px);max-height:690px}
+}
+@media (min-width:860px){
+  .run{padding:26px 30px 18px;gap:20px}
+  .run-b{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:minmax(0,1fr);gap:34px}
+  .steps{flex-direction:column;justify-content:flex-start;gap:20px;padding:0}
+  .steps::before,.steps::after{left:20px;right:auto;top:20px;width:2px;height:var(--h,0px)}
+  .steps::after{transform:scaleY(var(--p,0))}
+  .steps li{position:relative}
+  .steps button{width:100%}
+  .name{display:block;font-weight:500;color:var(--ink-2);transition:color .3s}
+  .now .name{color:var(--ink);font-weight:600}
+  .txt{position:static;margin-left:56px;max-height:0;overflow:hidden;transition:max-height .45s var(--ease),opacity .35s}
+  .txt b{display:none}
+  .now .txt{max-height:5.6em}
+}
+
+/* ---------- Scènes ---------- */
+.view .ui{animation:in .5s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.ui{width:100%;max-width:400px;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:14px 16px;font-size:.88rem;line-height:1.4}
+.ui-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
+.ui-h .tool{border:0;padding:0;font-size:.78rem;color:var(--ink-2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0;padding-bottom:2px}
+.row > span:first-child{color:var(--ink-2)}
+.row b{font-weight:600;text-align:right}
+.row s{font-weight:400;color:var(--ink-2);margin-right:6px}
+.miss,.ok{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.8rem;font-weight:600}
+.miss{background:var(--todo);color:var(--todo-ink)}
+.ok{background:var(--done);color:var(--done-ink)}
+.msg{width:fit-content;max-width:88%;margin-top:9px;padding:7px 12px;border-radius:13px 13px 13px 3px;background:var(--bg)}
+.msg.r{margin-left:auto;border-radius:13px 13px 3px 13px;background:var(--accent-soft)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}
+.col{background:var(--bg);border-radius:9px;padding:8px;min-height:104px;font-size:.76rem;color:var(--ink-2)}
+.tick{margin-top:8px;padding:8px;border-radius:8px;background:#fff;border:1.5px solid var(--accent);color:var(--ink);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ghost{margin-top:8px;height:22px;border-radius:7px;background:var(--line)}
+.gaugebar{flex:1;max-width:130px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.gaugebar i{display:block;height:100%;border-radius:9px;background:var(--accent)}
+.gaugebar i.low{background:#D9A425}
+.net{display:flex;align-items:center;justify-content:center;padding:20px 0 12px}
+.net .tile{width:62px;height:62px;border-radius:16px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.net .tile svg{width:30px;height:30px}
+.net .wire{position:relative;flex:1;max-width:74px;height:2px;background:var(--accent)}
+.net .wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--accent);animation:go 1.3s ease-in-out 3 both}
+@keyframes go{to{left:calc(100% - 10px)}}
+.note{margin:10px 0 2px;text-align:center;color:var(--ink-2)}
+.activity{display:flex;align-items:flex-end;gap:6px;height:84px;padding-top:14px}
+.activity i{flex:1;border-radius:5px 5px 0 0;background:var(--accent)}
+.activity i.low{background:#D9A425}
+
+@media (min-width:860px){
+  .run .ui{max-width:480px;font-size:1.02rem;padding:20px 22px}
+  .run .row{padding:11px 0}
+  .run .col{min-height:150px;font-size:.86rem}
+}
+
+@media (max-width:859px){
+  .run{padding:16px;gap:12px}
+  .run-f{flex-direction:column;align-items:stretch;gap:8px}
+  .run-f .rdv-btn{padding:8px 10px;font-size:.86rem;white-space:nowrap}
+  .run-h h2{font-size:1.3rem}
+  .gestes{gap:6px}
+  .g{padding:4px 9px 4px 7px;gap:5px;font-size:.8rem}
+  .run-b{gap:8px}
+  .steps{padding-bottom:76px}
+  .txt{top:52px;font-size:.9rem}
+  .run .view{padding:10px 12px}
+  .run .ui{padding:10px 13px;font-size:.84rem}
+  .run .row{padding:6px 0}
+}
+
+
+/* ---------- Boucle : automatisations simples, d'un outil A à un outil B ---------- */
+.ring{position:relative;width:100%;max-width:430px;height:264px;font-size:.82rem;line-height:1.25;animation:in .5s var(--ease)}
+.run .ring{height:auto;align-self:stretch}
+.orbit{position:absolute;inset:26px 52px;border:2px solid var(--accent);border-radius:50%}
+.orbit svg{position:absolute;width:16px;height:16px;margin:-8px;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.orbit i{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);opacity:0}
+@supports (offset-path:ellipse(50% 50% at 50% 50%)){ .orbit i{offset-path:ellipse(50% 50% at 50% 50%);animation:turn 3.2s linear 3} }
+@keyframes turn{0%{offset-distance:0%;opacity:1}100%{offset-distance:100%;opacity:1}}
+.stop{position:absolute;padding:7px 11px;border-radius:12px;background:#fff;box-shadow:var(--shadow);text-align:center;font-weight:600}
+.stop small{display:block;font-size:.74rem;font-weight:500;color:var(--ink-2)}
+.stop.t{top:0;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);white-space:nowrap}
+.stop.t small{color:#D8D1C5}
+.stop.r,.stop.l{top:50%;transform:translateY(-50%);width:104px}
+.stop.r{right:0} .stop.l{left:0}
+.stop.b{bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.stop.b svg{width:20px;height:20px}
+.fmt{position:absolute;inset:0 108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.fmt span{color:var(--ink-2)} .fmt i{font-style:normal;color:var(--accent);line-height:1} .fmt b{padding:3px 8px;border-radius:9px;background:var(--done);color:var(--done-ink);font-weight:600}
+/* Trois automatisations indépendantes : pas de ligne qui les relie, seule la courante est colorée */
+.loop .steps::before,.loop .steps::after{display:none}
+.loop .on:not(.now) .mod{background:var(--surface);border-color:var(--ink-3);color:var(--ink-2)}
+.noai{margin:0 0 20px;padding:10px 14px;border-radius:12px;background:var(--bg);font-size:.9rem;line-height:1.45;color:var(--ink-2)}
+.noai b{color:var(--ink);font-weight:600}
+.run-h .noai{margin:10px 0 0;max-width:44em}
+@media (max-width:859px){ .ring{font-size:.78rem} .stop.r,.stop.l{width:92px;padding:6px 7px} .fmt{inset:0 93px} .orbit{inset:26px 46px} }
+@media (max-width:859px){ .run-h .noai{padding:0;background:none;margin-top:4px;font-size:.84rem} .run-h .noai span{display:none} }
+@media (min-width:860px){ .run .ring{font-size:.92rem;max-height:400px;align-self:center;height:min(100%,380px)} .run .stop.r,.run .stop.l{width:116px} .run .fmt{inset:0 120px} }
+
+/* ---------- Résumé, outils, avis ---------- */
+.sum{display:grid;grid-template-columns:minmax(0,1fr);margin-top:30px;overflow:hidden}
+.sum dl{margin:0;padding:10px 24px}
+.sum dl div{padding:18px 0;border-top:1px solid var(--line)}
+.sum dl div:first-child{border:0}
+.sum dt{font-family:var(--serif);font-size:1.25rem;line-height:1.25}
+.sum dd{margin:5px 0 0;color:var(--ink-2);max-width:42em}
+.facts{list-style:none;margin:0;padding:22px 24px;background:var(--accent-soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;align-content:space-evenly}
+.facts b{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:400;font-size:clamp(1.2rem,2.4vw,1.7rem);line-height:1.2}
+.facts svg{width:24px;height:24px;flex:none}
+.facts span{font-size:.92rem;color:var(--ink-2)}
+@media (min-width:860px){ .sum{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)} .sum dl{padding:14px 32px} .sum dl div{display:grid;grid-template-columns:8.5em 1fr;gap:20px} .sum dd{margin:2px 0 0} .facts{grid-template-columns:1fr;padding:24px 32px} }
+.how{padding-top:56px;padding-bottom:28px}
+.sec-t{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.15}
+.how p{margin:10px 0 0;color:var(--ink-2);max-width:38em}
+.stack{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.stack li{display:flex;align-items:center;gap:16px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.stack .logo{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.stack .logo svg{width:28px;height:28px}
+.stack b{display:block;font-weight:600}
+.stack li span:last-child{font-size:.9rem;line-height:1.4;color:var(--ink-2)}
+.stack li b{color:var(--ink);font-size:1rem}
+.review{margin:56px 0 64px;padding:clamp(28px,5vw,56px);border-radius:22px;background:var(--ink);color:var(--bg)}
+.stars{color:#F0B94A;letter-spacing:.18em;font-size:1.1rem;line-height:1}
+.review blockquote{margin:20px 0 22px;font-family:var(--serif);font-size:clamp(1.2rem,2.3vw,1.65rem);line-height:1.42;max-width:36em}
+.review figcaption{font-size:.95rem;color:#D8D1C5}
+.review figcaption b{color:var(--bg);font-weight:600}
+
+.intro .client{margin:0 0 8px;font-weight:600;font-size:1.0625rem;color:var(--accent-ink)}
+.intro .crumb{margin:0 0 16px;font-size:.9rem;color:var(--ink-2)}
+.crumb a{color:var(--accent-ink);text-underline-offset:4px}
+.others{padding-bottom:60px}
+.others ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.others a{display:block;height:100%;padding:22px 24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,box-shadow .3s}
+.others a:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.others b{display:block;margin:4px 0 12px;font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.2}
+.others i{font-style:normal;font-weight:600;font-size:.9rem;color:var(--accent-ink)}
+.others small{font-size:.9rem;color:var(--ink-2)}
+.end{border-top:1px solid var(--line);padding-top:36px;padding-bottom:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.end p{margin:0;font-family:var(--serif);font-size:1.4rem;line-height:1.3}
+.end small{display:block;margin-top:6px;font-family:var(--sans);font-size:.84rem;color:var(--ink-2)}
+.foot{border-top:1px solid var(--line);padding-top:26px;padding-bottom:30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-size:.88rem;color:var(--ink-2)}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--accent-ink);text-decoration:underline;text-underline-offset:4px}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition-duration:.01ms !important;animation:none !important} }
+/* Menu mobile, identique sur toutes les pages */
+.nav-m{display:none;position:relative}
+.nav-m summary{list-style:none;display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-weight:500;font-size:1rem;cursor:pointer}
+.nav-m summary::-webkit-details-marker{display:none}
+.nav-m div{position:absolute;right:0;top:52px;z-index:50;min-width:230px;padding:8px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 20px 50px -18px rgba(31,30,28,.4)}
+.nav-m a{display:block;padding:11px 14px;border-radius:10px;font-size:1rem;text-decoration:none}
+.nav-m a:hover,.nav-m a[aria-current]{background:var(--accent-soft);color:var(--accent-ink)}
+@media (max-width:799px){ .bar nav.nav-d{display:none} .nav-m{display:block} }
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html">Devinblack</a>
+  <nav class="nav-d" aria-label="Navigation"><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a class="btn" href="index.html#contact">Prendre rendez-vous</a></nav>
+  <details class="nav-m"><summary>Menu</summary><div><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="index.html#contact">Prendre rendez-vous</a></div></details>
+</div></header>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="index.html" class="nav-logo">
-      <svg width="42" height="32" viewBox="0 0 42 32" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2" y="2" width="7" height="28" rx="2" fill="#1a1a2e"/>
-        <rect x="13" y="8" width="7" height="22" rx="2" fill="#1a1a2e"/>
-        <rect x="24" y="2" width="7" height="28" rx="2" fill="#1a1a2e"/>
-        <rect x="35" y="10" width="5" height="12" rx="2" fill="#2b5540"/>
-      </svg>
-    </a>
-    <ul class="nav-links">
-      <li>
-        <a href="#" class="bordered">Solutions <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
-        <div class="mega-menu mega-menu--solutions">
-          <div class="mega-grid mega-grid--2col">
-            <a href="recherche-leads.html" class="mega-item"><div class="mega-item-icon green">&#128640;</div><div class="mega-item-text"><div class="mega-item-title">Besoin de nouvelles leads <span class="mega-tag">Populaire</span></div><div class="mega-item-desc">Faites grandir votre entreprise et soyez dans la boîte mail de vos prospects.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon purple">&#128202;</div><div class="mega-item-text"><div class="mega-item-title">Comprendre mes données</div><div class="mega-item-desc">Prenez des décisions basées sur vos données.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon blue">&#9889;</div><div class="mega-item-text"><div class="mega-item-title">Traiter mes leads efficacement</div><div class="mega-item-desc">Meilleure gestion et suivi automatisé.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon teal">&#128269;</div><div class="mega-item-text"><div class="mega-item-title">Besoin d'un audit Global</div><div class="mega-item-desc">Vision claire des actions à mener.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#129302;</div><div class="mega-item-text"><div class="mega-item-title">Gagner du temps sur mes process</div><div class="mega-item-desc">Éliminez la double saisie et les tâches redondantes.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon pink">&#127919;</div><div class="mega-item-text"><div class="mega-item-title">Pages de ventes</div><div class="mega-item-desc">Présence personnalisée pour convertir.</div></div></a>
-          </div>
-        </div>
-      </li>
-      <li>
-        <a href="#">Formations <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
-        <div class="mega-menu mega-menu--formations">
-          <div class="mega-grid mega-grid--1col">
-            <a href="formation-ga4.html" class="mega-item"><div class="mega-item-icon blue">&#128200;</div><div class="mega-item-text"><div class="mega-item-title">Google Analytics 4</div><div class="mega-item-desc">Maîtrisez GA4 de A à Z.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon orange">&#128236;</div><div class="mega-item-text"><div class="mega-item-title">ActiveCampaign</div><div class="mega-item-desc">Automatisez votre marketing et CRM.</div></div></a>
-            <a href="#" class="mega-item"><div class="mega-item-icon green">&#128279;</div><div class="mega-item-text"><div class="mega-item-title">HubSpot CRM</div><div class="mega-item-desc">Pipeline commercial et automation.</div></div></a>
-          </div>
-          <div class="mega-divider"></div>
-          <div class="mega-footer"><span>&#127891;</span> Formations certifiées <strong style="color:#1a1a2e;margin-left:4px;">QUALIOPI</strong></div>
-        </div>
-      </li>
-      <li><a href="use-cases.html">Use Case</a></li>
-      <li><a href="#">Qui suis-je ?</a></li>
+<main id="contenu">
+  <div class="wrap intro">
+    <p class="crumb"><a href="use-cases.html">← Tous les use cases</a></p>
+    <p class="client">The Galion Project</p>    <h1>De la mise en relation à la facturation, <span class="hl">beaucoup moins de tâches manuelles</span>.</h1>
+    <section class="panel sum" aria-label="Résumé du projet">
+      <dl>
+        <div><dt>Le client</dt><dd>The Galion Project, une communauté d’entrepreneurs.</dd></div>
+        <div><dt>Le besoin</dt><dd>Lancer un nouveau produit et alléger le travail des équipes commerciales et communautaires.</dd></div>
+        <div><dt>La mission</dt><dd>Automatiser les processus métiers, commerciaux et de gestion de la communauté avec Make, l’IA et HubSpot.</dd></div>
+        <div><dt>Le résultat</dt><dd>Des rencontres entre membres organisées, des pipelines alimentés automatiquement, un suivi de l’engagement des membres et une facturation automatisée.</dd></div>
+      </dl>
+      <ul class="facts">
+        <li><b>6 processus automatisés</b><span>en place</span></li>
+        <li><b>6 outils</b><span>intégrés</span></li>
+        <li><b><span data-logo="make"></span>Make + IA</b><span>au cœur du système</span></li>
+        <li><b><span data-logo="hubspot"></span>HubSpot</b><span>CRM optimisé</span></li>
+      </ul>
+    </section>
+  </div>
+  <div class="wrap how">
+    <h2 class="sec-t">Découvrez comment le métier a été aidé</h2>
+    <p>Avec des automatisations, pas à pas.</p>
+  </div>
+  <ol class="wrap cards" id="cards"></ol>
+  <div class="wrap">
+    <section aria-labelledby="h-tools">
+      <h2 class="sec-t" id="h-tools">Les outils utilisés sur ce projet</h2>
+      <ul class="stack" id="stack"></ul>
+    </section>
+    <figure class="review">
+      <div class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
+      <blockquote>« Sophiane s’est montré extrêmement réactif, professionnel et rigoureux. Il a très vite compris nos enjeux et livré des analyses claires, pertinentes et exploitables sur Hubspot, avec une rapidité d’exécution remarquable. Une collaboration fluide et efficace, je n’hésiterai pas à refaire appel à ses services ! »</blockquote>
+      <figcaption><b>Margot</b>, CEO de The Galion Project</figcaption>
+    </figure>
+  </div>
+  <section class="wrap others" aria-labelledby="h-others">
+    <h2 class="sec-t" id="h-others">D’autres projets</h2>
+    <ul>
+      <li><a href="use-case-immobilier.html"><small>Immobilier sur Mesure</small><b>Vente, location et support réunis dans HubSpot</b><i>Voir les 8 missions →</i></a></li>
+      <li><a href="use-cases.html#rydge"><small>KPMG → RYDGE</small><b>Accompagner la bascule de Salesforce à HubSpot</b><i>Voir les 6 missions →</i></a></li>
     </ul>
-    <div><a href="#cta-banner" class="btn-nav">Prendre Rendez-vous</a></div>
+  </section>
+  <div class="wrap end">
+    <p>Quels gestes voulez-vous voir disparaître ?<small>Les noms et données affichés dans les exemples sont fictifs.</small></p>
+    <a class="btn" href="index.html#contact">Prendre rendez-vous</a>
   </div>
-</nav>
-
-<!-- BREADCRUMB -->
-<div class="container breadcrumb">
-  <a href="use-cases.html">Use Cases</a><span>/</span>The Galion Project
-</div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-tags">
-          <span class="hero-tag make"><img src="https://cdn.simpleicons.org/make/6D00CC" alt="Make"> Make</span>
-          <span class="hero-tag ia">&#129302; Intelligence Artificielle</span>
-          <span class="hero-tag hubspot"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot"> HubSpot</span>
-          <span class="hero-tag sellsy">&#128206; Sellsy</span>
-          <span class="hero-tag pennylane">&#128176; Pennylane</span>
-        </div>
-        <div class="client-name">&#127963;&#65039; The Galion Project</div>
-        <h1 class="hero-title">Automatisation, IA et CRM au service de la croissance d'une communauté d'entrepreneurs</h1>
-        <p class="hero-desc">Optimisation des processus métiers, commerciaux et de gestion de la communauté grâce à Make, l'IA et HubSpot. Création d'un système assisté par l'IA pour la collecte de données brutes transformé en informations exploitables pour le lancement d'un nouveau produit.</p>
-      </div>
-      <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=380&fit=crop" alt="Équipe The Galion Project collaboration">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="container" id="stats">
-  <div class="stats-bar">
-    <div class="stat-item">
-      <div class="stat-number">6</div>
-      <div class="stat-label">Missions réalisées</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">6</div>
-      <div class="stat-label">Outils intégrés</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">Make + IA</div>
-      <div class="stat-label">Stack principale</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-number">HubSpot</div>
-      <div class="stat-label">CRM optimisé</div>
-    </div>
-  </div>
-</div>
-
-<!-- MISSIONS -->
-<section id="missions">
-  <div class="container">
-    <h2 class="missions-title">Missions réalisées</h2>
-    <p class="missions-desc">Un accompagnement complet couvrant l'automatisation, l'intelligence artificielle et l'optimisation CRM pour transformer les opérations de The Galion Project.</p>
-
-    <!-- Mission 1 -->
-    <div class="mission-card">
-      <div class="mission-num">1</div>
-      <div class="mission-body">
-        <h3>Structuration et automatisation de la collecte d'informations non structurées</h3>
-        <p>Transformation de données brutes en recommandations actionnables dans le cadre du lancement d'un nouveau produit. Grâce à Make et l'IA, les informations dispersées et non structurées sont collectées, nettoyées et enrichies automatiquement pour produire des insights exploitables par les équipes.</p>
-        <div class="mission-tools">
-          <span class="tool-badge make"><img src="https://cdn.simpleicons.org/make/6D00CC" alt="Make"> Make</span>
-          <span class="tool-badge ia">&#129302; IA</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mission 2 -->
-    <div class="mission-card">
-      <div class="mission-num">2</div>
-      <div class="mission-body">
-        <h3>Conception et déploiement d'automatisations métier sur Make</h3>
-        <p>Modélisation des flux métiers et intégration des outils existants pour réduire les tâches manuelles. Chaque processus métier a été analysé, modélisé puis automatisé via des scénarios Make connectés aux outils du quotidien de l'équipe.</p>
-        <div class="mission-tools">
-          <span class="tool-badge make"><img src="https://cdn.simpleicons.org/make/6D00CC" alt="Make"> Make</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mission 3 -->
-    <div class="mission-card">
-      <div class="mission-num">3</div>
-      <div class="mission-body">
-        <h3>Optimisation des processus commerciaux dans HubSpot</h3>
-        <p>Restructuration des pipelines, des propriétés et des workflows pour améliorer le suivi et la performance des équipes de vente. Les pipelines ont été repensés pour refléter le parcours réel des prospects, avec des workflows automatisés à chaque étape clé.</p>
-        <div class="mission-tools">
-          <span class="tool-badge hubspot"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot"> HubSpot</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mission 4 -->
-    <div class="mission-card">
-      <div class="mission-num">4</div>
-      <div class="mission-body">
-        <h3>Automatisation de la prospection et alimentation des pipelines commerciaux</h3>
-        <p>Détection et qualification automatique de leads, avec intégration directe dans HubSpot. Les leads sont identifiés, enrichis et scorés automatiquement par l'IA avant d'être injectés dans les pipelines HubSpot pour un traitement immédiat par les équipes commerciales.</p>
-        <div class="mission-tools">
-          <span class="tool-badge make"><img src="https://cdn.simpleicons.org/make/6D00CC" alt="Make"> Make</span>
-          <span class="tool-badge ia">&#129302; IA</span>
-          <span class="tool-badge hubspot"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot"> HubSpot</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mission 5 -->
-    <div class="mission-card">
-      <div class="mission-num">5</div>
-      <div class="mission-body">
-        <h3>Développement d'un scoring intelligent pour le suivi et l'engagement communautaire</h3>
-        <p>Modélisation des signaux comportementaux pour suivre l'engagement des membres. Un système de scoring sur mesure a été développé dans HubSpot pour identifier les membres les plus actifs, détecter les signaux faibles de désengagement et déclencher des actions de rétention automatisées.</p>
-        <div class="mission-tools">
-          <span class="tool-badge hubspot"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot"> HubSpot</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mission 6 -->
-    <div class="mission-card">
-      <div class="mission-num">6</div>
-      <div class="mission-body">
-        <h3>Intégration de Sellsy/Pennylane pour la gestion de la facturation d'un nouveau produit</h3>
-        <p>Mise en place de l'intégration entre Sellsy et Pennylane pour automatiser la gestion de la facturation dans le cadre du lancement d'un nouveau produit. Synchronisation des données clients, génération automatique des factures et rapprochement comptable via des scénarios Make.</p>
-        <div class="mission-tools">
-          <span class="tool-badge make"><img src="https://cdn.simpleicons.org/make/6D00CC" alt="Make"> Make</span>
-          <span class="tool-badge sellsy">&#128206; Sellsy</span>
-          <span class="tool-badge pennylane">&#128176; Pennylane</span>
-          <span class="tool-badge api">&#128268; API Outil interne</span>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- RESULTS -->
-<section id="results">
-  <div class="container">
-    <div class="results-header">
-      <h2>Résultats obtenus</h2>
-      <p>Un écosystème technologique cohérent et automatisé permettant à The Galion Project de se concentrer sur sa mission : accompagner les entrepreneurs.</p>
-    </div>
-    <div class="results-grid">
-      <div class="result-card">
-        <div class="result-card-icon">&#127919;</div>
-        <p>Données brutes transformées en leads actionnables pour un nouveau produit</p>
-      </div>
-      <div class="result-card">
-        <div class="result-card-icon">&#9889;</div>
-        <p>Réduction des tâches manuelles répétitives</p>
-      </div>
-      <div class="result-card">
-        <div class="result-card-icon">&#128200;</div>
-        <p>Pipelines commerciaux restructurés et alimentations en leads automatisé pour le produit principal</p>
-      </div>
-    </div>
-    <div class="results-grid-bottom">
-      <div class="result-card">
-        <div class="result-card-icon">&#128101;</div>
-        <p>Scoring communautaire intelligent et mise en place d'un processus de suivi</p>
-      </div>
-      <div class="result-card">
-        <div class="result-card-icon">&#128206;</div>
-        <p>Facturation automatisée via Sellsy/Pennylane pour le lancement d'un nouveau produit</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TOOLS -->
-<section id="tools">
-  <div class="container">
-    <div class="tools-title">Outils utilisés sur ce projet</div>
-    <div class="tools-row">
-      <div class="tool-item">
-        <div class="tool-icon purple"><img src="https://cdn.simpleicons.org/make/6D00CC" alt="Make"></div>
-        <div class="tool-label">Make</div>
-      </div>
-      <div class="tool-item">
-        <div class="tool-icon orange">&#129302;</div>
-        <div class="tool-label">IA / AI</div>
-      </div>
-      <div class="tool-item">
-        <div class="tool-icon rose"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot"></div>
-        <div class="tool-label">HubSpot</div>
-      </div>
-      <div class="tool-item">
-        <div class="tool-icon blue" style="font-size:1.4rem;">&#128206;</div>
-        <div class="tool-label">Sellsy</div>
-      </div>
-      <div class="tool-item">
-        <div class="tool-icon" style="background:#ecfdf5;font-size:1.4rem;">&#128176;</div>
-        <div class="tool-label">Pennylane</div>
-      </div>
-      <div class="tool-item">
-        <div class="tool-icon" style="background:#f1f5f9;font-size:1.4rem;">&#128268;</div>
-        <div class="tool-label">API Outil interne</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section id="cta-banner">
-  <div class="container">
-    <div class="cta-inner">
-      <h2>Un projet similaire ? Discutons-en.</h2>
-      <p>Chaque entreprise a ses propres défis. Prenez rendez-vous pour un diagnostic gratuit de 30 minutes.</p>
-      <div class="cta-btns">
-        <a href="#" class="btn-primary">Prendre Rendez-vous &rarr;</a>
-        <a href="use-cases.html" class="btn-outline-light">Voir tous les use cases</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <svg width="42" height="32" viewBox="0 0 42 32" xmlns="http://www.w3.org/2000/svg">
-          <rect x="2" y="2" width="7" height="28" rx="2" fill="#fff"/>
-          <rect x="13" y="8" width="7" height="22" rx="2" fill="#fff"/>
-          <rect x="24" y="2" width="7" height="28" rx="2" fill="#fff"/>
-          <rect x="35" y="10" width="5" height="12" rx="2" fill="#2b5540"/>
-        </svg>
-        <p>Une méthodologie éprouvée et professionnalisée dans la croissance, marketing et data B2B.</p>
-      </div>
-      <div class="footer-col"><h4>Solutions</h4><ul><li><a href="recherche-leads.html">Recherche de leads</a></li><li><a href="#">Traitement des leads</a></li><li><a href="#">Données de conversion</a></li><li><a href="#">Besoin d'un Audit</a></li></ul></div>
-      <div class="footer-col"><h4>Apporteur d'Affaires</h4><ul><li><a href="#">Je suis une Agence</a></li><li><a href="#">Je suis Freelance</a></li></ul></div>
-      <div class="footer-col"><h4>Formations</h4><ul><li><a href="formation-ga4.html">Formation Google Analytics 4</a></li><li><a href="#">Formation ActiveCampaign</a></li><li><a href="#">Formation HubSpot</a></li></ul></div>
-      <div class="footer-col"><h4>Espace Clients</h4><ul><li><a href="#">Espace de Tickets</a></li><li><a href="#">Chat Messenger</a></li><li><a href="#">Suivi mes Factures</a></li></ul></div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2024 - Devinblack Stéphane Aminaux</p>
-      <div class="footer-legal"><a href="#">Politique de confidentialité</a><a href="#">Conditions de services</a></div>
-    </div>
-  </div>
+</main>
+<footer class="wrap foot">
+  <span>© 2026 Devinblack · Sophiane Ammour. Entreprises B2B uniquement.</span>
+  <nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="use-cases.html">Use cases</a><a href="formations.html">Formations</a><a href="qui-suis-je.html">Qui suis-je ?</a><a href="index.html#contact">Contact</a></nav>
 </footer>
 
+<script src="rdv.js" defer></script>
+<script>
+/* Mécanique de la page.
+   Le contenu (outils et automatisations) se modifie dans le script suivant. */
+const UC = (() => {
+  /* ---------- Logos des outils ---------- */
+  const TOOLS = {
+    make: ['Make', '<svg viewBox="0 0 24 24" fill="#6D00CC" aria-hidden="true"><path d="M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z"/></svg>'],
+    hubspot: ['HubSpot', '<svg viewBox="0 0 24 24" fill="#FF7A59" aria-hidden="true"><path d="M18.164 7.93V5.084a2.198 2.198 0 001.267-1.978v-.067A2.2 2.2 0 0017.238.845h-.067a2.2 2.2 0 00-2.193 2.193v.067a2.196 2.196 0 001.252 1.973l.013.006v2.852a6.22 6.22 0 00-2.969 1.31l.012-.01-7.828-6.095A2.497 2.497 0 104.3 4.656l-.012.006 7.697 5.991a6.176 6.176 0 00-1.038 3.446c0 1.343.425 2.588 1.147 3.607l-.013-.02-2.342 2.343a1.968 1.968 0 00-.58-.095h-.002a2.033 2.033 0 102.033 2.033 1.978 1.978 0 00-.1-.595l.005.014 2.317-2.317a6.247 6.247 0 104.782-11.134l-.036-.005zm-.964 9.378a3.206 3.206 0 113.215-3.207v.002a3.206 3.206 0 01-3.207 3.207z"/></svg>'],
+    sellsy: ['Sellsy', '<svg viewBox="0 0 256 180" aria-hidden="true"><g fill="none" stroke="#0a0a7a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M52 172a48 48 0 0 1-8-95 68 68 0 0 1 132-24 48 48 0 0 1-8 119M78 148V116M110 148V96M142 148V64"/></g></svg>'],
+    pennylane: ['Pennylane', '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#2c3e50" stroke-width="9"/><circle cx="42" cy="50" r="20" fill="#00e676"/><circle cx="58" cy="50" r="20" fill="#066"/><path d="M50 32a20 20 0 0 1 0 36 20 20 0 0 1 0-36z" fill="#fff"/></svg>'],
+    ia: ['IA', '<svg viewBox="0 0 24 24" fill="#C98A12" aria-hidden="true"><path d="M10 3l1.900 5.600L17.500 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900L10 3ZM18.500 14l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9.9-2.600Z"/></svg>'],
+    metier: ['Outils de l’équipe', '<svg viewBox="0 0 24 24" fill="#5B7083" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>'],
+    api: ['Outil interne', '<svg viewBox="0 0 24 24" fill="none" stroke="#5B7083" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8ZM12 17v4"/></svg>'],
+    equipe: ['L’équipe', '<svg viewBox="0 0 24 24" fill="#1F1E1C" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M3.500 21c0-4.700 3.800-7.500 8.500-7.500s8.500 2.800 8.500 7.500Z"/></svg>']
+  };
+  const tool = k => `<span class="tool">${TOOLS[k][1]}${TOOLS[k][0]}</span>`;
+
+  /* ---------- Petites briques visuelles des scènes ---------- */
+  const ui = (t, k, body) => `<div class="ui"><div class="ui-h"><span>${t}</span>${tool(k)}</div>${body}</div>`;
+  const row = (l, v) => `<div class="row"><span>${l}</span><b>${v}</b></div>`;
+  const miss = t => `<span class="miss">${t}</span>`, ok = t => `<span class="ok">${t}</span>`;
+  const board = (cols, i, name) => `<div class="board">${cols.map((c, n) => `<div class="col">${c}${n === i ? `<div class="tick">${name}</div>` : '<div class="ghost"></div>'}</div>`).join('')}</div>`;
+  const bar = (l, n, low) => `<div class="row"><span>${l}</span><span class="gaugebar"><i class="${low ? 'low' : ''}" style="width:${n}%"></i></span><b>${n}</b></div>`;
+  const net = (a, b, c) => `<div class="net"><span class="tile">${TOOLS[a][1]}</span><span class="wire"></span><span class="tile">${TOOLS[b][1]}</span><span class="wire"></span><span class="tile">${TOOLS[c][1]}</span></div>`;
+  // Boucle : action, outil A, valeur avant et après mise au format, outil B
+  const ring = (action, a, b, from, to) => `<div class="ring"><div class="orbit"><i></i>${[[85.4, 14.6, 45], [85.4, 85.4, 135], [14.6, 85.4, 225], [14.6, 14.6, 315]].map(p => `<svg viewBox="0 0 24 24" style="left:${p[0]}%;top:${p[1]}%;transform:rotate(${p[2]}deg)"><path d="m9 4 8 8-8 8"/></svg>`).join("")}</div><div class="stop t"><small>Action</small>${action}</div><div class="stop r"><small>Outil A</small>${a}</div><div class="stop b">${TOOLS.make[1]}<span><small>Make</small>Mise au format</span></div><div class="stop l"><small>Outil B</small>${b}</div><div class="fmt"><span>${from}</span><i>↓</i><b>${to}</b></div></div>`;
+
+  const ICONS = {
+    chat: 'M4 5h16v11H9l-5 4V5Z', list: 'M4 6h16M4 12h10M4 18h13', search: 'M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM16 16l4 4',
+    human: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21c0-4.4 3.6-8 8-8s8 3.6 8 8', user: 'M4 12h14M13 6l6 6-6 6',
+    crm: 'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z', bolt: 'M13 3 5 14h6l-1 7 8-11h-6l1-7Z',
+    flow: 'M4 4h6v6H4zM14 14h6v6h-6zM10 7h7v7', sync: 'M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5',
+    star: 'm12 4 2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8L7 19l1.1-5.5L4 9.7 9.6 9 12 4Z', pulse: 'M3 12h4l3-7 4 14 3-7h4',
+    bell: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 21h4', heart: 'M12 20 5 13a4.5 4.5 0 0 1 7-5.5A4.5 4.5 0 0 1 19 13l-7 7Z',
+    doc: 'M6 3h8l4 4v14H6V3ZM9 12h6M9 16h4', check: 'm5 12 5 5 9-10'
+  };
+  const noai = m => m.noai ? `<p class="noai"><b>Sans IA, volontairement.</b><span> ${m.noai}</span></p>` : '';
+  const want = m => `<button class="rdv-btn" type="button" data-rdv="${m.title}" data-rdv-from="${m.who}">Je veux ce process dans mon entreprise</button>`;
+
+  function render(ROLES, MISSIONS) {
+  document.querySelector('#stack').innerHTML = Object.entries(ROLES).map(([k, r]) => `<li><span class="logo">${TOOLS[k][1]}</span><span><b>${TOOLS[k][0]}</b>${r}</span></li>`).join('');
+  document.querySelectorAll('[data-logo]').forEach(e => e.innerHTML = TOOLS[e.dataset.logo][1]);
+  const num = n => MISSIONS.length > 1 ? `${n + 1}. ` : '';   // pas de numéro s'il n'y a qu'une automatisation
+  const DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pinned = matchMedia('(min-height: 561px)');   // sinon : on avance en cliquant sur les étapes
+  const STEP_VH = 45;                                  // distance de scroll par étape
+  const list = document.querySelector('#cards');
+  let open = null;
+
+  MISSIONS.forEach((m, n) => {
+    const N = m.steps.length, li = document.createElement('li');
+    li.className = m.loop ? 'card loop' : 'card'; li.id = 'auto-' + (n + 1); li.style.setProperty('--tint', m.tint);
+    li.innerHTML = `<div class="panel">
+      <div class="peek">
+        <div class="peek-t"><p class="who">${num(n)}${m.who}</p>
+          <h2><button type="button" aria-expanded="false">${m.title}</button></h2>
+          <p class="gain">${m.gain}</p>
+          <div class="tools">${m.tools.map(tool).join('')}</div>
+          ${noai(m)}
+          <div class="acts"><span class="go" aria-hidden="true">${m.cta || `Voir le process en ${N} étapes`} ${DOWN}</span>${want(m)}</div></div>
+        <div class="view" aria-hidden="true">${m.steps[m.peek - 1][3]}</div>
+      </div>
+      <div class="run" hidden>
+        <div class="run-h"><div><p class="who">${num(n)}${m.who}</p><h2 tabindex="-1">${m.title}</h2>${noai(m)}</div><button class="close" type="button">Fermer</button></div>
+        <ul class="gestes" aria-label="Gestes faits à la main">${m.gestes.map(g => `<li class="g"><i aria-hidden="true" style="font-style:normal">${g[0]}</i><span>${g[1]}</span></li>`).join('')}</ul>
+        <div class="run-b">
+          <ol class="steps">${m.steps.map(s => `<li class="${s[0] === 'human' ? 'human' : ''}"><button type="button" aria-label="${s[1]}"><span class="mod"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[s[0]]}"/></svg></span><span class="name">${s[1]}</span></button><p class="txt"><b>${s[1]}.</b> ${s[2]}</p></li>`).join('')}</ol>
+          <div class="view" aria-hidden="true"></div>
+        </div>
+        <div class="run-f"><p class="hint"></p>${want(m)}</div>
+      </div></div>`;
+    list.appendChild(li);
+
+    const q = s => li.querySelector(s), panel = q('.panel'), peek = q('.peek'), run = q('.run'), opener = q('.peek h2 button');
+    const steps = [...li.querySelectorAll('.steps li')], ol = q('.steps'), view = q('.run .view'), gestes = [...li.querySelectorAll('.g')];
+    const todo = `<div class="ui"><div class="ui-h"><span>Avant : tout à la main</span></div>${m.gestes.map(g => row(g[0] + ' ' + g[1], miss('à faire'))).join('')}</div>`;
+    let k = -1;
+
+    const show = i => {                                // 0 = avant, 1..N = étapes
+      if (i === k) return; k = i;
+      steps.forEach((s, j) => { s.classList.toggle('on', j < i); s.classList.toggle('now', j === i - 1); if (j === i - 1) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current'); });
+      ol.style.setProperty('--p', Math.max(0, i - 1) / (N - 1));
+      gestes.forEach((g, j) => { const at = m.gestes[j][2]; g.classList.toggle('gone', at > 0 && i >= at); g.classList.toggle('keep', at === 0 && steps.findIndex(s => s.classList.contains('human')) < i); });
+      view.innerHTML = i ? m.steps[i - 1][3] : todo;
+      q('.hint').innerHTML = i === N ? m.gain : pinned.matches ? `Faites défiler pour avancer ${DOWN}` : 'Cliquez sur une étape pour avancer';
+      requestAnimationFrame(line);
+    };
+    // Longueur de la ligne verticale : du premier au dernier module
+    const line = () => { const a = steps[0].getBoundingClientRect(), b = steps[N - 1].getBoundingClientRect(); ol.style.setProperty('--h', Math.max(0, b.top - a.top) + 'px'); };
+    ol.addEventListener('transitionend', e => { if (e.propertyName === 'max-height') line(); });
+
+    const room = () => li.offsetHeight - panel.offsetHeight;
+    const api = {
+      sync() {
+        if (!pinned.matches) return;
+        const p = Math.min(1, Math.max(0, (12 - li.getBoundingClientRect().top) / (room() || 1)));
+        show(Math.min(N, Math.floor(p * (N + 1))));
+      },
+      size() { li.style.height = pinned.matches ? run.parentNode.offsetHeight + innerHeight * STEP_VH / 100 * (N + 1) + 'px' : ''; line(); },
+      set(on) {
+        li.classList.toggle('open', on); run.hidden = !on; peek.hidden = on; opener.setAttribute('aria-expanded', on);
+        if (on) { k = -1; show(0); api.size(); } else li.style.height = '';
+      },
+      top: () => scrollY + li.getBoundingClientRect().top - 12, li
+    };
+    const go = (y, smooth = true) => scrollTo({ top: y, behavior: reduced || !smooth ? 'auto' : 'smooth' });
+
+    opener.addEventListener('click', () => {
+      const before = li.getBoundingClientRect().top;
+      if (open) open.set(false);
+      api.set(true); open = api;
+      scrollBy(0, li.getBoundingClientRect().top - before);   // l'encart ne saute pas quand un autre se referme
+      q('.run h2').focus({ preventScroll: true });
+      go(api.top());
+    });
+    q('.close').addEventListener('click', () => {
+      api.set(false); open = null;
+      go(api.top() - 40, false); opener.focus({ preventScroll: true });
+    });
+    steps.forEach((s, j) => s.querySelector('button').addEventListener('click', () => {
+      if (pinned.matches) go(api.top() + room() * (j + 1.5) / (N + 1)); else show(j + 1);
+    }));
+  });
+
+  // Lien direct : use-case-….html#auto-3 ouvre la 3e automatisation
+  const fromHash = () => { const c = /^#auto-\d$/.test(location.hash) && document.querySelector(location.hash); if (c && !c.classList.contains('open')) c.querySelector('.peek h2 button').click(); };
+  addEventListener('load', fromHash); addEventListener('hashchange', fromHash);
+
+  let tick = 0;
+  addEventListener('scroll', () => { if (open && !tick) tick = requestAnimationFrame(() => { tick = 0; if (open) open.sync(); }); }, { passive: true });
+  addEventListener('resize', () => { if (open) { open.size(); open.sync(); } });
+  }
+  return { render, ui, row, miss, ok, board, bar, net, ring };
+})();
+</script>
+<script>
+(() => {
+  const { ui, row, miss, ok, board, bar, net, ring } = UC;
+  const ROLES = {
+    make: 'Relie les outils et lance les scénarios', ia: 'Évalue et classe les leads',
+    hubspot: 'Centralise les contacts, le pipeline et l’engagement', sellsy: 'Facturation du nouveau produit',
+    pennylane: 'Comptabilité et rapprochement', api: 'Connecté aux autres outils par API'
+  };
+  /* gestes : [emoji, geste manuel, étape qui le remplace (0 = reste humain)]
+     steps  : [icône, nom, explication, scène]
+     peek   : étape montrée dans l'aperçu fermé */
+  const MISSIONS = [
+    { who: 'Mise en relation', title: 'Automatiser le modèle de rencontre', gain: 'Plus d’agendas à croiser, une simple validation.',
+      tint: '#F3E3DA', tools: ['make', 'metier'], peek: 2,
+      gestes: [['🗓️', 'Demander les disponibilités', 1], ['🧩', 'Former les binômes', 2], ['👤', 'Valider', 0], ['✉️', 'Envoyer les invitations', 5]],
+      steps: [
+        ['list', 'Questionnaire', 'Chaque volontaire indique ses sujets et ses créneaux.', ui('Réponse d’Inès', 'metier', row('Sujet', 'Recruter ses premiers commerciaux') + row('Disponible', 'Mardi, 9 h à 11 h') + row('Ou', 'Jeudi, 14 h à 17 h'))],
+        ['sync', 'Matching', 'Les membres sont associés selon leurs envies et les personnes déjà rencontrées.', ui('Pour Inès', 'make', row('Camille', miss('déjà rencontrée')) + row('Bastien', miss('autre sujet')) + row('Malik', ok('✓ même sujet')))],
+        ['chat', 'Proposition', 'Une proposition de rencontre est préparée pour chaque binôme.', ui('Rencontre proposée', 'make', row('Binôme', 'Inès et Malik') + row('Sujet', 'Recrutement commercial') + row('Créneau', 'Jeudi, 15 h'))],
+        ['human', 'Validation humaine', 'Une personne de l’équipe relit et valide avant tout envoi.', ui('Rencontre proposée', 'equipe', row('Binôme', 'Inès et Malik') + row('Créneau', 'Jeudi, 15 h') + row('Statut', ok('✓ Validée')))],
+        ['check', 'Invitations', 'Les e-mails partent avec l’invitation calendrier.', ui('Jeudi, 15 h', 'make', row('Rencontre', 'Inès et Malik') + row('E-mails', ok('✓ envoyés')) + row('Invitation calendrier', ok('✓ jointe')))]] },
+    { who: 'Opérations', title: 'Fluidifier et éviter les doubles saisies', gain: 'La bonne donnée, dans le bon outil, au bon format.',
+      cta: 'Voir les 3 automatisations', loop: true, tint: '#E3E8ED', tools: ['make', 'metier'], peek: 1,
+      noai: 'Une action de l’utilisateur les déclenche, puis elles suivent toujours les mêmes règles. L’IA n’est pas faite pour ça : inutile de dépenser des tokens.',
+      gestes: [['📊', 'Recopier les réponses NPS', 1], ['✉️', 'Ajouter les inscrits', 2], ['🔗', 'Reporter les UTM', 3]],
+      steps: [
+        ['star', 'Réponses NPS', 'Le dashboard commun reçoit chaque réponse du formulaire, au format qu’il attend.', ring('Inès répond au NPS', 'Formulaire NPS', 'Dashboard commun', '« 9/10 »', 'Note : 9')],
+        ['doc', 'Inscrits à la newsletter', 'Chaque inscrit est ajouté avec son acceptation du tracking.', ring('Nora s’inscrit', 'Formulaire newsletter', 'Liste des inscrits', '☑ J’accepte', 'Tracking : oui')],
+        ['sync', 'UTM', 'Les UTM passent d’un outil à l’autre sans se perdre en route.', ring('Malik clique sur un lien', 'Outil d’origine', 'Outil suivant', 'utm_source=<wbr>linkedin', 'Source : LinkedIn')]] },
+    { who: 'Équipe commerciale', title: 'Un pipeline pour structurer le processus commercial', gain: 'Chaque étape clé déclenche la suite.',
+      tint: '#F5EBD3', tools: ['hubspot'], peek: 2,
+      gestes: [['🗂️', 'Suivre les dossiers', 2], ['⏰', 'Se noter des rappels', 3]],
+      steps: [
+        ['user', 'Parcours', 'Le prospect avance dans son parcours réel.', ui('Pipeline', 'hubspot', board(['Premier échange', 'Proposition', 'Accord'], 0, 'Atelier Lumen'))],
+        ['crm', 'Pipeline', 'Il passe à l’étape correspondante, avec les bonnes propriétés.', ui('Pipeline', 'hubspot', board(['Premier échange', 'Proposition', 'Accord'], 1, 'Atelier Lumen'))],
+        ['bolt', 'Workflow', 'Le suivi prévu pour cette étape se lance.', ui('Suivi lancé', 'hubspot', row('Étape', 'Proposition') + row('Tâche', ok('✓ créée')) + row('Relance', ok('✓ programmée')))]] },
+    { who: 'Prospection', title: 'Recherche automatique de leads et ajout sur HubSpot', gain: 'Les commerciaux commencent par les bons leads.',
+      tint: '#E4EBE2', tools: ['make', 'ia', 'hubspot'], peek: 3,
+      gestes: [['🔭', 'Repérer', 1], ['🔎', 'Se renseigner', 2], ['🗃️', 'Trier', 3], ['⌨️', 'Saisir', 4]],
+      steps: [
+        ['search', 'Détection', 'Les nouveaux leads sont identifiés automatiquement.', ui('Nouveaux leads', 'make', row('Atelier Lumen', ok('nouveau')) + row('Studio Brume', ok('nouveau')) + row('Maison Orme', ok('nouveau')))],
+        ['list', 'Enrichissement', 'Chaque lead est complété avec les informations utiles.', ui('Atelier Lumen', 'make', row('Secteur', ok('Luminaires')) + row('Taille', ok('60 personnes')) + row('Contact', ok('Direction des ventes')))],
+        ['star', 'Score', 'L’IA évalue chaque lead pour faire ressortir les plus pertinents.', ui('Leads triés', 'ia', bar('Atelier Lumen', 91) + bar('Maison Orme', 74) + bar('Studio Brume', 32, 1))],
+        ['crm', 'Ajout au CRM', 'Le lead arrive dans le pipeline, prêt à être traité.', ui('Pipeline', 'hubspot', board(['À contacter', 'En échange', 'Rendez-vous'], 0, 'Atelier Lumen<br>Score 91'))]] },
+    { who: 'Animation de la communauté', title: 'Repérer qui s’éloigne', gain: 'L’équipe agit avant le départ d’un membre.',
+      tint: '#F1E3E6', tools: ['hubspot'], peek: 2,
+      gestes: [['🤔', 'Deviner qui est actif', 2], ['⌛', 'S’en apercevoir trop tard', 3]],
+      steps: [
+        ['pulse', 'Signaux', 'L’activité des membres est suivie.', ui('Activité de Hugo', 'hubspot', '<div class="activity"><i style="height:88%"></i><i style="height:94%"></i><i style="height:72%"></i><i style="height:60%"></i><i class="low" style="height:34%"></i><i class="low" style="height:16%"></i></div>')],
+        ['star', 'Score', 'Le score d’engagement de chaque membre se met à jour.', ui('Engagement', 'hubspot', bar('Inès', 88) + bar('Camille', 71) + bar('Hugo', 24, 1))],
+        ['bell', 'Alerte', 'Un signal faible de désengagement est détecté.', ui('Hugo', 'hubspot', row('Score', '24') + row('Tendance', miss('en baisse')) + row('Alerte', miss('membre à recontacter')))],
+        ['heart', 'Rétention', 'Une action se déclenche pour garder le lien.', ui('Hugo', 'hubspot', row('Action', ok('✓ déclenchée')) + '<div class="msg">Bonjour Hugo, on ne vous a pas vu depuis un moment. Tout va bien ?</div>')]] },
+    { who: 'Finance', title: 'Facturer sans ressaisir', gain: 'Les données client ne sont saisies qu’une fois.',
+      tint: '#E2E9EA', tools: ['make', 'sellsy', 'pennylane', 'api'], peek: 1,
+      gestes: [['📋', 'Recopier les clients', 1], ['🧾', 'Facturer', 2], ['🧮', 'Pointer', 3]],
+      steps: [
+        ['sync', 'Synchronisation', 'Les données client circulent entre les outils.', ui('Données client', 'make', net('api', 'sellsy', 'pennylane') + '<p class="note">Une seule saisie, partagée partout.</p>')],
+        ['doc', 'Facture', 'La facture du nouveau produit est générée.', ui('Facture', 'sellsy', row('Client', 'Atelier Lumen') + row('Produit', 'Nouvelle offre') + row('Statut', ok('✓ générée')))],
+        ['check', 'Rapprochement', 'Le rapprochement comptable se fait dans la foulée.', ui('Comptabilité', 'pennylane', row('Facture', ok('✓ reçue')) + row('Paiement', ok('✓ associé')) + row('À pointer', '0'))]] }
+  ];
+  UC.render(ROLES, MISSIONS);
+})();
+</script>
 </body>
 </html>
